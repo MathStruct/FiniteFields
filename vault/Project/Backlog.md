@@ -163,6 +163,30 @@ Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 ap
   tables). Exact, not fast; sizes grow with the lcm. The nimber quadratic closure (all
   $2^{2^k}$) is the cheap special case. After J1–J3. Lean counterpart:
   `AlgebraicClosure (ZMod 2)`.
+- **J11 — A dynamic-degree element type for $\mathbf{On}_2$, $n \le 128$** (proposed by the
+  maintainer 2026-12-15, not approved). One concrete type holding `(degree, rank)`, e.g.
+  `DynNim(d::UInt8, r::UInt128)`, the element of rank `r` in `nim_field(d)` (ADR-0005), so that
+  code mixing degrees at runtime is type-stable: today each degree is its own type (`Nimber`,
+  `Nim{N, T}`), mixed products promote through `nim_lcm_type`, and `reduce_field` is
+  type-unstable by design, so such code dispatches at runtime (what JET reports). Motivation: R5
+  (learning over an unknown subfield) mixes degrees.
+  - Arithmetic: `+` and `*` embed both operands into degree $\operatorname{lcm}(d_1, d_2)$
+    (the R1 inclusion maps) and operate there; `==`/`hash` as for `Nim` (smallest field, rank);
+    a `reduce` that lowers `d` to `minimal_degree` stays type-stable.
+  - The lcm problem: $\operatorname{lcm}(d_1, d_2)$ can exceed 128 (e.g. $3 \cdot 5 \cdot 7 \cdot 11$
+    for $d_1 = 15$, $d_2 = 77$); then the operation throws, as promotion does now, unless J7
+    supplies larger fields.
+  - Dispatch inside: the operation must select the field of degree $L$ at runtime without
+    runtime dispatch (a table of per-degree function pointers or an explicit branch on $L$, not
+    `Val(L)`); measure the overhead against `Nim{L, T}` products.
+  - Not for bulk data: about 17 bytes per element against 1–16, against the rule "no integers
+    wider than necessary". Proposal: static types for arrays and bulk arithmetic, the dynamic
+    type for scalar code that mixes degrees, conversion at the boundary.
+  - Relation to J7: J7 is the unbounded $\overline{\mathbb{F}}_2$ via Conway polynomials; J11 is
+    its bounded, canonical first step on $\mathbf{On}_2$ and could become J7's representation
+    up to degree 128.
+  - Before code: an ADR (representation, storage width, behaviour on lcm overflow, naming), then
+    tests and a benchmark first.
 - **J9b — Smallest field for the Conway representation and the others** (requested by the
   maintainer 2026-11-20, to be implemented with or after J1a/J1b; $\overline{\mathbb{F}}_2$ after
   J7; the nimber part, J9, is done): for an element `x` of a Conway field $\mathbb{F}_{2^k}$ (any

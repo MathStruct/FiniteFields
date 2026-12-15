@@ -205,7 +205,7 @@ every element.
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
 1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
-   two others). R4 done; decide on R5–R6 (Backlog). PR #10 carries the revisions.
+   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15) (Backlog). PR #10 carries the revisions.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be
