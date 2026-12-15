@@ -58,3 +58,21 @@ Do not use this log as a substitute for feature planning; planned work belongs i
 - **Resolution:** exactly that fix was already on `dev-danielb` (commit `acc0d36`, 2026-11-21);
   this entry was written on `main` without it and came in when `main` was merged into
   `dev-danielb`. Not verified: a CI run with the fix, and whether the tests pass on Julia 1.10.
+
+## FF-P4 — CI job "Julia min": Julia 1.10.0 does not start on the runner (open, 2026-12-15)
+
+- **Where:** `.github/workflows/julia.yml`, matrix entry `julia: "min"`, step
+  `julia-actions/setup-julia@v2`.
+- **Reproduction:** Full CI run 49635524409 on `cf14f6a` (the merge of `main` into `dev-danielb`),
+  job "julia/FiniteFieldArithmetic.jl · Julia min". With FF-P3 fixed, `min` resolves to exactly
+  1.10.0 (the floor of `julia = "1.10"` in `[compat]`); `julia --version` then fails:
+  `Unable to load dependent library …/lib/julia/libopenlibm.so … cannot enable executable stack as
+  shared object requires: Invalid argument`.
+- **Expected:** the package tested on the oldest supported Julia.
+- **Actual:** the binary of 1.10.0 cannot load its own `libopenlibm` on the current runner image,
+  so the job fails before testing. The other jobs of that run pass (Lean, Julia 1, Quartz).
+- **Consequence:** Julia 1.10 is still untested in CI. Possible fixes, **none tried**: test
+  `"lts"` or `"1.10"` (the latest 1.10.x) instead of `"min"`; *expectation, not verified*: a later
+  1.10.x patch release ships an `openlibm` without the executable-stack requirement. Or raise the
+  `[compat]` floor. Which version "min" should mean is the maintainer's decision.
+

@@ -54,7 +54,10 @@ starting a backlog section the maintainer has not approved.
     `claude/compassionate-dijkstra-7tnxo3` (`TowerDigits.lean`, commit `6153440`), made without
     knowing that `NimberTower.lean` existed. It proves the same statements and has no concrete
     instance like `isTower_F4`, so it stays out; it remains on that branch.
-  - Verified after the merge: see the merge commit message (Lean build, Julia tests).
+  - Verified after the merge: `lake build` (no `sorry`, standard axioms), the full `Pkg.test()`
+    (2 649 625 tests), `test_r4.jl`, `test_r5.jl`, `checks.py`, all locally. **Full CI** (run
+    49635524409 on `cf14f6a`): Lean, Julia 1, Quartz pass; Julia min fails, now because Julia
+    1.10.0 does not start on the runner ([[Problems]], FF-P4, open; fix needs a decision).
 
 - **J11, R5, R6 built** (maintainer 2026-12-15: "Build all of these!", meaning the three
   unapproved items of the finite-learning program).
@@ -338,7 +341,8 @@ every element.
 00. **Next:** within the approved J10, faster `minimal_degree`/`hash` and bulk operations for
    `Nim` remain (Backlog). Within J1a: bulk operations for `PolyElement`, and (low priority) the AES/GHASH isomorphisms, option (c).
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
-   J9b for Conway fields.
+   J9b for Conway fields. **CI "Julia min"** (FF-P4): test the latest 1.10.x (`"lts"`/`"1.10"`)
+   instead of exactly 1.10.0, or raise the `[compat]` floor?
 0. **J1a decisions taken provisionally (2026-11-21), please confirm or change:**
    (a) *confirmed 2026-11-21, see "Decisions in force"*; (b) no implicit
    promotion or `==` between fields: maps only through `embed`; (c) names `PolyElement`,
