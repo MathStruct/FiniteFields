@@ -2,7 +2,7 @@
 
 > Planned work, by section, and the ledger of open `sorry`s. A row moves to *Done* with the commit
 > that completes it. Rows were proposed in the planning phase (2026-11-19); the maintainer
-> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, FF-P2); `Status.md` says which.
+> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, R4, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, FF-P2); `Status.md` says which.
 
 Sections: **V** vault content, **T** tooling and site, **R** research, **L** Lean, **J** Julia. Characteristic 2
 comes first in every section.
@@ -98,14 +98,9 @@ comes first in every section.
   concrete relations (Theorem 3.1, Lenstra's $\alpha_u$, R1's 17 new values) is a separate, much
   larger task, not part of R3 (not approved).
 
-Proposed 2026-12-15, **not approved** (the finite learning theory program; notes
+Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 approved and done, see *Done*; notes
 [[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]]):
 
-- **R4 — The large-field experiment.** At $n = 8, 16$: learn $\mathbb{F}_{2^n}$-affine and
-  low-degree targets with the algebraic learner over $\mathbb{F}_{2^n}$ (Gaussian elimination,
-  Reed–Solomon decoding for noise), the same learner over $\mathbb{F}_2$ on the bit encoding,
-  reverse derivative ascent and a small network; record samples and time. Tests the conjecture
-  "the same bits are easier to learn when the target is structured over a large field".
 - **R5 — The subfield-lattice prior.** Structural risk minimization over the divisor lattice
   (classes defined over $\mathbb{F}_{2^d}$, or $\mathbb{F}_{2^d}$-linear layers) against a fixed
   class, on targets defined over an unknown subfield; is the gain the $d/n$ of the counting bound?
@@ -193,6 +188,12 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 |---|---|---|---|
 
 ## Done
+
+- **R4 — The large-field experiment** (approved 2026-12-15: "Approve R4"; done 2026-12-15):
+  algebraic learner over $\mathbb{F}_{2^n}$ vs. over $\mathbb{F}_2$ on bits vs. RDA vs. a small
+  network, $n = 8, 16$, $k = 1, 2, 4$, affine and quadratic targets, 0 and 10 % noise; code and
+  data in `research/finite_learning/`, results in [[Learning as decoding]] ("Results of R4").
+  Conjecture supported (counting-bound gap on clean data, qualitative gap under noise).
 
 - **J10 — Rank-encoded $\mathbb{F}_{2^n}$ for every $n \le 128$** (approved and done 2026-11-21):
   `nim_field(n)` (`Nimber` for $2^k$, `Nim{n, T}` otherwise), products via the internal polynomial
