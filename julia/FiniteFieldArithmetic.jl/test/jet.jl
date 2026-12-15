@@ -77,6 +77,18 @@ using JET, Test
         @test_opt embed(P, nim_field(Val(n))(5))
     end
     @test_opt embed(pseudo_conway_field(Val(124)), conway_field(Val(62))(5))
+    # dynamic degrees (J11): one concrete type, so mixed degrees are type-stable
+    # (the one-time preparation of a width, degree or pair runs through `invokelatest`)
+    for W in (2, 3)
+        x, y = DynNim{W}(12, 5), DynNim{W}(9, 3)
+        @test_opt x * y
+        @test_opt x + y
+        @test_opt inv(x)
+        @test_opt x / y
+        @test_opt x^7
+        @test_opt minimal_degree(x)
+        @test_opt reduce_degree(x)
+    end
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

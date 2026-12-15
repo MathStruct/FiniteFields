@@ -4,7 +4,9 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-11-22, on branch **`dev-danielb`** (the working branch; pushed).
+**Last updated:** 2026-12-15, on branch **`dev-danielb`** (the working branch): `main` (the
+finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
+work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
 
 ## Stage
@@ -28,10 +30,91 @@ say approved. If the proof is not in mathlib but some other lean library use it!
 **J10 `embed` with the Conway fields** (2026-11-21: "Yes, go ahead with the J10 embed!"), Conway →
 Conway through On_2 (2026-11-21), **pseudo-Conway fields, option B / ADR-0006** (2026-11-21: "Go
 with option B"), the **J1a table strategies for small degrees** (2026-11-22: "Please implement the
-next item!", taken as item 1 of the then "Next" list, within the approved J1a), and option (c), the AES/GHASH isomorphisms, approved at low priority. Ask before
+next item!", taken as item 1 of the then "Next" list, within the approved J1a), option (c), the
+AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R4"), and **J11, R5
+and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
+numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+
+- **`main` merged into `dev-danielb`** (2026-12-15, maintainer: "bring main into dev-danielb,
+  resolve the conflicts … a consistent branch that has all the work"). The two had diverged:
+  `dev-danielb` had J10/J1a work, the CI fix and R3 (2026-11-21/22); `main` had the
+  finite-learning work (2026-12-15). Resolved:
+  - **Two ADR-0006s.** The pseudo-Conway ADR (accepted 2026-11-21) keeps 0006; the dynamic-degree
+    ADR (accepted 2026-12-15) is now **ADR-0007**, renamed with every reference (`src/dynnim.*`,
+    tests, benchmark, `research/dynamic_degree/`, `SubfieldLattice.jl`, Backlog, this note); the
+    maintainer's quote "Accept ADR-0006" is kept verbatim with a note.
+  - **FF-P3** (`main`: the Julia min CI job fails) was already fixed on `dev-danielb` (`acc0d36`):
+    marked resolved in [[Problems]].
+  - `lean/FiniteFields.lean` imports both `NimberTower` (R3) and `DifferenceCategory` (R6);
+    `test/jet.jl` keeps both sets of checks (J10/J1a embeddings and pseudo-Conway, J11 `DynNim`).
+  - **Not merged:** a second proof of R3 written on the session branch
+    `claude/compassionate-dijkstra-7tnxo3` (`TowerDigits.lean`, commit `6153440`), made without
+    knowing that `NimberTower.lean` existed. It proves the same statements and has no concrete
+    instance like `isTower_F4`, so it stays out; it remains on that branch.
+  - Verified after the merge: see the merge commit message (Lean build, Julia tests).
+
+- **J11, R5, R6 built** (maintainer 2026-12-15: "Build all of these!", meaning the three
+  unapproved items of the finite-learning program).
+  - **J11, `DynNim{W}`** (`src/dynnim.jl`, note `src/dynnim.md`, tests `test/dynnim.jl`,
+    benchmark `bench/dynnim.jl`), as decided in [[ADR-0007 A dynamic-degree element type for On2]]
+    (now marked implemented). One concrete type for every $\mathbb{F}_{2^d} \subset \mathbf{On}_2$,
+    $d \le 64W$; mixed degrees in the field of the lcm; `reduce_degree` type-stable;
+    `==`/`hash` agree with `Nim`/`Nimber`. Degrees above 128 from `load_nim_degree!` and the new
+    `research/dynamic_degree/rank_wide.jl` (R1 with `BigInt` ranks: byte-identical to R1 at
+    $n = 12, 30, 60$; above 128 field laws, inclusions as ring homomorphisms, and
+    $\mathbb{F}_{2^{128}} \subset \mathbb{F}_{2^{384}}$ = identity on ranks checked for 130, 135,
+    255, 384, 1155). Measured: products 29–82 ns up to degree 128 (static: 1.7–53), 0.18 µs at
+    255, 2.7 µs at 1155; mixed-degree code about 3× faster than static types in a `Vector{Any}`.
+    `Pkg.test()` passes, JET clean on the hot path (the one-time preparation runs through
+    `invokelatest`).
+  - **R5, the subfield-lattice prior** (`research/finite_learning/SubfieldLattice.jl`,
+    `test_r5.jl`, `r5_experiment.jl`, results `results/r5_summary.md`, `r5_rates.csv`), note
+    [[Learning as decoding]], "Results of R5": on $n = 12, 16$, noiseless, SRM over the divisor
+    lattice needs $\lceil dN/n \rceil$ samples against $N$ for the fixed class (exact in 30 of 33
+    configurations, one more in 3), about $n/d$ against $n$ for $\mathbb{F}_{2^d}$-linear layers,
+    and matches the oracle that knows $d$. Not done: noise, near-subfield targets (proposed as R5b).
+  - **R6, Lean** (`lean/FiniteFields/DifferenceCategory.lean`, no `sorry`, standard axioms;
+    `lake build` passes), note [[Functions over a finite field form a Cartesian difference category]]:
+    the definitions (Alvarez-Picallo–Lemay, Sections 2.1, 4.1, 4.2), their Proposition 5.3 as an
+    instance, linear maps = additive maps, and the trace pairing on $K^k$ as a dagger on the
+    additive maps. Found but not used: `google-deepmind/formal-papers-2020` formalizes the same
+    paper (open question below).
+  - Not checked: CI; profiles of `DynNim`; thread contention; R5 under noise.
+
+- **ADR-0007** (then numbered 0006) for J11 (written and accepted 2026-12-15): `DynNim{W}`, admissible degrees with
+  odd primes $\le 127$ and 2-part $\le 128$, data above 128 generated on request; its cost
+  estimates are now compared with the measurements in its *Implemented* section.
+
+- **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"; ported to Julia the same
+  day at the maintainer's request). `research/finite_learning/` is a Julia environment:
+  `FiniteLearning.jl` (Gaussian elimination/RANSAC generic over any field of the package and
+  bit-packed over GF(2), reverse derivative ascent, an MLP), `test_r4.jl` (written first, passes,
+  JET clean), `r4_experiment.jl` (2 112 runs, about 14 min), `bench_solve.jl`. Result in
+  [[Learning as decoding]], "Results of R4": the field learner is exact at the first grid point
+  $\ge N$, the bit learner needs about $N_2$ (up to 128× more); with 10 % noise the field learner
+  is exact everywhere by $m = 32$, the bit learner fails on 5 of 6 quadratic targets; RDA and the
+  untuned network fail almost everywhere. The first Python run (commit `3e751b5`, removed) gave
+  the same conclusions. `Pkg.test()` of FiniteFieldArithmetic passes (2 622 552 checks).
+  Not checked: tuned generic learners; non-minimal RANSAC; $n = 32$; CI.
+
+- **Finite learning theory, research notes** (maintainer 2026-12-15: "I wanna explore whether there
+  is a realistic finite learning theory", then "Fix and add note"). Revised the two notes of PR #10
+  ([[Subfield-guided learning]], [[Backprop over finite fields]]) and added
+  [[Learning as decoding]]. Fixed: all four arXiv author attributions (checked against the arXiv
+  records); $\sigma = \operatorname{inv}\circ\operatorname{reduce}$ is plain inversion; the
+  learner had no task (constant networks solve it); span rank is not the degree; the
+  differential-category axioms *do* hold on polynomial syntax over any ring (Cockett et al.
+  Example 5.2), the obstruction is syntax vs. functions (inversion $x^{q-2}$ has formal derivative
+  0); $\mathbb{F}_2[x^2]$ is not additive; mixed partials commute (`MvPolynomial.pderiv_comm`).
+  Functions over $\mathbb{F}_{2^n}$ form a Cartesian difference category (Alvarez-Picallo–Lemay,
+  Prop. 5.3) whose linear maps are the $\mathbb{F}_2$-linear maps. Checks:
+  `research/finite_learning/checks.py` (passes, 3 s). Proposed then: R4–R6 (R4 since approved and done).
+  Not checked: the literature listed as "not read" in [[Learning as decoding]] (Schwartz–Zippel,
+  Berlekamp–Welch, Guruswami–Sudan, Kearns, BKW: no theorem numbers); the Quartz build of the
+  notes.
 
 - **J1a: table strategies for small polynomial-basis fields** (2026-11-22; `src/polyfield.jl`,
   note `src/polyfield.md`, "Table strategies"; tests `test/polytables.jl`; benchmark
@@ -241,8 +324,11 @@ every element.
   `releases.lean-lang.org`, `cache.mathlib.org`, `pkg.julialang.org`). Start sessions with
   `MathStruct/FiniteFields` as the source; this session still pushes through GitHub's redirect from
   the old `DanielBoigk/FiniteFields` URL.
-- No system Julia in the container: `nix develop .#julia -c julia ...` fetches Julia 1.13.1.
-  The bench environment uses `[sources]` (Julia ≥ 1.11).
+- No system Julia in the container: `nix develop .#julia -c julia ...` fetches Julia 1.13.1
+  (about 30 s). The bench environment uses `[sources]` (Julia ≥ 1.11).
+- 2026-12-15: the Default environment refuses `pkg.julialang.org`; this session moved to the
+  **FiniteFields** environment (network only) and packages then resolved. An earlier R4 run in
+  Python was written because Julia was wrongly assumed unavailable: use the Nix shell.
 - On 2026-11-20 the session's network refused `pkg.julialang.org` (registry update failed); tests
   and benchmarks still ran from the packages already in `~/.julia`. A new dependency would need
   the **FiniteFields** environment.
@@ -262,10 +348,17 @@ every element.
    licensing checked or a different source; (e) Conway/polynomial-basis products are 4–7× faster
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
-1. **Learners on finite fields:** when you are ready, write the ideas down (a research-question
-   note in `vault/Research Questions/`), so the arithmetic API can be checked against them.
+1. **Learners on finite fields:** R4, R5, R6 and J11 done (notes in `vault/Research/`; PR #10
+   carries them). Open: (a) the follow-ups R5b (noise) and R6b (Lean) and J11's remainder
+   (Backlog), not approved; (b) the name `DynNim` is still the working name; (c) **use
+   `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) for the difference-category
+   definitions?** AGENTS.md prefers existing libraries; it was found by code search, not read
+   (outside this session's repository scope), and would be a new Lean dependency with its own
+   toolchain pin, so R6 defines its own small classes for now.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
-3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
+3. **`main`:** `dev-danielb` now contains all of `main` (merged 2026-12-15) plus the J10/J1a work,
+   the CI fix and R3; merging `dev-danielb` into `main` (a fast-forward) is the maintainer's call.
+   Earlier: merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be
    read from the session (no GitHub API access), so check the Actions tab and the site.
 4. **Milestones** (deferred).

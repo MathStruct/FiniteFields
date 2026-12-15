@@ -2,7 +2,7 @@
 
 > Planned work, by section, and the ledger of open `sorry`s. A row moves to *Done* with the commit
 > that completes it. Rows were proposed in the planning phase (2026-11-19); the maintainer
-> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, FF-P2); `Status.md` says which.
+> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, R4, R5, R6, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, J11, FF-P2); `Status.md` says which.
 
 Sections: **V** vault content, **T** tooling and site, **R** research, **L** Lean, **J** Julia. Characteristic 2
 comes first in every section.
@@ -82,6 +82,21 @@ Nothing open. Proposed, not approved: Lean proofs that the concrete towers of R1
 `NimberTower.IsTower` (DiMuro Thm 3.1, Lenstra's $\alpha_u$, CombinatorialGames'
 `proof_wanted leastNoRoots_omega0`).
 
+The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved and done, see
+*Done*; notes [[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]],
+[[Functions over a finite field form a Cartesian difference category]]). Follow-ups, proposed
+2026-12-15, **not approved**:
+
+- **R5b — The lattice prior under noise.** R5 was noiseless. Repeat with a fraction of corrupted
+  labels (RANSAC or decoding inside each class $H_d$), and with targets *near* a subfield class
+  (a few coefficients outside $\mathbb{F}_{2^d}$): does SRM still pick the right class, and at
+  what cost?
+- **R6b — Lean, after R6.** The closure of the objects $K^k$ under products as a categorical
+  statement; whether the trace-pairing dagger makes functions over $K$ a *reverse* difference
+  category (needs a definition: none found in Alvarez-Picallo–Lemay); and the decision whether
+  to depend on `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) instead of
+  `lean/FiniteFields/DifferenceCategory.lean`.
+
 ## J — Julia (`FiniteFieldArithmetic.jl`)
 
 - **J10 — Rank-encoded fields, remaining** (approved 2026-11-21; the type is done, see *Done*):
@@ -131,6 +146,11 @@ Nothing open. Proposed, not approved: Lean proofs that the concrete towers of R1
   tables). Exact, not fast; sizes grow with the lcm. The nimber quadratic closure (all
   $2^{2^k}$) is the cheap special case. After J1–J3. Lean counterpart:
   `AlgebraicClosure (ZMod 2)`.
+- **J11 — Dynamic degrees, remaining** (approved 2026-12-15: "Build all of these!"; the type is
+  done, see *Done*): profile the ~30 ns floor of a `DynNim` product at small degrees (three table
+  walks and state lookups, unprofiled); a thread-contention test of the first-use preparation;
+  `DynNim` ↔ Conway fields (`embed`); whether to ship data for a few degrees above 128 (ADR-0007
+  says no; generating takes seconds).
 - **J9b — Smallest field for the Conway representation and the others** (requested by the
   maintainer 2026-11-20, to be implemented with or after J1a/J1b; $\overline{\mathbb{F}}_2$ after
   J7; the nimber part, J9, is done): for an element `x` of a Conway field $\mathbb{F}_{2^k}$ (any
@@ -157,6 +177,35 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J11 — `DynNim{W}`, a dynamic-degree element type for $\mathbf{On}_2$** (proposed by the
+  maintainer, ADR-0007 accepted, approved and done 2026-12-15): one concrete type
+  `(d::UInt16, r::NTuple{W, UInt64})` (24 bytes for `W = 2`); mixed degrees computed in the field
+  of the lcm; `minimal_degree`, `reduce_degree` (type-stable), `==`/`hash` agreeing with
+  `Nim`/`Nimber`; inverses by Itoh–Tsujii on a Frobenius table. Degrees $\le 128$ built in,
+  admissible degrees above 128 from `load_nim_degree!` and `research/dynamic_degree/rank_wide.jl`
+  (R1 with `BigInt` ranks, byte-identical to R1 at $n = 12, 30, 60$). Products 29–82 ns up to
+  degree 128, 0.18 µs at 255, 2.7 µs at 1155; mixed-degree code about 3× faster than with `Any`.
+  JET clean on the hot path. Details in `src/dynnim.md`.
+- **R5 — The subfield-lattice prior** (approved and done 2026-12-15): SRM over the divisor
+  lattice of $n = 12, 16$ against a fixed class, polynomial targets with coefficients in an
+  unknown subfield and $\mathbb{F}_{2^d}$-linear layers; noiseless. The counting prediction holds:
+  $\lceil dN/n\rceil$ samples instead of $N$ (30 of 33 configurations exactly, 3 one more), about
+  $n/d$ instead of $n$ for layers, and SRM matches the oracle that knows $d$. Code
+  `research/finite_learning/SubfieldLattice.jl`, `r5_experiment.jl`; results in
+  [[Learning as decoding]] ("Results of R5").
+- **R6 — The Cartesian difference structure in Lean** (approved and done 2026-12-15):
+  `lean/FiniteFields/DifferenceCategory.lean`, no `sorry`, standard axioms only: Cartesian left
+  additive and Cartesian difference categories (Alvarez-Picallo–Lemay, Sections 2.1, 4.1, 4.2),
+  the instance for abelian groups and arbitrary functions (their Proposition 5.3), linear maps =
+  additive maps, and for a finite field the trace pairing on $K^k$: nondegenerate, unique
+  adjoints, a dagger (involutive, contravariant, unital). Note
+  [[Functions over a finite field form a Cartesian difference category]].
+- **R4 — The large-field experiment** (approved 2026-12-15: "Approve R4"; done 2026-12-15):
+  algebraic learner over $\mathbb{F}_{2^n}$ vs. over $\mathbb{F}_2$ on bits vs. RDA vs. a small
+  network, $n = 8, 16$, $k = 1, 2, 4$, affine and quadratic targets, 0 and 10 % noise; code and
+  data in `research/finite_learning/` (Julia, on FiniteFieldArithmetic.jl), results in
+  [[Learning as decoding]] ("Results of R4").
+  Conjecture supported (counting-bound gap on clean data, qualitative gap under noise).
 - **J1a — Table strategies for small polynomial-basis fields** (approved with J1a; done
   2026-11-22): `MulTable()` (product and inverse tables, degree ≤ 8) and `LogTable()` (logarithms
   to the least primitive element, $\alpha_n = x$ for Conway fields, degree ≤ 16) for

@@ -26,6 +26,10 @@ the Conway fields ([`conway_field`](@ref)), [`GF256_AES`](@ref), [`GF2_128_GHASH
 The canonical fields ``\\mathbb{F}_{2^n} \\subset \\mathbf{On}_2`` for every ``n \\le 128``
 (ADR-0005, `src/nimfield.md`): [`nim_field`](@ref), [`Nim`](@ref), with `Nimber` for ``n = 2^k``.
 
+Degrees at runtime (ADR-0007, `src/dynnim.md`): [`DynNim`](@ref), one concrete type for the
+elements of every ``\\mathbb{F}_{2^d} \\subset \\mathbf{On}_2``, mixed degrees computed in the field
+of their lcm.
+
 The smallest field of an element (`src/subfield.md`): [`minimal_level`](@ref),
 [`minimal_degree`](@ref), [`reduce_field`](@ref).
 
@@ -46,6 +50,7 @@ export PolyElement, poly_field, conway_field, conway_degrees, conway_generator, 
 export pseudo_conway_field, pseudo_conway_degrees, is_pseudo_conway
 export GF256_AES, GF2_128_GHASH, embed
 export Nim, nim_field
+export DynNim, nim_degree, reduce_degree, embed_degree, is_admissible_degree, has_nim_degree, load_nim_degree!
 
 include("binaryfield.jl")
 include("nimber.jl")
@@ -56,5 +61,6 @@ include("subfield.jl")
 include("polyfield.jl")
 include("inversion.jl")
 include("nimfield.jl")
+include("dynnim.jl")
 
 end

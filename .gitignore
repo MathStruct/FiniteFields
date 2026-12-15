@@ -3,6 +3,7 @@
 
 # Julia
 /julia/**/Manifest.toml
+/research/**/Manifest.toml
 
 # Lean
 /lean/.lake/
@@ -11,3 +12,4 @@
 /site/.quartz/
 /site/public/
 /site/.tikz-cache/
+__pycache__/

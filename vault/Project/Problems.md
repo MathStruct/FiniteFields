@@ -40,3 +40,21 @@ Do not use this log as a substitute for feature planning; planned work belongs i
   $A$, not only on $q$: for small $A$ the transposed path is as fast or faster even for a vector.
   $1024 \times 1024$ times a vector now 1.05 / 2.94 / 14.9 ns per multiply-add at GF(2^32) /
   GF(2^64) / GF(2^128). Details and `bench/matvec.jl` in `src/bulk.md`, "Matrix × vector".
+
+## FF-P3 — CI job "Julia min" fails before testing (resolved in the merge, 2026-12-15)
+
+- **Where:** `.github/workflows/julia.yml`, step `julia-actions/setup-julia@v2` with
+  `version: min`.
+- **Reproduction:** every Julia run since 2026-11-19, on `main` (run of 2026-11-21, job
+  136963842278) and on PR #10: the log ends with
+  `##[error]Unable to locate project file with project input: .`
+- **Expected:** `min` resolves to the oldest Julia in the package's `[compat]` (1.10) and the
+  tests run on it.
+- **Actual:** `setup-julia` looks for `Project.toml` at the repository root, where there is none,
+  and the job fails before Julia is installed. The "Julia 1" job is unaffected.
+- **Consequence:** the package has never been tested on Julia 1.10 in CI. Likely fix (not tried):
+  pass `project: ${{ matrix.package }}` to `setup-julia`. Whether the package then passes on
+  1.10 is unknown.
+- **Resolution:** exactly that fix was already on `dev-danielb` (commit `acc0d36`, 2026-11-21);
+  this entry was written on `main` without it and came in when `main` was merged into
+  `dev-danielb`. Not verified: a CI run with the fix, and whether the tests pass on Julia 1.10.
