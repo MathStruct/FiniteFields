@@ -88,7 +88,8 @@ Consequences:
 On **functions** the natural structure is the difference $\partial[f](x, y) = f(x + y) - f(x)$.
 Functions between finite-dimensional $\mathbb{F}_{2^n}$-spaces form a full subcategory of the
 category of abelian groups and arbitrary maps, closed under products, so they form a **Cartesian
-difference category** by Alvarez-Picallo–Lemay, Proposition 5.3. Its linear maps are the group
+difference category** by Alvarez-Picallo–Lemay, Proposition 5.3 (proved in Lean:
+[[Functions over a finite field form a Cartesian difference category]]). Its linear maps are the group
 homomorphisms, i.e. the **$\mathbb{F}_2$-linear maps**: precisely the bit-matrix layers of the
 learner, with the trace pairing as their dagger. The difference is not additive in $y$ in
 general: for $x^3$, $\partial = x^2 y + x y^2 + y^3$ is not (checks, item 4). (The first draft
@@ -125,6 +126,8 @@ comparison.
   found in the two papers above; search before defining.
 - Which canonical representative of a function (reduced polynomial, safe circuit, ...) gives a
   derivative that is useful for learning, given that the reduced representative kills inversion?
-- Lean: the Cartesian difference structure on functions $\mathbb{F}_q^k \to \mathbb{F}_q^m$ is a
-  small formalization target; mathlib has no Cartesian differential or difference categories
-  (not yet searched systematically: do that first).
+- Lean (R6, done 2026-12-15): the Cartesian difference structure on functions
+  $\mathbb{F}_q^k \to \mathbb{F}_q^m$ and the trace pairing as a dagger on its linear maps are
+  proved, see [[Functions over a finite field form a Cartesian difference category]]. mathlib has
+  no Cartesian differential or difference categories; `google-deepmind/formal-papers-2020` has a
+  formalization of Alvarez-Picallo–Lemay (not used; see that note).

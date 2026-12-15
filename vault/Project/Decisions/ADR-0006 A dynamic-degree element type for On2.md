@@ -1,7 +1,8 @@
 #design #characteristic-2 #implementation
 
-> **Status:** accepted (2026-12-15, maintainer: "Accept ADR-0006"); implementing J11 is a
-> separate approval, not yet given. The name `DynNim` stays the working name until the
+> **Status:** accepted (2026-12-15, maintainer: "Accept ADR-0006"); **implemented** the same day
+> (J11 approved: "Build all of these!"), see `julia/FiniteFieldArithmetic.jl/src/dynnim.md`, with
+> the measured costs against the estimates below. The name `DynNim` stays the working name until the
 > maintainer chooses otherwise. The maintainer proposed the type (backlog
 > J11, 2026-12-15) and asked for this ADR, with two questions: what higher degrees would cost, and
 > whether to cap prime degrees at 127 while allowing composite degrees above 128. The proposal:
@@ -168,6 +169,17 @@ Option 2, with these rules:
   degree, and an R5-style mixed loop.
 - J7 (the unbounded $\overline{\mathbb{F}}_2$) keeps its own design; this type could be its
   representation for admissible degrees.
+
+## Implemented (2026-12-15)
+
+As decided: `DynNim{W}`, `(d::UInt16, r::NTuple{W, UInt64})`, 24 bytes for `W = 2`; admissible
+degrees as above; per-degree byte tables built on first use, indexed by degree; inclusions
+precomposed with the change of basis per pair of degrees. Data above 128: `load_nim_degree!`
+reads the output of `research/dynamic_degree/rank_wide.jl` (R1 with `BigInt` ranks; identical to
+R1's files for $n = 12, 30, 60$). Measured (`bench/dynnim.jl`) against the estimates of
+*What higher degrees cost*: products 0.08 µs at 128 (estimate 0.17), 0.18 µs at 255 (0.26 at 256),
+2.7 µs at 1155 (3.3); generating the data for 255, 384 and 1155 took 3–4 s each (the estimate
+from the partial pipeline: seconds for $D \le 4\,620$). Details and checks in `src/dynnim.md`.
 
 ## Not checked
 

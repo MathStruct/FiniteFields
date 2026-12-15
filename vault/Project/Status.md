@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-15 (finite learning theory notes, on branch
+**Last updated:** 2026-12-15 (J11, R5, R6 built; finite learning theory, on branch
 `claude/compassionate-dijkstra-7tnxo3`, based on PR #10's `vibe/finite-learning-theory`); before
 that 2026-11-21, on branch **`dev-danielb`** (the working branch; pushed).
 `plan/agents-handoff` is merged into it and no longer used.
@@ -24,29 +24,44 @@ is the next item? Please implement!", then chose J9 when asked which) and **J1a*
 "Please implement the next item!", then chose J1a, Conway fields, when asked which) and **J3**
 (2026-11-21: "Why is J3 not approved? I would say I approve it!"), **ADR-0005 and R1**
 (2026-11-21: "Approve ADR-0005 and R1, go ahead with step 2"), **J10 and R2** (2026-11-21:
-"J10 & R2 approved!"), and the Lean connection to CombinatorialGames' `Nimber` (2026-11-21: "I'd
+"J10 & R2 approved!"), **R4** (2026-12-15: "Approve R4"), **J11, R5 and R6** (2026-12-15:
+"Build all of these!", after ADR-0006 was accepted), and the Lean connection to CombinatorialGames' `Nimber` (2026-11-21: "I'd
 say approved. If the proof is not in mathlib but some other lean library use it!"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
 
-- **ADR-0006, the dynamic-degree type J11** (maintainer 2026-12-15: "Write the ADR for J11. How
-  expensive would it be to calculate higher degrees? Maybe let 127 be the highest field of prime
-  degree, but maybe support combinations beyond that"). [[ADR-0006 A dynamic-degree element type
-  for On2]], **accepted** by the maintainer the same day ("Accept ADR-0006"); J11 itself is
-  not yet approved for implementation. It recommends `DynNim{W}`: the width as a type parameter and the
-  degree at runtime. Admissible degrees have odd prime factors $\le 127$ (no new Lenstra
-  $\alpha_u$) and 2-part $\le 128$; data above 128 are generated on request.
+- **J11, R5, R6 built** (maintainer 2026-12-15: "Build all of these!", meaning the three
+  unapproved items of the finite-learning program).
+  - **J11, `DynNim{W}`** (`src/dynnim.jl`, note `src/dynnim.md`, tests `test/dynnim.jl`,
+    benchmark `bench/dynnim.jl`), as decided in [[ADR-0006 A dynamic-degree element type for On2]]
+    (now marked implemented). One concrete type for every $\mathbb{F}_{2^d} \subset \mathbf{On}_2$,
+    $d \le 64W$; mixed degrees in the field of the lcm; `reduce_degree` type-stable;
+    `==`/`hash` agree with `Nim`/`Nimber`. Degrees above 128 from `load_nim_degree!` and the new
+    `research/dynamic_degree/rank_wide.jl` (R1 with `BigInt` ranks: byte-identical to R1 at
+    $n = 12, 30, 60$; above 128 field laws, inclusions as ring homomorphisms, and
+    $\mathbb{F}_{2^{128}} \subset \mathbb{F}_{2^{384}}$ = identity on ranks checked for 130, 135,
+    255, 384, 1155). Measured: products 29–82 ns up to degree 128 (static: 1.7–53), 0.18 µs at
+    255, 2.7 µs at 1155; mixed-degree code about 3× faster than static types in a `Vector{Any}`.
+    `Pkg.test()` passes, JET clean on the hot path (the one-time preparation runs through
+    `invokelatest`).
+  - **R5, the subfield-lattice prior** (`research/finite_learning/SubfieldLattice.jl`,
+    `test_r5.jl`, `r5_experiment.jl`, results `results/r5_summary.md`, `r5_rates.csv`), note
+    [[Learning as decoding]], "Results of R5": on $n = 12, 16$, noiseless, SRM over the divisor
+    lattice needs $\lceil dN/n \rceil$ samples against $N$ for the fixed class (exact in 30 of 33
+    configurations, one more in 3), about $n/d$ against $n$ for $\mathbb{F}_{2^d}$-linear layers,
+    and matches the oracle that knows $d$. Not done: noise, near-subfield targets (proposed as R5b).
+  - **R6, Lean** (`lean/FiniteFields/DifferenceCategory.lean`, no `sorry`, standard axioms;
+    `lake build` passes), note [[Functions over a finite field form a Cartesian difference category]]:
+    the definitions (Alvarez-Picallo–Lemay, Sections 2.1, 4.1, 4.2), their Proposition 5.3 as an
+    instance, linear maps = additive maps, and the trace pairing on $K^k$ as a dagger on the
+    additive maps. Found but not used: `google-deepmind/formal-papers-2020` formalizes the same
+    paper (open question below).
+  - Not checked: CI; profiles of `DynNim`; thread contention; R5 under noise.
 
-  Costs, measured with `research/dynamic_degree/`:
-  - preparation is set by the tower degree $D(L)$, not by $L$: 0–19 s for $L \le 4\,620$ with
-    $D \le 4\,620$ (partial pipeline);
-  - 900 of the 3 755 pairwise lcms above 128 have $D > 10^6$ (expected infeasible);
-  - a microbenchmark puts products at about 0.3 µs at 256 bits and 3 µs at 1155, with tables of about
-    $4L^2$ bytes per map.
-
-  R5 needs only $L \le 128$. Not checked: the full pipeline above 128 (the script's ranks are
-  `UInt128`), and an implementation.
+- **ADR-0006** for J11 (written and accepted 2026-12-15): `DynNim{W}`, admissible degrees with
+  odd primes $\le 127$ and 2-part $\le 128$, data above 128 generated on request; its cost
+  estimates are now compared with the measurements in its *Implemented* section.
 
 - **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"; ported to Julia the same
   day at the maintainer's request). `research/finite_learning/` is a Julia environment:
@@ -222,8 +237,13 @@ every element.
    licensing checked or a different source; (e) Conway/polynomial-basis products are 4–7× faster
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
-1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
-   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15; its ADR-0006 is accepted; implementation not yet approved; the name `DynNim` is a working name) (Backlog). PR #10 carries the revisions.
+1. **Learners on finite fields:** R4, R5, R6 and J11 done (notes in `vault/Research/`; PR #10
+   carries them). Open: (a) the follow-ups R5b (noise) and R6b (Lean) and J11's remainder
+   (Backlog), not approved; (b) the name `DynNim` is still the working name; (c) **use
+   `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) for the difference-category
+   definitions?** AGENTS.md prefers existing libraries; it was found by code search, not read
+   (outside this session's repository scope), and would be a new Lean dependency with its own
+   toolchain pin, so R6 defines its own small classes for now.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be

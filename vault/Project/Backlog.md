@@ -98,16 +98,20 @@ comes first in every section.
   concrete relations (Theorem 3.1, Lenstra's $\alpha_u$, R1's 17 new values) is a separate, much
   larger task, not part of R3 (not approved).
 
-Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 approved and done, see *Done*; notes
-[[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]]):
+The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved and done, see
+*Done*; notes [[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]],
+[[Functions over a finite field form a Cartesian difference category]]). Follow-ups, proposed
+2026-12-15, **not approved**:
 
-- **R5 — The subfield-lattice prior.** Structural risk minimization over the divisor lattice
-  (classes defined over $\mathbb{F}_{2^d}$, or $\mathbb{F}_{2^d}$-linear layers) against a fixed
-  class, on targets defined over an unknown subfield; is the gain the $d/n$ of the counting bound?
-- **R6 — The Cartesian difference structure in Lean.** Functions $\mathbb{F}_q^k \to
-  \mathbb{F}_q^m$ as an instance of Alvarez-Picallo–Lemay, Proposition 5.3, with the trace
-  pairing as dagger on the linear maps. First search mathlib and other libraries for Cartesian
-  differential/difference categories.
+- **R5b — The lattice prior under noise.** R5 was noiseless. Repeat with a fraction of corrupted
+  labels (RANSAC or decoding inside each class $H_d$), and with targets *near* a subfield class
+  (a few coefficients outside $\mathbb{F}_{2^d}$): does SRM still pick the right class, and at
+  what cost?
+- **R6b — Lean, after R6.** The closure of the objects $K^k$ under products as a categorical
+  statement; whether the trace-pairing dagger makes functions over $K$ a *reverse* difference
+  category (needs a definition: none found in Alvarez-Picallo–Lemay); and the decision whether
+  to depend on `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) instead of
+  `lean/FiniteFields/DifferenceCategory.lean`.
 
 ## J — Julia (`FiniteFieldArithmetic.jl`)
 
@@ -163,38 +167,11 @@ Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 ap
   tables). Exact, not fast; sizes grow with the lcm. The nimber quadratic closure (all
   $2^{2^k}$) is the cheap special case. After J1–J3. Lean counterpart:
   `AlgebraicClosure (ZMod 2)`.
-- **J11 — A dynamic-degree element type for $\mathbf{On}_2$** (proposed by the maintainer
-  2026-12-15, not approved; its ADR-0006 accepted 2026-12-15, which fixes the design as
-  `DynNim{W}`, `(d::UInt16, r::NTuple{W, UInt64})`, and supersedes the first sketch below where
-  they differ). First sketch: one concrete type holding `(degree, rank)`, e.g.
-  `DynNim(d::UInt8, r::UInt128)`, the element of rank `r` in `nim_field(d)` (ADR-0005), so that
-  code mixing degrees at runtime is type-stable: today each degree is its own type (`Nimber`,
-  `Nim{N, T}`), mixed products promote through `nim_lcm_type`, and `reduce_field` is
-  type-unstable by design, so such code dispatches at runtime (what JET reports). Motivation: R5
-  (learning over an unknown subfield) mixes degrees.
-  - Arithmetic: `+` and `*` embed both operands into degree $\operatorname{lcm}(d_1, d_2)$
-    (the R1 inclusion maps) and operate there; `==`/`hash` as for `Nim` (smallest field, rank);
-    a `reduce` that lowers `d` to `minimal_degree` stays type-stable.
-  - The lcm problem: $\operatorname{lcm}(d_1, d_2)$ can exceed 128 (e.g. $3 \cdot 5 \cdot 7 \cdot 11$
-    for $d_1 = 15$, $d_2 = 77$). The maintainer (2026-12-15) proposed keeping 127 as the largest
-    prime degree but allowing composite degrees above 128; costs measured in ADR-0006.
-  - Dispatch inside: the operation must select the field of degree $L$ at runtime without
-    runtime dispatch (a table of per-degree function pointers or an explicit branch on $L$, not
-    `Val(L)`); measure the overhead against `Nim{L, T}` products.
-  - Not for bulk data: 24 bytes per element as `(UInt16, NTuple{2, UInt64})` (32 with a
-    `UInt128` field; `sizeof`, measured) against 1–16, against the rule "no integers wider than
-    necessary". Proposal: static types for arrays and bulk arithmetic, the dynamic
-    type for scalar code that mixes degrees, conversion at the boundary.
-  - Relation to J7: J7 is the unbounded $\overline{\mathbb{F}}_2$ via Conway polynomials; J11 is
-    its bounded, canonical first step on $\mathbf{On}_2$ and could become J7's representation
-    up to degree 128.
-  - **ADR accepted:** [[ADR-0006 A dynamic-degree element type for On2]] (accepted 2026-12-15,
-    maintainer: "Accept ADR-0006"; implementing J11 is not yet approved): `DynNim{W}` with the width as a type parameter and the degree at runtime;
-    admissible degrees have odd prime factors $\le 127$ and 2-part $\le 128$; data above 128
-    generated on request. Measured there: preparing a degree is set by its tower degree $D(L)$
-    (seconds for $D \le 4\,620$, $L \le 4\,620$; 900 of the 3 755 pairwise lcms above 128 have
-    $D > 10^6$, expected infeasible), and products are expected to cost about 0.3 µs at 256 bits,
-    3 µs at 1155. R5 needs only `DynNim{2}`. Then tests and a benchmark first.
+- **J11 — Dynamic degrees, remaining** (approved 2026-12-15: "Build all of these!"; the type is
+  done, see *Done*): profile the ~30 ns floor of a `DynNim` product at small degrees (three table
+  walks and state lookups, unprofiled); a thread-contention test of the first-use preparation;
+  `DynNim` ↔ Conway fields (`embed`); whether to ship data for a few degrees above 128 (ADR-0006
+  says no; generating takes seconds).
 - **J9b — Smallest field for the Conway representation and the others** (requested by the
   maintainer 2026-11-20, to be implemented with or after J1a/J1b; $\overline{\mathbb{F}}_2$ after
   J7; the nimber part, J9, is done): for an element `x` of a Conway field $\mathbb{F}_{2^k}$ (any
@@ -221,6 +198,29 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J11 — `DynNim{W}`, a dynamic-degree element type for $\mathbf{On}_2$** (proposed by the
+  maintainer, ADR-0006 accepted, approved and done 2026-12-15): one concrete type
+  `(d::UInt16, r::NTuple{W, UInt64})` (24 bytes for `W = 2`); mixed degrees computed in the field
+  of the lcm; `minimal_degree`, `reduce_degree` (type-stable), `==`/`hash` agreeing with
+  `Nim`/`Nimber`; inverses by Itoh–Tsujii on a Frobenius table. Degrees $\le 128$ built in,
+  admissible degrees above 128 from `load_nim_degree!` and `research/dynamic_degree/rank_wide.jl`
+  (R1 with `BigInt` ranks, byte-identical to R1 at $n = 12, 30, 60$). Products 29–82 ns up to
+  degree 128, 0.18 µs at 255, 2.7 µs at 1155; mixed-degree code about 3× faster than with `Any`.
+  JET clean on the hot path. Details in `src/dynnim.md`.
+- **R5 — The subfield-lattice prior** (approved and done 2026-12-15): SRM over the divisor
+  lattice of $n = 12, 16$ against a fixed class, polynomial targets with coefficients in an
+  unknown subfield and $\mathbb{F}_{2^d}$-linear layers; noiseless. The counting prediction holds:
+  $\lceil dN/n\rceil$ samples instead of $N$ (30 of 33 configurations exactly, 3 one more), about
+  $n/d$ instead of $n$ for layers, and SRM matches the oracle that knows $d$. Code
+  `research/finite_learning/SubfieldLattice.jl`, `r5_experiment.jl`; results in
+  [[Learning as decoding]] ("Results of R5").
+- **R6 — The Cartesian difference structure in Lean** (approved and done 2026-12-15):
+  `lean/FiniteFields/DifferenceCategory.lean`, no `sorry`, standard axioms only: Cartesian left
+  additive and Cartesian difference categories (Alvarez-Picallo–Lemay, Sections 2.1, 4.1, 4.2),
+  the instance for abelian groups and arbitrary functions (their Proposition 5.3), linear maps =
+  additive maps, and for a finite field the trace pairing on $K^k$: nondegenerate, unique
+  adjoints, a dagger (involutive, contravariant, unital). Note
+  [[Functions over a finite field form a Cartesian difference category]].
 - **R4 — The large-field experiment** (approved 2026-12-15: "Approve R4"; done 2026-12-15):
   algebraic learner over $\mathbb{F}_{2^n}$ vs. over $\mathbb{F}_2$ on bits vs. RDA vs. a small
   network, $n = 8, 16$, $k = 1, 2, 4$, affine and quadratic targets, 0 and 10 % noise; code and
