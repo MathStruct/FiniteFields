@@ -4,8 +4,8 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-15 (J11, R5, R6 built; finite learning theory, on branch
-`claude/compassionate-dijkstra-7tnxo3`, based on PR #10's `vibe/finite-learning-theory`); before
+**Last updated:** 2026-12-15 (J11, R5, R6 built; finite learning theory, PR #10
+`vibe/finite-learning-theory`, merged into `main` at the maintainer's request); before
 that 2026-11-21, on branch **`dev-danielb`** (the working branch; pushed).
 `plan/agents-handoff` is merged into it and no longer used.
 
