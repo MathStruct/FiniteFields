@@ -1,22 +1,33 @@
 using Test
 
+# Each file's time is printed as it finishes, so a slow or stuck file shows in the CI log.
+const SUITES = [
+        ("nimber fields", "nimber.jl"),
+        ("nimber fields above GF(256)", "nimber_large.jl"),
+        ("fast strategies for the large levels (J2a)", "nimber_fast.jl"),
+        ("bulk and array operations (J8)", "bulk.jl"),
+        ("constant times array in broadcasts (J8c)", "constmul.jl"),
+        ("default strategy of inv", "inv_default.jl"),
+        ("smallest field of an element (J9)", "subfield.jl"),
+        ("polynomial-basis and Conway fields (J1a)", "conway.jl"),
+        ("pseudo-Conway fields from On_2 (J1a)", "pseudo_conway.jl"),
+        ("table strategies for small polynomial-basis fields (J1a)", "polytables.jl"),
+        ("inversion strategies (J3)", "inversion.jl"),
+        ("rank-encoded fields GF(2^n) in On_2 (J10)", "nimfield.jl"),
+        ("dynamic degrees DynNim (J11)", "dynnim.jl"),
+        ("printing", "printing.jl"),
+    ]
+
 @testset "FiniteFieldArithmetic" begin
-    @testset "nimber fields" include("nimber.jl")
-    @testset "nimber fields above GF(256)" include("nimber_large.jl")
-    @testset "fast strategies for the large levels (J2a)" include("nimber_fast.jl")
-    @testset "bulk and array operations (J8)" include("bulk.jl")
-    @testset "constant times array in broadcasts (J8c)" include("constmul.jl")
-    @testset "default strategy of inv" include("inv_default.jl")
-    @testset "smallest field of an element (J9)" include("subfield.jl")
-    @testset "polynomial-basis and Conway fields (J1a)" include("conway.jl")
-    @testset "pseudo-Conway fields from On_2 (J1a)" include("pseudo_conway.jl")
-    @testset "table strategies for small polynomial-basis fields (J1a)" include("polytables.jl")
-    @testset "inversion strategies (J3)" include("inversion.jl")
-    @testset "rank-encoded fields GF(2^n) in On_2 (J10)" include("nimfield.jl")
-    @testset "dynamic degrees DynNim (J11)" include("dynnim.jl")
-    @testset "printing" include("printing.jl")
+    for (name, file) in SUITES
+        t = @elapsed @testset "$name" include(file)
+        println("  ", rpad(file, 60), round(t; digits = 1), " s")
+        flush(stdout)
+    end
     @testset "static checks" begin
-        include("aqua.jl")
-        include("jet.jl")
+        t = @elapsed include("aqua.jl")
+        println("  ", rpad("aqua.jl", 60), round(t; digits = 1), " s"); flush(stdout)
+        t = @elapsed include("jet.jl")
+        println("  ", rpad("jet.jl", 60), round(t; digits = 1), " s"); flush(stdout)
     end
 end
