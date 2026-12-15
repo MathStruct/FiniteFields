@@ -33,7 +33,8 @@ starting a backlog section the maintainer has not approved.
 - **ADR-0006, the dynamic-degree type J11** (maintainer 2026-12-15: "Write the ADR for J11. How
   expensive would it be to calculate higher degrees? Maybe let 127 be the highest field of prime
   degree, but maybe support combinations beyond that"). [[ADR-0006 A dynamic-degree element type
-  for On2]], status *proposed*. It recommends `DynNim{W}`: the width as a type parameter and the
+  for On2]], **accepted** by the maintainer the same day ("Accept ADR-0006"); J11 itself is
+  not yet approved for implementation. It recommends `DynNim{W}`: the width as a type parameter and the
   degree at runtime. Admissible degrees have odd prime factors $\le 127$ (no new Lenstra
   $\alpha_u$) and 2-part $\le 128$; data above 128 are generated on request.
 
@@ -222,7 +223,7 @@ every element.
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
 1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
-   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15; its ADR-0006 is proposed, awaiting acceptance: width `W`, degree cap, data on request, name) (Backlog). PR #10 carries the revisions.
+   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15; its ADR-0006 is accepted; implementation not yet approved; the name `DynNim` is a working name) (Backlog). PR #10 carries the revisions.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be

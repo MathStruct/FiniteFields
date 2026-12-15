@@ -163,8 +163,10 @@ Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 ap
   tables). Exact, not fast; sizes grow with the lcm. The nimber quadratic closure (all
   $2^{2^k}$) is the cheap special case. After J1–J3. Lean counterpart:
   `AlgebraicClosure (ZMod 2)`.
-- **J11 — A dynamic-degree element type for $\mathbf{On}_2$, $n \le 128$** (proposed by the
-  maintainer 2026-12-15, not approved). One concrete type holding `(degree, rank)`, e.g.
+- **J11 — A dynamic-degree element type for $\mathbf{On}_2$** (proposed by the maintainer
+  2026-12-15, not approved; its ADR-0006 accepted 2026-12-15, which fixes the design as
+  `DynNim{W}`, `(d::UInt16, r::NTuple{W, UInt64})`, and supersedes the first sketch below where
+  they differ). First sketch: one concrete type holding `(degree, rank)`, e.g.
   `DynNim(d::UInt8, r::UInt128)`, the element of rank `r` in `nim_field(d)` (ADR-0005), so that
   code mixing degrees at runtime is type-stable: today each degree is its own type (`Nimber`,
   `Nim{N, T}`), mixed products promote through `nim_lcm_type`, and `reduce_field` is
@@ -186,8 +188,8 @@ Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 ap
   - Relation to J7: J7 is the unbounded $\overline{\mathbb{F}}_2$ via Conway polynomials; J11 is
     its bounded, canonical first step on $\mathbf{On}_2$ and could become J7's representation
     up to degree 128.
-  - **ADR written:** [[ADR-0006 A dynamic-degree element type for On2]] (proposed 2026-12-15,
-    not accepted): `DynNim{W}` with the width as a type parameter and the degree at runtime;
+  - **ADR accepted:** [[ADR-0006 A dynamic-degree element type for On2]] (accepted 2026-12-15,
+    maintainer: "Accept ADR-0006"; implementing J11 is not yet approved): `DynNim{W}` with the width as a type parameter and the degree at runtime;
     admissible degrees have odd prime factors $\le 127$ and 2-part $\le 128$; data above 128
     generated on request. Measured there: preparing a degree is set by its tower degree $D(L)$
     (seconds for $D \le 4\,620$, $L \le 4\,620$; 900 of the 3 755 pairwise lcms above 128 have

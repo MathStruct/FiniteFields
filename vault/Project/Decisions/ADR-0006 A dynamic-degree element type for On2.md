@@ -1,6 +1,8 @@
 #design #characteristic-2 #implementation
 
-> **Status:** proposed (2026-12-15), not accepted. The maintainer proposed the type (backlog
+> **Status:** accepted (2026-12-15, maintainer: "Accept ADR-0006"); implementing J11 is a
+> separate approval, not yet given. The name `DynNim` stays the working name until the
+> maintainer chooses otherwise. The maintainer proposed the type (backlog
 > J11, 2026-12-15) and asked for this ADR, with two questions: what higher degrees would cost, and
 > whether to cap prime degrees at 127 while allowing composite degrees above 128. The proposal:
 > one type `DynNim{W}` whose degree is a runtime value and whose storage width `W` (64-bit words)
@@ -115,7 +117,7 @@ few degrees can be resident at once.**
 1. **Cap at 128** (J11 as first written): `DynNim` holds `(d::UInt8, r::UInt128)`, and an lcm
    above 128 throws. Simple; the data exist. As measured, `sizeof` is 32 bytes (`UInt128`
    aligns to 16), not the 17 the backlog estimated.
-2. **Width as a type parameter, degree at runtime** (proposed): `DynNim{W}` holds
+2. **Width as a type parameter, degree at runtime** (chosen): `DynNim{W}` holds
    `(d::UInt16, r::NTuple{W, UInt64})`, so any admissible $L \le 64W$ works. `DynNim{2}` covers
    today's fields in 24 bytes (`sizeof`, measured) and `DynNim{16}` covers up to 1024. The type is
    fixed for a computation, so the code stays type-stable; only the degree varies.
@@ -125,7 +127,7 @@ few degrees can be resident at once.**
 4. **A small union** (`isbits` up to 128, a heap type above): small unions are union-split, but
    the return type of `*` then depends on the values, which is what J11 was meant to remove.
 
-## Decision (proposed)
+## Decision
 
 Option 2, with these rules:
 
