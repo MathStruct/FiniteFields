@@ -78,25 +78,12 @@ comes first in every section.
 
 ## R — Research
 
-- **R3 — Lean: tower digits = binary digits (DiMuro's Lemma 1.1)** (approved 2026-11-21: "lean
-  proof approved! Add it to the backlog."). The one unformalized link between the R1 data (ranks
-  computed with tower digits: monomials in the $\chi_r$ times finite nimber bits) and
-  `nimSum_lt_of_rank_lt` (binary digits). On CombinatorialGames' `Nimber`:
-  1. one step: CombinatorialGames' `IsRing.eval_eq_of_lt` already says that for a ring $x$ with
-     `X ^ n ≤ leastNoRoots x` and $p$ of degree $< n$ with coefficients $< x$, the nim value
-     $p(x)$ is the ordinal `oeval x p` $= [x^{n-1} a_{n-1} + \dots + a_0]$ (this *is* Lemma 1.1);
-  2. nesting: iterate it over a tower $g_1 < \dots < g_k$ to get the ordinal of
-     $\sum_e g_k^{e_k} \cdots g_1^{e_1} c_e$, and prove that the ordinal order on such elements is
-     lexicographic in (monomial, then $c_e$), i.e. that the colex order on tower digits equals
-     `digits_strictMono`'s order on binary digits (a statement about ordinal arithmetic:
-     Cantor normal form base $x$ versus base 2);
-  3. conclude: for a finite subfield given in a tower, the reduced echelon basis for tower digits
-     is the one for binary digits, so `nimSum_lt_of_rank_lt` applies to the R1 ranks.
-  Hypotheses of step 1 for a concrete $x$ (that $x$ is a field and the degree of
-  `leastNoRoots x`) are *inputs* here, not proved: for $x = \omega$ that is exactly the
-  `proof_wanted leastNoRoots_omega0` ($\omega^3 = 2$) of CombinatorialGames. Proving the
-  concrete relations (Theorem 3.1, Lenstra's $\alpha_u$, R1's 17 new values) is a separate, much
-  larger task, not part of R3 (not approved).
+- **R3b — Lean: the concrete tower relations** (proposed, **not approved**; split off R3). R3
+  takes, for each generator, "is a ring ${*}2^a$, $X^u \le$ `leastNoRoots`, above the tower below
+  it" as hypotheses. Proving them for R1's generators means DiMuro's Theorem 3.1 and Lenstra's
+  $\alpha_u$: starting with CombinatorialGames' `proof_wanted`s `IsRing.two_two_pow`,
+  `IsField.two_two_pow` and `leastNoRoots_omega0` ($\omega^3 = 2$). Much larger than R3; would
+  best go upstream to CombinatorialGames.
 
 The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved and done, see
 *Done*; notes [[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]],
@@ -233,11 +220,20 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
   basis, `embed` by the inclusions of $\mathbf{On}_2$, `==`/`hash`/promotion across all degrees,
   `minimal_degree`/`reduce_field` (J9b for the default). Products 3.6–58 ns. Details in
   `src/nimfield.md`.
+- **R3 — Lean: tower digits = binary digits** (approved 2026-11-21, done 2026-12-15):
+  `lean/FiniteFields/TowerDigits.lean`, no `sorry`, standard axioms. Every tower digit
+  $g_k^{e_k} \cdots g_1^{e_1} {*}2^c$ is ${*}2^{a_k e_k + \dots + a_1 e_1 + c}$
+  (`pow_mul_two_opow`, from CombinatorialGames' `IsRing.pow_mul_eq`; nesting by
+  `DigitSystem.extend`/`Realizes.extend`); so the ordinal order is colex on tower digits
+  (`Realizes.sum_lt_sum_iff`) and ranks from a reduced echelon basis in tower digits are
+  order-preserving (`Realizes.nimSum_lt_of_rank_lt`). The generators' hypotheses (ring, degree of
+  `leastNoRoots`, above the tower) are inputs; proving them for R1's towers is R3b. Note:
+  [[Rank encoding is order-preserving]], "Step 1 in Lean: tower digits are binary digits".
 - **R2 — The rank encoding is order-preserving** (approved and done 2026-11-21): proof written out
   ([[Rank encoding is order-preserving]]); formalized in Lean without `sorry`, on
   CombinatorialGames' `Nimber` (`lean/FiniteFields/RankEncoding.lean`,
   `lean/FiniteFields/NimberDigits.lean`, `nimSum_lt_of_rank_lt`), with binary digits; the link to
-  the tower digits of R1 (DiMuro Lemma 1.1) not formalized.
+  the tower digits of R1 (DiMuro Lemma 1.1) is R3.
 - **R1 — Canonical extension of the nimbers, step 2** (approved and done 2026-11-21): research
   implementation of Conway's $\mathbf{On}_2$ below $\omega^{\omega^\omega}$
   (`research/nimber_closure/`); Lenstra's $\alpha_u$ for every prime $u \le 127$ (13 reproduce

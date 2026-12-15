@@ -4,10 +4,10 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-15 (J11, R5, R6 built; finite learning theory, PR #10
-`vibe/finite-learning-theory`, merged into `main` at the maintainer's request); before
-that 2026-11-21, on branch **`dev-danielb`** (the working branch; pushed).
-`plan/agents-handoff` is merged into it and no longer used.
+**Last updated:** 2026-12-15 (R3, tower digits = binary digits in Lean; committed on the
+session branch `claude/compassionate-dijkstra-7tnxo3`, not pushed). Before that the same day: J11,
+R5, R6 built; finite learning theory, PR #10 `vibe/finite-learning-theory`, merged into `main` at
+the maintainer's request. Working branch per `AGENTS.md`: **`dev-danielb`**.
 
 ## Stage
 
@@ -24,12 +24,29 @@ is the next item? Please implement!", then chose J9 when asked which) and **J1a*
 "Please implement the next item!", then chose J1a, Conway fields, when asked which) and **J3**
 (2026-11-21: "Why is J3 not approved? I would say I approve it!"), **ADR-0005 and R1**
 (2026-11-21: "Approve ADR-0005 and R1, go ahead with step 2"), **J10 and R2** (2026-11-21:
-"J10 & R2 approved!"), **R4** (2026-12-15: "Approve R4"), **J11, R5 and R6** (2026-12-15:
+"J10 & R2 approved!"), **R3** (2026-11-21: "lean proof approved!"; done
+2026-12-15), **R4** (2026-12-15: "Approve R4"), **J11, R5 and R6** (2026-12-15:
 "Build all of these!", after ADR-0006 was accepted), and the Lean connection to CombinatorialGames' `Nimber` (2026-11-21: "I'd
 say approved. If the proof is not in mathlib but some other lean library use it!"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+
+- **R3, tower digits = binary digits in Lean** (maintainer 2026-12-15: "Do R3 then!").
+  `lean/FiniteFields/TowerDigits.lean` (no `sorry`; `#print axioms`: `propext`,
+  `Classical.choice`, `Quot.sound`; full `lake build` passes). Every tower digit
+  $g_k^{e_k} \cdots g_1^{e_1} {*}2^c$ is the single power of two
+  ${*}2^{a_k e_k + \dots + a_1 e_1 + c}$ (`pow_mul_two_opow`, from CombinatorialGames'
+  `IsRing.pow_mul_eq`; nested through `DigitSystem.extend`/`Realizes.extend`), with the exponent
+  strictly increasing in the tower order. Hence the ordinal order is colex on tower digits
+  (`Realizes.sum_lt_sum_iff`) and ranks from an echelon basis in tower digits, as R1 computes
+  them, are order-preserving (`Realizes.nimSum_lt_of_rank_lt`). Note
+  [[Rank encoding is order-preserving]], new section "Step 1 in Lean: tower digits are binary
+  digits". **Hypotheses, not proved:** for each generator, ring of the form ${*}2^a$,
+  $X^u \le$ `leastNoRoots`, and $g_{j-1}^{u_{j-1}} \le g_j$; for R1's towers that is DiMuro
+  Thm 3.1/Lenstra, and CombinatorialGames still has `IsRing.two_two_pow` and $\omega^3 = 2$ as
+  `proof_wanted`, so no concrete tower is instantiated (proposed as R3b, not approved).
+  Not checked: CI (`lean.yml`); the Quartz rendering of the note.
 
 - **J11, R5, R6 built** (maintainer 2026-12-15: "Build all of these!", meaning the three
   unapproved items of the finite-learning program).
@@ -222,11 +239,10 @@ every element.
 ## Open questions for the maintainer
 
 00. **Next:** within the approved J10, faster `minimal_degree`/`hash`, bulk operations for `Nim`,
-   and `embed` between `Nim` and the Conway fields remain (Backlog). Approved, not started:
-   **R3**, the Lean proof that tower digits and binary digits give the same order (DiMuro's
-   Lemma 1.1; CombinatorialGames' `IsRing.eval_eq_of_lt` covers one step; plan in the Backlog).
-   Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
-   J9b for Conway fields.
+   and `embed` between `Nim` and the Conway fields remain (Backlog). R3 is done. Not approved:
+   **R3b**, Lean proofs of the concrete relations ($\omega^3 = 2$, `IsRing (∗2^2^n)`, Lenstra's
+   $\alpha_u$) that R3 takes as hypotheses; J9b for Conway fields. Also open: the CI job
+   "Julia min" fails before testing ([[Problems]], FF-P3).
 0. **J1a decisions taken provisionally (2026-11-21), please confirm or change:**
    (a) the nimber ↔ Conway isomorphism sends $\alpha_{2^k}$ to the *smaller integer* of the two
    compatible roots ($r_3 =$ `0x61` in GF(256); table in `src/polyfield.md`); (b) no implicit

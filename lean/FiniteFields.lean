@@ -2,6 +2,7 @@ import Mathlib.Algebra.Field.ZMod
 import FiniteFields.RankEncoding
 import FiniteFields.NimberDigits
 import FiniteFields.DifferenceCategory
+import FiniteFields.TowerDigits
 
 namespace FiniteFields
 

@@ -14,7 +14,12 @@
 > Lean (complete, no `sorry`, only the standard axioms): `lean/FiniteFields/RankEncoding.lean`
 > (`spanSum_strictMono`, `spanSum_lt_of_rank_lt`: step 2) and `lean/FiniteFields/NimberDigits.lean`
 > (`digits_add`, `digits_strictMono`, `nimSum_lt_of_rank_lt`: step 1 for binary digits, on
-> CombinatorialGames' `Nimber`, and the theorem for nimbers).
+> CombinatorialGames' `Nimber`, and the theorem for nimbers) and `lean/FiniteFields/TowerDigits.lean`
+> (`pow_mul_two_opow`, `DigitSystem.Realizes.extend`, `Realizes.sum_lt_sum_iff`,
+> `Realizes.nimSum_lt_of_rank_lt`: tower digits are binary digits, step 1 as stated, given the
+> tower's hypotheses).
+> CombinatorialGames: [`Nimber.IsRing.pow_mul_eq`](https://github.com/vihdzp/combinatorial-games/blob/061f2c94f7d7be155dc479675e44effc190e538d/CombinatorialGames/Nimber/SimplestExtension/Algebraic.lean)
+> (DiMuro's Lemma 1.1 for one monomial).
 > Checked numerically: `research/nimber_closure/check_rank_data.jl` (check 5, all elements of 13
 > fields up to $2^{20}$ elements).
 
@@ -108,10 +113,58 @@ $o = 2^{e_1} + 2^{e_2} + \dots$ ($e_1 > e_2 > \dots$), `digits o` $= \{e_1, e_2,
 
 So the theorem holds for every finite $\mathbb{F}_2$-subspace of the nimbers, in particular every
 finite subfield, with "digit" meaning binary digit. The R1 computation used *tower* digits
-(monomials times nimber bits, step 1 above); that both give the same order is DiMuro's Lemma 1.1,
-which stays the one unformalized link between the computed data and the Lean theorem (it is also
-what check 5 of `check_rank_data.jl` tests by brute force). Not formalized either: the existence of
-a reduced echelon basis (standard linear algebra).
+(monomials times nimber bits, step 1 above); the next section proves that both give the same
+order.
+
+## Step 1 in Lean: tower digits are binary digits
+
+`lean/FiniteFields/TowerDigits.lean` (backlog R3; no `sorry`, standard axioms only). The key fact
+is that **every tower digit is a single power of two**:
+$g_k^{e_k} \cdots g_1^{e_1} \cdot {*}2^c = {*}2^{\varphi}$ with
+$\varphi = a_k e_k + \dots + a_1 e_1 + c$ (ordinal arithmetic), where $g_j = {*}2^{a_j}$, and $\varphi$
+is strictly increasing in the tower order (exponent of $g_k$ first, …, then $c$).
+
+- *One generator* (`pow_mul_two_opow`): if $x = {*}2^a$ is a ring with
+  $X^{e+1} \le$ `leastNoRoots x` and $c < a$, then $x^e \cdot {*}2^c = {*}2^{a e + c}$. This is
+  CombinatorialGames' `IsRing.pow_mul_eq` (nim product = ordinal product, DiMuro's Lemma 1.1)
+  together with $(2^a)^e \cdot 2^c = 2^{a e + c}$.
+- *Nesting* (`DigitSystem.extend`, `Realizes.extend`): a `DigitSystem ι` is an ordered index type
+  of digits with a strictly increasing exponent map $\iota 	o$ `Ordinal` bounded by `bound`;
+  `Realizes t` says digit $i$ is the nimber ${*}2^{\exp i}$. The base is the bits of
+  ${*}2^A$ (`base A`); a generator $x = {*}2^a$ of degree $n$ with `bound` $\le a$ (every digit
+  below lies below $x$) gives the digits $x^e \cdot d$ on `Lex (Fin n × ι)` with exponent
+  $a e + \exp d$ and bound $a n$. So the next generator needs $a n \le a'$, i.e.
+  $x^n \le x'$ as ordinals: the generator lies above the tower below it.
+- *Transfer* (`Realizes.digits_sum`, `Realizes.sum_lt_sum_iff`): the binary digits of
+  $\sum_{s \in S} t_s$ are the image of $S$, so the ordinal order is colex on tower digits.
+- *The theorem for R1's data* (`Realizes.nimSum_lt_of_rank_lt`): a reduced echelon family
+  for the *tower* order is one for binary digits (the largest digit and membership go through
+  the strictly increasing exponent map), so `nimSum_lt_of_rank_lt` applies: ranks computed from
+  tower digits enumerate the subfield in increasing order.
+
+```lean
+theorem pow_mul_two_opow {x : Nimber} {a c : Ordinal} {e : ℕ} (hx : IsRing x)
+    (ha : x = ∗(2 ^ a)) (hl : .some (X ^ (e + 1)) ≤ leastNoRoots x) (hc : c < a) :
+    x ^ e * ∗(2 ^ c) = ∗(2 ^ (a * e + c))
+
+theorem Realizes.nimSum_lt_of_rank_lt {D : DigitSystem ι} {t : ι → Nimber} (ht : D.Realizes t)
+    (B : ℕ → Finset ι) (hne : ∀ i, (B i).Nonempty)
+    (hp : StrictMono fun i => (B i).max' (hne i))
+    (hred : ∀ i j, i ≠ j → (B i).max' (hne i) ∉ B j) {e e' : Finset ℕ}
+    (h : ∑ i ∈ e, (2 : ℕ) ^ i < ∑ i ∈ e', (2 : ℕ) ^ i) :
+    ∑ i ∈ e, ∑ s ∈ B i, t s < ∑ i ∈ e', ∑ s ∈ B i, t s
+```
+
+**Hypotheses, not proved.** For each concrete generator the proof takes as *inputs* that it is
+a ring of the form ${*}2^a$, that $X^{u} \le$ `leastNoRoots` (every polynomial of degree $< u$
+over it has a root below it), and that $g_{j-1}^{u_{j-1}} \le g_j$. For R1's generators
+($\chi_r$, Lenstra's $\alpha_u$) these are DiMuro's Theorem 3.1 and Lenstra's computations, which
+are not formalized: even `IsRing (∗(2 ^ 2 ^ n))` and $\omega^3 = 2$ (`leastNoRoots_omega0`) are
+still `proof_wanted` in CombinatorialGames, so no concrete tower is instantiated in Lean (the file
+has an abstract two-generator `example`). Every ring is of the form ${*}2^a$
+(CombinatorialGames' `isGroup_iff_mem_range_two_opow`), so `ha` costs nothing. Check 5 of
+`check_rank_data.jl` tests the concrete towers by brute force. Not formalized either: the existence
+of a reduced echelon basis (standard linear algebra).
 
 ## Remarks
 
