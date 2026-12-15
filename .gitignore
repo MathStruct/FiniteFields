@@ -3,6 +3,7 @@
 
 # Julia
 /julia/**/Manifest.toml
+/research/**/Manifest.toml
 
 # Lean
 /lean/.lake/

@@ -192,7 +192,8 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 - **R4 — The large-field experiment** (approved 2026-12-15: "Approve R4"; done 2026-12-15):
   algebraic learner over $\mathbb{F}_{2^n}$ vs. over $\mathbb{F}_2$ on bits vs. RDA vs. a small
   network, $n = 8, 16$, $k = 1, 2, 4$, affine and quadratic targets, 0 and 10 % noise; code and
-  data in `research/finite_learning/`, results in [[Learning as decoding]] ("Results of R4").
+  data in `research/finite_learning/` (Julia, on FiniteFieldArithmetic.jl), results in
+  [[Learning as decoding]] ("Results of R4").
   Conjecture supported (counting-bound gap on clean data, qualitative gap under noise).
 
 - **J10 — Rank-encoded $\mathbb{F}_{2^n}$ for every $n \le 128$** (approved and done 2026-11-21):
