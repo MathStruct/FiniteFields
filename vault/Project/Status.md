@@ -56,8 +56,13 @@ starting a backlog section the maintainer has not approved.
     instance like `isTower_F4`, so it stays out; it remains on that branch.
   - Verified after the merge: `lake build` (no `sorry`, standard axioms), the full `Pkg.test()`
     (2 649 625 tests), `test_r4.jl`, `test_r5.jl`, `checks.py`, all locally. **Full CI** (run
-    49635524409 on `cf14f6a`): Lean, Julia 1, Quartz pass; Julia min fails, now because Julia
-    1.10.0 does not start on the runner ([[Problems]], FF-P4, open; fix needs a decision).
+    49635524409 on `cf14f6a`): Lean, Julia 1, Quartz pass; Julia min failed (1.10.0 did not start,
+    FF-P4). Then (maintainer: "Just choose a Julia version that works"): 1.10.14 stalls in
+    `nimber_large.jl` (FF-P5, open), 1.11 and 1.12 pass all functional tests; their Aqua/JET
+    findings fixed (`StaticImages` constructor, `CLMul` polynomial-level method restricted to
+    `UInt64`/`UInt128`); **package floor now Julia 1.11**, CI tests `"1"` and `"1.11"`; the test
+    runner prints each file's time. **Full CI run 49673349184 on `fcb7f1d`: all jobs pass**, the
+    first green Full CI.
 
 - **J11, R5, R6 built** (maintainer 2026-12-15: "Build all of these!", meaning the three
   unapproved items of the finite-learning program).
@@ -341,8 +346,8 @@ every element.
 00. **Next:** within the approved J10, faster `minimal_degree`/`hash` and bulk operations for
    `Nim` remain (Backlog). Within J1a: bulk operations for `PolyElement`, and (low priority) the AES/GHASH isomorphisms, option (c).
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
-   J9b for Conway fields. **CI "Julia min"** (FF-P4): test the latest 1.10.x (`"lts"`/`"1.10"`)
-   instead of exactly 1.10.0, or raise the `[compat]` floor?
+   J9b for Conway fields. Julia 1.10 support dropped (floor 1.11) because the tests stall there
+   (FF-P5, open); say if 1.10 matters and it should be investigated.
 0. **J1a decisions taken provisionally (2026-11-21), please confirm or change:**
    (a) *confirmed 2026-11-21, see "Decisions in force"*; (b) no implicit
    promotion or `==` between fields: maps only through `embed`; (c) names `PolyElement`,

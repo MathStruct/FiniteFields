@@ -59,7 +59,7 @@ Do not use this log as a substitute for feature planning; planned work belongs i
   this entry was written on `main` without it and came in when `main` was merged into
   `dev-danielb`. Not verified: a CI run with the fix, and whether the tests pass on Julia 1.10.
 
-## FF-P4 — CI job "Julia min": Julia 1.10.0 does not start on the runner (open, 2026-12-15)
+## FF-P4 — CI job "Julia min": Julia 1.10.0 does not start on the runner (resolved, 2026-12-15)
 
 - **Where:** `.github/workflows/julia.yml`, matrix entry `julia: "min"`, step
   `julia-actions/setup-julia@v2`.
@@ -75,4 +75,22 @@ Do not use this log as a substitute for feature planning; planned work belongs i
   `"lts"` or `"1.10"` (the latest 1.10.x) instead of `"min"`; *expectation, not verified*: a later
   1.10.x patch release ships an `openlibm` without the executable-stack requirement. Or raise the
   `[compat]` floor. Which version "min" should mean is the maintainer's decision.
+- **Resolution (2026-12-15, maintainer: "Just choose a Julia version that works"):** the latest
+  1.10.x (1.10.14) starts, but its tests stall (FF-P5). On 1.11 and 1.12 all functional tests
+  pass; the Aqua (1.11) and JET (1.12) findings they showed are fixed (commit `fcb7f1d`). The
+  package's floor is now **Julia 1.11** (`[compat]`), and CI tests `"1"` and `"1.11"` (latest
+  patch, not `"min"`). Full CI run 49673349184 on `fcb7f1d`: all jobs pass.
+
+## FF-P5 — On Julia 1.10 the test suite stalls in `nimber_large.jl` (open, 2026-12-15)
+
+- **Where:** `julia/FiniteFieldArithmetic.jl/test/nimber_large.jl` (fields GF(2^16) … GF(2^128)),
+  Julia 1.10.14 on the GitHub runner.
+- **Reproduction:** Full CI run 49665642543 (commit `724f64b`, which prints each file's time):
+  `nimber.jl` 3.8 s, then `nimber_large.jl` had not finished after 16 minutes (cancelled). An
+  earlier run (49656419227) ran 38 minutes without finishing the suite.
+- **Expected / elsewhere:** 26 s on Julia 1.13 (local), 110–122 s on the CI runners for 1.11/1.12.
+- **Cause:** not investigated; Julia 1.10 could not be run in this container (no binary
+  available). *Conjecture:* compile time of the unrolled/`@generated` large-level code on 1.10.
+- **Consequence:** the package requires Julia 1.11 (FF-P4's resolution). Supporting 1.10 again
+  would need this investigated first.
 
