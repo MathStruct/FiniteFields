@@ -30,16 +30,17 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 
-- **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"). `research/finite_learning/`:
-  `nimfield.py` (nimber GF(2^8), GF(2^16) in Python: no Julia in the container), `learners.py`
-  (Gaussian elimination/RANSAC over $\mathbb{F}_{2^n}$ and over $\mathbb{F}_2$, reverse derivative
-  ascent, a numpy MLP), `test_r4.py` (written first; passes), `r4_experiment.py`; 2 112 runs in
-  about 19 min, data in `results/`. Result in [[Learning as decoding]], "Results of R4": the field
-  learner is exact at the first grid point $\ge N$ samples, the bit learner needs about $N_2$
-  (up to 128× more); with 10 % noise the field learner is exact everywhere by $m = 32$, the bit
-  learner fails on all quadratic targets; RDA and the untuned network fail almost everywhere.
-  Not checked: Python nimber tables against the Julia package directly; tuned generic learners;
-  non-minimal RANSAC; $n = 32$.
+- **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"; ported to Julia the same
+  day at the maintainer's request). `research/finite_learning/` is a Julia environment:
+  `FiniteLearning.jl` (Gaussian elimination/RANSAC generic over any field of the package and
+  bit-packed over GF(2), reverse derivative ascent, an MLP), `test_r4.jl` (written first, passes,
+  JET clean), `r4_experiment.jl` (2 112 runs, about 14 min), `bench_solve.jl`. Result in
+  [[Learning as decoding]], "Results of R4": the field learner is exact at the first grid point
+  $\ge N$, the bit learner needs about $N_2$ (up to 128× more); with 10 % noise the field learner
+  is exact everywhere by $m = 32$, the bit learner fails on 5 of 6 quadratic targets; RDA and the
+  untuned network fail almost everywhere. The first Python run (commit `3e751b5`, removed) gave
+  the same conclusions. `Pkg.test()` of FiniteFieldArithmetic passes (2 622 552 checks).
+  Not checked: tuned generic learners; non-minimal RANSAC; $n = 32$; CI.
 
 - **Finite learning theory, research notes** (maintainer 2026-12-15: "I wanna explore whether there
   is a realistic finite learning theory", then "Fix and add note"). Revised the two notes of PR #10
@@ -176,8 +177,11 @@ every element.
   `releases.lean-lang.org`, `cache.mathlib.org`, `pkg.julialang.org`). Start sessions with
   `MathStruct/FiniteFields` as the source; this session still pushes through GitHub's redirect from
   the old `DanielBoigk/FiniteFields` URL.
-- No system Julia in the container: `nix develop .#julia -c julia ...` fetches Julia 1.13.1.
-  The bench environment uses `[sources]` (Julia ≥ 1.11).
+- No system Julia in the container: `nix develop .#julia -c julia ...` fetches Julia 1.13.1
+  (about 30 s). The bench environment uses `[sources]` (Julia ≥ 1.11).
+- 2026-12-15: the Default environment refuses `pkg.julialang.org`; this session moved to the
+  **FiniteFields** environment (network only) and packages then resolved. An earlier R4 run in
+  Python was written because Julia was wrongly assumed unavailable: use the Nix shell.
 - On 2026-11-20 the session's network refused `pkg.julialang.org` (registry update failed); tests
   and benchmarks still ran from the packages already in `~/.julia`. A new dependency would need
   the **FiniteFields** environment.

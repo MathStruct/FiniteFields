@@ -123,10 +123,13 @@ an arbitrary polynomial basis the classes exist too, but the embeddings between 
 
 ## Results of R4 (2026-12-15)
 
-> Code: `research/finite_learning/` (`nimfield.py` nimber fields, `learners.py`, tests
-> `test_r4.py`, driver `r4_experiment.py`); raw data `results/r4_raw.csv` (2 112 runs), table
-> `results/r4_summary.md`. Python with numpy (the container has no Julia); the fields are the
-> nimbers, products checked against the nimber recursion of `src/nimber.md`.
+> Code: `research/finite_learning/` (Julia environment): `FiniteLearning.jl` (the learners, on
+> FiniteFieldArithmetic.jl's nimber fields `GF256` and `GF2_16`), tests `test_r4.jl` (written
+> first; JET `@test_opt` on the hot paths), driver `r4_experiment.jl`, benchmark
+> `bench_solve.jl`; raw data `results/r4_raw.csv` (2 112 runs, about 14 min), table
+> `results/r4_summary.md`. Julia 1.13.1 from `nix develop .#julia`, 4 cores reported as
+> `graniterapids`. A first run in Python (git history, commit `3e751b5`) gave the same
+> conclusions; the differences are listed under the observations.
 
 **Setup.** Targets $f : \mathbb{F}_{2^n}^k \to \mathbb{F}_{2^n}$, affine ($r = 1$) or quadratic
 ($r = 2$) over $\mathbb{F}_{2^n}$ with uniform random coefficients; $n \in \{8, 16\}$,
@@ -153,11 +156,11 @@ size of the class, $\log_2 |H| = nN$ versus $nN_2$.
 
 | $n$ | $k$ | target | $N$ | $N_2$ | field, $\eta = 0$ | bits, $\eta = 0$ | field, $\eta = 0.1$ | bits, $\eta = 0.1$ |
 |---|---|---|---|---|---|---|---|---|
-| 8 | 2 | quadratic | 6 | 137 | 8 | 128 | 8 | > 4096 (acc 0.06) |
+| 8 | 2 | quadratic | 6 | 137 | 8 | 128 | 16 | > 4096 (acc 0.04) |
 | 8 | 4 | affine | 5 | 33 | 8 | 64 | 8 | 64 |
-| 8 | 4 | quadratic | 15 | 529 | 16 | 512 | 32 | > 4096 (acc 0.003) |
-| 16 | 1 | quadratic | 3 | 137 | 4 | 32 | 4 | > 4096 (acc 0.07) |
-| 16 | 4 | affine | 5 | 65 | 8 | 128 | 8 | 4096 |
+| 8 | 4 | quadratic | 15 | 529 | 16 | 512 | 32 | > 4096 (acc 0.005) |
+| 16 | 1 | quadratic | 3 | 137 | 4 | 32 | 8 | > 4096 (acc 0.03) |
+| 16 | 4 | affine | 5 | 65 | 8 | 128 | 8 | > 4096 (acc 0.51) |
 | 16 | 4 | quadratic | 15 | 2081 | 16 | 2048 | 32 | > 4096 (acc 0.000) |
 
 Observations (all from `results/r4_summary.md` and `r4_raw.csv`):
@@ -170,21 +173,34 @@ Observations (all from `results/r4_summary.md` and `r4_raw.csv`):
    $\mathbb{F}_2$-affine ($x^2$ is $\mathbb{F}_2$-linear), and the solver sets free variables to
    0 after pivoting low-degree monomials first, an implicit Occam bias.
 2. **Noise turns the gap qualitative.** With $\eta = 0.1$ the field learner is exact in all 12
-   noisy configurations by $m = 32$; the bit learner fails on every quadratic target at $m = 4096$
-   (a minimal clean subset of size $N_2 \ge 37$ is too rare for RANSAC at these budgets) and is
-   slow on the affine ones ($n = 16$, $k = 4$: $m^* = 4096$). This is the
-   parity-with-noise/Reed–Solomon contrast of the section above, measured.
+   noisy configurations by $m = 32$. The bit learner fails on 5 of the 6 quadratic targets at
+   $m = 4096$ (a minimal clean subset of $N_2 \ge 137$ rows is too rare for RANSAC at these
+   budgets); the exception is the smallest, $n = 8$, $k = 1$, $N_2 = 37$ ($m^* = 512$). On the
+   affine targets it succeeds up to $N_2 = 33$ and fails at $N_2 = 65$ ($n = 16$, $k = 4$:
+   accuracy 0.51 at $m = 4096$). This is the parity-with-noise/Reed–Solomon contrast of the
+   section above, measured.
 3. **Identification is all or nothing over the field.** Of 864 field runs, none had accuracy
-   strictly between 0.05 and 1; the bit learner had 63 (some output bits right, others not).
+   strictly between 0.05 and 1; the bit learner had 54 (some output bits right, others not).
    Accuracy 1.000 on 1000 test points certifies exact identification with overwhelming
    probability: a wrong field hypothesis errs on $\ge 1 - 2/256$ of inputs (Schwartz–Zippel),
    a wrong bit hypothesis of $\mathbb{F}_2$-degree $\le 2$ on $\ge 1/4$ (minimum distance of the
    Reed–Muller code $\mathrm{RM}(2, nk)$, a fact not re-proved here).
 4. **The generic learners fail at these budgets.** RDA is exact only for $n = 8$, $k = 1$,
-   affine, clean ($m^* = 64$), and below 0.2 accuracy everywhere else. The network reaches
+   affine, clean ($m^* = 256$), and at most 0.37 accurate everywhere else. The network reaches
    1.000 only for $n = 8$, $k = 1$, where $m = 4096$ covers all 256 inputs (memorization), and
-   is below 0.07 for every $k \ge 2$. Neither was tuned (one architecture, one learning rate,
+   is below 0.05 for every $k \ge 2$. Neither was tuned (one architecture, one learning rate,
    fixed epoch and time limits), so this bounds these runs, not the methods.
+5. **Time.** The field learner solves the largest clean case ($n = 16$, $k = 4$, quadratic,
+   $m = 4096$) in 0.6 ms, the bit learner in 0.19 s (Python: 9.7 ms and 0.43 s).
+6. **Julia versus Python run.** Same conclusions; $m^*$ differs in 8 of the 96 rows, all noisy or
+   RDA (different random streams; RANSAC is randomized and time-limited): five by one grid
+   step, RDA by two ($64 \to 256$), and two noisy bit results flipped: $n = 8$, $k = 1$ quadratic now succeeds ($m^* = 512$, Python:
+   failed) and $n = 16$, $k = 4$ affine now fails (Python: $m^* = 4096$). Both sit at the edge
+   of the RANSAC budget, so neither is a stable result.
+7. **The GF(2) specialisation.** `bit_solve` (rows packed in `UInt64` words) agrees with the
+   generic `field_solve` on the package's `GF2` (test) and is faster from about 500 columns:
+   best of three, $m \times N$ = $150 \times 137$: 1.3×, $600 \times 529$: 3.3×,
+   $1100 \times 1000$: 4.8× (`bench_solve.jl`). It pays only for the largest R4 configurations.
 
 **Verdict on the conjecture** "the same bits are easier to learn when the target is structured
 over a large field": supported in this experiment, by the margin the counting bound predicts
@@ -192,8 +208,8 @@ on clean data, and qualitatively under 10 % noise. Not shown: that it holds for 
 models, other target classes, or against tuned generic learners; that the structure can be
 *found* when the field structure is unknown (here the learner is told it).
 
-**Not checked:** the Python nimber tables against the Julia package directly (only against the
-recursion and the field axioms); RANSAC with non-minimal subsets; seeds beyond 3; $n = 32$.
+**Not checked:** RANSAC with non-minimal subsets; seeds beyond 3; tuned generic learners;
+$n = 32$; repeated timings (single runs, except `bench_solve.jl`).
 
 ## What is new and what is not
 
