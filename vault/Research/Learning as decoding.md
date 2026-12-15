@@ -121,12 +121,86 @@ specific to this repository is that $\mathbf{On}_2$ provides every $\mathbb{F}_{
 subfields and inclusions without any choice, so the ordering is canonical uniformly in $n$; with
 an arbitrary polynomial basis the classes exist too, but the embeddings between them are choices.
 
+## Results of R4 (2026-12-15)
+
+> Code: `research/finite_learning/` (`nimfield.py` nimber fields, `learners.py`, tests
+> `test_r4.py`, driver `r4_experiment.py`); raw data `results/r4_raw.csv` (2 112 runs), table
+> `results/r4_summary.md`. Python with numpy (the container has no Julia); the fields are the
+> nimbers, products checked against the nimber recursion of `src/nimber.md`.
+
+**Setup.** Targets $f : \mathbb{F}_{2^n}^k \to \mathbb{F}_{2^n}$, affine ($r = 1$) or quadratic
+($r = 2$) over $\mathbb{F}_{2^n}$ with uniform random coefficients; $n \in \{8, 16\}$,
+$k \in \{1, 2, 4\}$; $m \in \{2, 4, \dots, 4096\}$ uniform training inputs; label noise
+$\eta \in \{0, 0.1\}$ (a label replaced by a different random element); 3 seeds (2 for RDA and
+the network, at $m \in \{64, 256, 1024, 4096\}$). Accuracy: fraction of 1000 fresh inputs whose
+output element is exactly right. Learners:
+
+- **field**: Gaussian elimination over $\mathbb{F}_{2^n}$ on the $N = \binom{k+r}{r}$ monomials;
+  with noise, RANSAC (solves on random $N$-subsets, best agreement; $\le$ 2000 trials, 5 s);
+- **bits**: the same over $\mathbb{F}_2$ on the bit encoding: the $N_2 = \sum_{j \le r}\binom{nk}{j}$
+  $\mathbb{F}_2$-monomials of degree $\le r$ (a field polynomial of degree $r$ has $\mathbb{F}_2$-degree
+  $\le r$), all $n$ output bits at once, same RANSAC;
+- **rda**: reverse derivative ascent (Wilson–Zanasi, Definitions 23–24) on the same features,
+  20 epochs;
+- **mlp**: a ReLU network $2 \times 256$ on the input bits, $n$ sigmoid outputs, Adam,
+  $\le$ 300 epochs or 10 s.
+
+Both algebraic learners are given the correct degree; the difference between them is only the
+size of the class, $\log_2 |H| = nN$ versus $nN_2$.
+
+**$m^*$ = least $m$ on the grid with accuracy 1.000 for every seed** (excerpt; all 96 rows in
+`results/r4_summary.md`):
+
+| $n$ | $k$ | target | $N$ | $N_2$ | field, $\eta = 0$ | bits, $\eta = 0$ | field, $\eta = 0.1$ | bits, $\eta = 0.1$ |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 2 | quadratic | 6 | 137 | 8 | 128 | 8 | > 4096 (acc 0.06) |
+| 8 | 4 | affine | 5 | 33 | 8 | 64 | 8 | 64 |
+| 8 | 4 | quadratic | 15 | 529 | 16 | 512 | 32 | > 4096 (acc 0.003) |
+| 16 | 1 | quadratic | 3 | 137 | 4 | 32 | 4 | > 4096 (acc 0.07) |
+| 16 | 4 | affine | 5 | 65 | 8 | 128 | 8 | 4096 |
+| 16 | 4 | quadratic | 15 | 2081 | 16 | 2048 | 32 | > 4096 (acc 0.000) |
+
+Observations (all from `results/r4_summary.md` and `r4_raw.csv`):
+
+1. **The counting prediction holds.** The field learner reaches exactness at the first grid point
+   $\ge N$ (every configuration, clean data); the bit learner needs on the order of $N_2$, a
+   factor $\approx n$ more for affine and up to 128 times more for quadratic targets
+   ($n = 16$, $k = 4$: 16 versus 2048 samples). The bit learner sometimes succeeds slightly below
+   $N_2$ (e.g. $k = 1$ quadratic, 32 for $N_2 = 137$): a univariate quadratic is
+   $\mathbb{F}_2$-affine ($x^2$ is $\mathbb{F}_2$-linear), and the solver sets free variables to
+   0 after pivoting low-degree monomials first, an implicit Occam bias.
+2. **Noise turns the gap qualitative.** With $\eta = 0.1$ the field learner is exact in all 12
+   noisy configurations by $m = 32$; the bit learner fails on every quadratic target at $m = 4096$
+   (a minimal clean subset of size $N_2 \ge 37$ is too rare for RANSAC at these budgets) and is
+   slow on the affine ones ($n = 16$, $k = 4$: $m^* = 4096$). This is the
+   parity-with-noise/Reed–Solomon contrast of the section above, measured.
+3. **Identification is all or nothing over the field.** Of 864 field runs, none had accuracy
+   strictly between 0.05 and 1; the bit learner had 63 (some output bits right, others not).
+   Accuracy 1.000 on 1000 test points certifies exact identification with overwhelming
+   probability: a wrong field hypothesis errs on $\ge 1 - 2/256$ of inputs (Schwartz–Zippel),
+   a wrong bit hypothesis of $\mathbb{F}_2$-degree $\le 2$ on $\ge 1/4$ (minimum distance of the
+   Reed–Muller code $\mathrm{RM}(2, nk)$, a fact not re-proved here).
+4. **The generic learners fail at these budgets.** RDA is exact only for $n = 8$, $k = 1$,
+   affine, clean ($m^* = 64$), and below 0.2 accuracy everywhere else. The network reaches
+   1.000 only for $n = 8$, $k = 1$, where $m = 4096$ covers all 256 inputs (memorization), and
+   is below 0.07 for every $k \ge 2$. Neither was tuned (one architecture, one learning rate,
+   fixed epoch and time limits), so this bounds these runs, not the methods.
+
+**Verdict on the conjecture** "the same bits are easier to learn when the target is structured
+over a large field": supported in this experiment, by the margin the counting bound predicts
+on clean data, and qualitatively under 10 % noise. Not shown: that it holds for other noise
+models, other target classes, or against tuned generic learners; that the structure can be
+*found* when the field structure is unknown (here the learner is told it).
+
+**Not checked:** the Python nimber tables against the Julia package directly (only against the
+recursion and the field axioms); RANSAC with non-minimal subsets; seeds beyond 3; $n = 32$.
+
 ## What is new and what is not
 
 Everything above except the lattice ordering is textbook coding theory or learning theory,
 restated for this repository. Open, and worth an R-item each:
 
-1. **The large-field conjecture.** At $n = 8, 16$, compare sample counts and running times for
+1. **The large-field conjecture** (R4, done: see *Results of R4* above). At $n = 8, 16$, compare sample counts and running times for
    learning $\mathbb{F}_{2^n}$-affine and low-degree targets with (a) the algebraic learner over
    $\mathbb{F}_{2^n}$, (b) the same learner over $\mathbb{F}_2$ on the bit encoding, (c) reverse
    derivative ascent, (d) a small neural network. Expectation: (a) needs about $N$ samples, the

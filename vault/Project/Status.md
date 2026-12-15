@@ -30,6 +30,17 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"). `research/finite_learning/`:
+  `nimfield.py` (nimber GF(2^8), GF(2^16) in Python: no Julia in the container), `learners.py`
+  (Gaussian elimination/RANSAC over $\mathbb{F}_{2^n}$ and over $\mathbb{F}_2$, reverse derivative
+  ascent, a numpy MLP), `test_r4.py` (written first; passes), `r4_experiment.py`; 2 112 runs in
+  about 19 min, data in `results/`. Result in [[Learning as decoding]], "Results of R4": the field
+  learner is exact at the first grid point $\ge N$ samples, the bit learner needs about $N_2$
+  (up to 128× more); with 10 % noise the field learner is exact everywhere by $m = 32$, the bit
+  learner fails on all quadratic targets; RDA and the untuned network fail almost everywhere.
+  Not checked: Python nimber tables against the Julia package directly; tuned generic learners;
+  non-minimal RANSAC; $n = 32$.
+
 - **Finite learning theory, research notes** (maintainer 2026-12-15: "I wanna explore whether there
   is a realistic finite learning theory", then "Fix and add note"). Revised the two notes of PR #10
   ([[Subfield-guided learning]], [[Backprop over finite fields]]) and added
@@ -41,7 +52,7 @@ starting a backlog section the maintainer has not approved.
   0); $\mathbb{F}_2[x^2]$ is not additive; mixed partials commute (`MvPolynomial.pderiv_comm`).
   Functions over $\mathbb{F}_{2^n}$ form a Cartesian difference category (Alvarez-Picallo–Lemay,
   Prop. 5.3) whose linear maps are the $\mathbb{F}_2$-linear maps. Checks:
-  `research/finite_learning/checks.py` (passes, 3 s). Proposed, not approved: R4–R6 (Backlog).
+  `research/finite_learning/checks.py` (passes, 3 s). Proposed then: R4–R6 (R4 since approved and done).
   Not checked: the literature listed as "not read" in [[Learning as decoding]] (Schwartz–Zippel,
   Berlekamp–Welch, Guruswami–Sudan, Kearns, BKW: no theorem numbers); the Quartz build of the
   notes.
@@ -190,7 +201,7 @@ every element.
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
 1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
-   two others). Decide on R4–R6 (Backlog), and whether PR #10 should take these revisions.
+   two others). R4 done; decide on R5–R6 (Backlog). PR #10 carries the revisions.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be
