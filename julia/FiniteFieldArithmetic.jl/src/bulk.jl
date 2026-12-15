@@ -81,6 +81,8 @@ byte_tables!(tab::Matrix{T}, img::NTuple{M, T}) where {M, T <: Unsigned} =
 # A read-only vector view of a tuple, so byte_tables! can take the images without allocating.
 struct StaticImages{M, T} <: AbstractVector{T}
     v::NTuple{M, T}
+    # Non-empty tuples only: for NTuple{0, T} the parameter T would be unbound (Aqua).
+    StaticImages(v::Tuple{T, Vararg{T, N}}) where {T, N} = new{N + 1, T}(v)
 end
 Base.size(::StaticImages{M}) where {M} = (M,)
 Base.@propagate_inbounds Base.getindex(s::StaticImages, i::Int) = s.v[i]

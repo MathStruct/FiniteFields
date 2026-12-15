@@ -385,7 +385,9 @@ const CLMulTableLevel = Union{TableLevel, Val{4}, Val{5}}
 
     # Without PCLMULQDQ the software carry-less product makes this slower than MulTable
     # (nimber_fast.md), so CLMul then computes as MulTable; `poly_mulmod` itself still works.
-    @inline function nim_mul_bits(::CLMul, a::T, b::T, v::PolyLevel) where {T <: Unsigned}
+    # Only for the storage types with basis tables (to_table): GF(2^64) and GF(2^128) live there.
+    # Other (impossible) pairings fall to the generic recursion instead of a missing to_table.
+    @inline function nim_mul_bits(::CLMul, a::T, b::T, v::PolyLevel) where {T <: Union{UInt64, UInt128}}
         has_pclmul() || return mul_without_pclmul(a, b, v)
         return from_poly(poly_mulmod(to_poly(a), to_poly(b)))
     end

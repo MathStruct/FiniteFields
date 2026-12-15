@@ -45,9 +45,9 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(needs.discover.outputs.packages) }}
-        # the current release and the oldest minor version in [compat], at its latest patch release:
-        # "min" would install exactly 1.10.0, which does not start on the runner (FF-P4)
-        julia: ["1", "1.10"]
+        # the current release and the oldest minor version in [compat] (1.11), at its latest patch
+        # release. Not "min": that installs the exact .0 release (1.10.0 did not start, FF-P4).
+        julia: ["1", "1.11"]
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
