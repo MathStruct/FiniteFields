@@ -98,6 +98,22 @@ comes first in every section.
   concrete relations (Theorem 3.1, Lenstra's $\alpha_u$, R1's 17 new values) is a separate, much
   larger task, not part of R3 (not approved).
 
+Proposed 2026-12-15, **not approved** (the finite learning theory program; notes
+[[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]]):
+
+- **R4 — The large-field experiment.** At $n = 8, 16$: learn $\mathbb{F}_{2^n}$-affine and
+  low-degree targets with the algebraic learner over $\mathbb{F}_{2^n}$ (Gaussian elimination,
+  Reed–Solomon decoding for noise), the same learner over $\mathbb{F}_2$ on the bit encoding,
+  reverse derivative ascent and a small network; record samples and time. Tests the conjecture
+  "the same bits are easier to learn when the target is structured over a large field".
+- **R5 — The subfield-lattice prior.** Structural risk minimization over the divisor lattice
+  (classes defined over $\mathbb{F}_{2^d}$, or $\mathbb{F}_{2^d}$-linear layers) against a fixed
+  class, on targets defined over an unknown subfield; is the gain the $d/n$ of the counting bound?
+- **R6 — The Cartesian difference structure in Lean.** Functions $\mathbb{F}_q^k \to
+  \mathbb{F}_q^m$ as an instance of Alvarez-Picallo–Lemay, Proposition 5.3, with the trace
+  pairing as dagger on the linear maps. First search mathlib and other libraries for Cartesian
+  differential/difference categories.
+
 ## J — Julia (`FiniteFieldArithmetic.jl`)
 
 - **J10 — Rank-encoded fields, remaining** (approved 2026-11-21; the type is done, see *Done*):

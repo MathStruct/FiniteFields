@@ -4,7 +4,9 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-11-21, on branch **`dev-danielb`** (the working branch; pushed).
+**Last updated:** 2026-12-15 (finite learning theory notes, on branch
+`claude/compassionate-dijkstra-7tnxo3`, based on PR #10's `vibe/finite-learning-theory`); before
+that 2026-11-21, on branch **`dev-danielb`** (the working branch; pushed).
 `plan/agents-handoff` is merged into it and no longer used.
 
 ## Stage
@@ -27,6 +29,22 @@ say approved. If the proof is not in mathlib but some other lean library use it!
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+
+- **Finite learning theory, research notes** (maintainer 2026-12-15: "I wanna explore whether there
+  is a realistic finite learning theory", then "Fix and add note"). Revised the two notes of PR #10
+  ([[Subfield-guided learning]], [[Backprop over finite fields]]) and added
+  [[Learning as decoding]]. Fixed: all four arXiv author attributions (checked against the arXiv
+  records); $\sigma = \operatorname{inv}\circ\operatorname{reduce}$ is plain inversion; the
+  learner had no task (constant networks solve it); span rank is not the degree; the
+  differential-category axioms *do* hold on polynomial syntax over any ring (Cockett et al.
+  Example 5.2), the obstruction is syntax vs. functions (inversion $x^{q-2}$ has formal derivative
+  0); $\mathbb{F}_2[x^2]$ is not additive; mixed partials commute (`MvPolynomial.pderiv_comm`).
+  Functions over $\mathbb{F}_{2^n}$ form a Cartesian difference category (Alvarez-Picallo–Lemay,
+  Prop. 5.3) whose linear maps are the $\mathbb{F}_2$-linear maps. Checks:
+  `research/finite_learning/checks.py` (passes, 3 s). Proposed, not approved: R4–R6 (Backlog).
+  Not checked: the literature listed as "not read" in [[Learning as decoding]] (Schwartz–Zippel,
+  Berlekamp–Welch, Guruswami–Sudan, Kearns, BKW: no theorem numbers); the Quartz build of the
+  notes.
 
 - **R2 on CombinatorialGames' `Nimber`** (`lean/FiniteFields/NimberDigits.lean`): binary digits of
   ordinals; nim-addition = symmetric difference of digits, ordinal order = colex of digits, and the
@@ -171,8 +189,8 @@ every element.
    licensing checked or a different source; (e) Conway/polynomial-basis products are 4–7× faster
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
-1. **Learners on finite fields:** when you are ready, write the ideas down (a research-question
-   note in `vault/Research Questions/`), so the arithmetic API can be checked against them.
+1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
+   two others). Decide on R4–R6 (Backlog), and whether PR #10 should take these revisions.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be
