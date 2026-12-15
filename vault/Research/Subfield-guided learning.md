@@ -1,112 +1,109 @@
 #open-problem #characteristic-2
 
-> **Research note (2026-12-15), asked by the maintainer.** Can a network
-> $f(x) = \sigma(Ax + b)$ over the canonical fields $\mathbb{F}_{2^n} \subset \mathbf{On}_2$, with
-> $\sigma(x) = 1/\operatorname{reduce}(x)$ (the multiplicative inverse in the smallest subfield
-> containing $x$; $\sigma(0) = 0$), be *trained* without gradients, by a rule that replaces
-> differentiation with a preference for smaller subfields? Concretely: perturb the parameters
-> $A, b$ in parallel and keep the variants whose intermediate values sit "closer" to a target
-> subfield, in the orbit sense, until the outputs eventually reduce into it. This is the first
-> concrete learner for the repository's declared purpose, the existence question for a *finite
-> learning theory*.
+> **Research note (2026-12-15, revised the same day), asked by the maintainer.** Can a network
+> $f(x) = \sigma(Ax + b)$ over the canonical fields $\mathbb{F}_{2^n} \subset \mathbf{On}_2$ be
+> *trained* without gradients, by a rule that prefers smaller subfields? The revision fixes three
+> errors of the first draft: $\sigma$ is plain field inversion; "reach a subfield" is not a
+> learning task (constant networks solve it); and the Frobenius span rank is not a graded form of
+> the subfield degree. What survives: the needle-in-plateau obstruction, and the subfield lattice
+> as an **ordering of hypothesis classes** (an Occam prior) rather than a fitness signal; the
+> latter is developed in [[Learning as decoding]].
 
-> Sources (read): G. Cruttwell, B. Dunfield, M. Lucyshyn-Wilson, *Reverse Derivative Ascent: A
-> Categorical Approach to Learning Boolean Circuits*, ACT 2021
-> ([arXiv:2101.10488](https://arxiv.org/abs/2101.10488)): learning without descent, but over
-> bare Boolean circuits, with no field or subfield structure. B. Fong, D. Spivak, R. Tuyéras,
-> *Categorical Foundations of Gradient-Based Learning*, ACT 2021
-> ([arXiv:2103.01931](https://arxiv.org/abs/2103.01931)): the gradient-based paradigm whose
-> finite analogue is sought. Internal: [[Canonical extension of the nimbers]] (the fields and their
-> canonicity), `src/nimfield.jl` (`minimal_degree`, `reduce_field`, `embed`, the orbit oracle
-> and the inclusions, already implemented).
+> Sources: G. S. H. Cruttwell, B. Gavranović, N. Ghani, P. Wilson, F. Zanasi, *Categorical
+> Foundations of Gradient-Based Learning*
+> ([arXiv:2103.01931](https://arxiv.org/abs/2103.01931)): the gradient-based paradigm,
+> Example 3.2 and 4.4 for Boolean circuits. P. Wilson, F. Zanasi, *Reverse Derivative Ascent: A
+> Categorical Approach to Learning Boolean Circuits*, EPTCS 333 (2021) 247–260
+> ([arXiv:2101.10488](https://arxiv.org/abs/2101.10488)): learning without descent over
+> $\mathbb{Z}_2$, no field or subfield structure. (The first draft attributed both papers to wrong
+> authors; corrected from the arXiv records.)
+> Julia: `src/nimfield.jl` (`minimal_degree`, `reduce_field`, `embed`).
+> Checks: `research/finite_learning/checks.py` (items 1, 1b, 2).
 
 ## The model
 
-A layer is $\mathbb{F}_2$-affine ($A$ a bit-matrix, $b$ a bit-vector, computable with XOR and the
-`CLMul` machinery in the rank encoding) followed by $\sigma = \operatorname{inv} \circ
-\operatorname{reduce}$. Two observations fix the identity of the object under study:
+A layer is $\mathbb{F}_2$-affine ($A$ an $n \times n$ bit-matrix acting on the rank encoding, $b$
+a bit-vector) followed by $\sigma = \operatorname{inv} \circ \operatorname{reduce}$, where
+$\operatorname{reduce}$ moves $x$ into the smallest subfield containing it and $\sigma(0) = 0$.
 
-1. For a generic element $\operatorname{reduce}(x) = x$, so $\sigma$ is generically **field
-   inversion**, and a layer is inversion composed with an affine map. The learner is a deep
-   alternation of affine maps with a single canonical pointwise nonlinearity, and *both*
-   ingredients are choice-free, with no primitive-polynomial or table choices anywhere, which is
-   what makes the question well-posed for this repository in particular.
-2. $\sigma$ is $\mathbb{F}_2$-valued-compatible with the whole subfield lattice at once: it
-   commutes with every inclusion $\mathbb{F}_{2^d} \subset \mathbb{F}_{2^n}$ ($\sigma$ restricted
-   to a subfield is that subfield's own inversion). The map is "lattice-equivariant", and the
-   learning question is whether this equivariance can be exploited as a training signal.
+1. **$\sigma$ is field inversion, for every $x$.** The inverse of $x$ in a subfield $E \ni x$ is
+   the inverse in $\mathbb{F}_{2^n}$ (inverses are unique and $E$ is closed under them), so
+   $\sigma(x) = x^{-1} = x^{2^n - 2}$. `reduce` changes the *storage type*, never the value; it
+   matters for speed, not for the mathematics. (Checks, item 2.)
+2. Hence a layer is "inversion after an $\mathbb{F}_2$-affine map": the shape of one round of
+   a substitution–permutation network (the AES S-box is inversion in $\mathbb{F}_{2^8}$ followed
+   by an $\mathbb{F}_2$-affine map). That inversion commutes with every inclusion
+   $\mathbb{F}_{2^d} \subset \mathbb{F}_{2^n}$ is automatic and carries no extra information.
+3. Both ingredients are choice-free in the rank encoding: no polynomial or table choices. This,
+   not the nonlinearity, is what is specific to this repository.
 
-## Why ordinary backprop does not apply
+## What is a learning task here
 
-No ordered field, hence no loss to decrease; no limits, hence no differential quotient. The
-chain-rule-based alternative (Hasse derivatives as an algebraic gradient) is a *separate* research
-note, [[Backprop over finite fields]]; the present question deliberately avoids it and asks
-whether the **subfield lattice alone** carries enough slope.
+The first draft's goal, "the outputs reduce into a target subfield $E$", is met by $A = 0$,
+$b \in E$: a constant network. A learning task needs **data**: samples $(x_i, y_i)$ from an
+unknown target, a hypothesis class (the maps the network can express) and a loss, e.g. the
+number of mismatches $\#\{i : f(x_i) \ne y_i\}$ or the Hamming distance of the bit encodings.
+Subfields can then enter in two ways:
+
+- as a **constraint on the hypothesis** (prefer networks whose parameters, or whose function, is
+  defined over a small subfield), which is an Occam ordering, see [[Learning as decoding]]; or
+- as a **search signal** (prefer parameters whose intermediate values lie near subfields). The
+  rest of this note shows why the second is weak.
 
 ## The needle-in-plateau obstruction
 
-The naive fitness, "minimal subfield degree of the intermediate/output values"
-(`minimal_degree`), is a step function. For prime $n$ it is *binary*: in $\mathbb{F}_{2^{107}}$
-every element has degree $1$ or $107$. A random perturbation of $(A, b)$ moves an intermediate
-value to an unrelated degree-$n$ element with probability $1 - 2^{-(n-d)}$, so parallel random
-search on this fitness is uniform sampling of needles on a flat plateau. Any viable rule must use
-*graded* measures. (This obstruction is the reason the question is about orbits at all.)
+The fitness "minimal subfield degree of the intermediate/output values" (`minimal_degree`) is a
+step function. For prime $n$ it is binary: in $\mathbb{F}_{2^{107}}$ every element has degree $1$
+or $107$. A proper subfield $\mathbb{F}_{2^d}$ holds $2^d$ of the $2^n$ elements, so a random
+perturbation lands an intermediate value in it with probability about $2^{d-n}$. Parallel
+random search on this fitness samples needles on a flat plateau.
 
-## Graded measures: the orbits
+## The candidate graded measures, and why they do not grade
 
-Three canonical candidates, in decreasing order of expected usefulness:
+1. **Frobenius span rank** $\dim_{\mathbb{F}_2}\operatorname{span}\{1, x, x^2, x^4, \dots\}$.
+   The span of the conjugates of $x$ is the cyclic $\mathbb{F}_2[t]$-module generated by $x$, $t$
+   acting as Frobenius; its dimension is the degree of the $t$-annihilator of $x$, a divisor of
+   $t^d - 1$ for $d = [\mathbb{F}_2(x):\mathbb{F}_2]$. The span rank is that dimension, plus one if
+   $1$ is not already in the span: **at most $d + 1$, possibly less than $d$, and equal to $d$
+   only when $x$ is (nearly) a normal element of $\mathbb{F}_{2^d}$**; it is *not* the degree. In $\mathbb{F}_{2^6}$
+   the 54 elements of degree 6 have span rank 4 (6 elements), 5 (24) or 6 (24) (checks, item 1).
+   It measures position in the Frobenius module, not distance to a subfield: a degree-6 element
+   of span rank 4 is no "closer" to $\mathbb{F}_8$ than one of rank 6. At $n = 107$,
+   $\operatorname{ord}_{107}(2) = 106$, so $t^{107} - 1 = (t - 1)\,\Phi_{107}$ with $\Phi_{107}$
+   irreducible, and every degree-107 element has span rank 106 or 107 (item 1b): binary again.
+2. **Multiplicative cosets.** For $d \mid n$ the unit group of $\mathbb{F}_{2^d}$ is the unique
+   subgroup of order $2^d - 1$ of the cyclic group $\mathbb{F}_{2^n}^\times$. The coset of $x$ is
+   a canonical label, but the cosets form a cyclic group with no order compatible with the
+   field operations, so "nearer coset" has no meaning; and $x \in \mathbb{F}_{2^d}^\times$ iff
+   $x^{2^d - 1} = 1$, again a single needle. (Expectation, not tested.)
+3. **Norm and trace.** $\operatorname{Tr}_{F/E}$ and $N_{F/E}$ are canonical $E$-valued
+   projections defined on all of $F$. They are useful as *output maps* (a network that must
+   answer in $E$ can end with a trace), not as distances.
 
-1. **Frobenius/Krylov span rank.**
-   $\dim_{\mathbb{F}_2} \operatorname{span}\{1, x, x^2, x^4, \dots\}$, computed by iterated
-   squaring with early exit: the span climbs one dimension per squaring while $x$ is far from any
-   subfield and stalls exactly at $[\mathbb{F}_2(x):\mathbb{F}_2]$. It is the graded
-   refinement of `minimal_degree` and the primary fitness. Cost: a few $n$-bit squarings in the
-   polynomial basis, at `CLMul` speed.
-2. **Multiplicative cosets.** $\mathbb{F}_{2^n}^{\times}$ is cyclic; for $d \mid n$ the subfield
-   unit group is the unique subgroup of order $2^d - 1$, and its cosets partition the field. The
-   coset index relative to the target subfield is a canonical invariant of "which shell" an
-   element is in, and perturbations move across cosets measurably. In the nimber setting the
-   discrete logarithm factors through the `NIM16_LOG`/`NIM16_EXP` tables wherever they reach.
-3. **Norm and trace coordinates.** $\operatorname{Tr}_{F/E}$, $N_{F/E}$ are always $E$-valued:
-   canonical projections onto the target subfield that exist even for elements outside it.
+So the subfield lattice gives no slope on the values of a network. Conjecture: no
+field-theoretic invariant of a single element does, because the automorphisms of
+$\mathbb{F}_{2^n}$ (Frobenius powers) preserve every such invariant and act transitively on the
+elements of a given minimal polynomial; a slope would have to come from the data.
 
-## The search protocol
+## What remains to test
 
-- **Layerwise greedy, output layer first**: fix the target subfield $E$, choose the last
-  layer's parameters so the preimage under $\sigma$ of the target set is hit, recurse backward.
-  Each layer has $n(n+1)$ bits of affine freedom, large relative to the per-layer hitting
-  probability, which is why layerwise is expected to dominate joint parallel search.
-- **Joint variant for comparison**: a $(1+\lambda)$ evolution strategy over the concatenated
-  rank-encoded parameters, fitness = sum of span ranks over samples and layers. Fitness
-  evaluation is cheap (byte tables + `CLMul` + one inversion per $\sigma$), so large $\lambda$
-  is affordable.
-- **Termination**: outputs reduce into $E$ via `reduce_field` on the actual data, verified by
-  `embed`, not by fitness value.
+At $n = 3, 6, 12$ (exhaustive ground truth), with a supervised task, the protocol of the first
+draft still applies, re-aimed:
 
-## Validation protocol
-
-Ground truth is only accessible at small composite degrees where subfields are dense and
-enumeration is total: $n = 3, 6, 12, 24$ (and $n = 4, 8$ as trivial power-of-two controls).
-
-1. Enumerate exhaustively what the network *can* express: for small $n$, which maps
-   $\mathbb{F}_2^k \to E$ factor through the network with outputs in $E$.
-2. Run the search; measure whether span-rank fitness *correlates* with eventual success
-   (progress: does the best-fitness lineage reach $E$ more often than uniform sampling?).
-3. Compare against the exact algebraic gradient of [[Backprop over finite fields]] (the Hasse
-   reverse derivative, computable exactly at these sizes): agreement or disagreement between
-   the subfield signal and the derivative signal is a result either way.
-4. Baselines: uniform random parameter search; random search with the binary degree fitness
-   (expected to fail; confirming the needle-in-plateau analysis is itself a deliverable).
-
-A negative outcome is informative: if the subfield lattice provides no slope, then finite
-learning theory needs a different order-theoretic signal than the divisor lattice of $n$.
+1. Targets: maps $\mathbb{F}_{2^n}^k \to \mathbb{F}_{2^n}$ defined over a subfield $E$ (see
+   [[Learning as decoding]] for the definition) versus random maps.
+2. Learners: uniform search; a $(1 + \lambda)$ evolution strategy on the mismatch loss;
+   reverse derivative ascent on the bit encoding (Wilson–Zanasi); and the algebraic learner of
+   [[Learning as decoding]] restricted to $E$.
+3. Measure: samples and evaluations needed to reach a consistent hypothesis; whether
+   restricting to $E$ lowers the sample count as the counting bound predicts.
+4. Baseline for the obstruction: random search with the binary degree fitness (expected to
+   fail; confirming it is a deliverable).
 
 ## Open questions
 
-- Is the span rank informative at prime $n$ at all, beyond the binary degree test? (At $n = 107$
-  the Krylov span of any degree-$107$ element is the whole field; only the coset structure
-  remains.)
-- Expressivity: can layerwise greedy realize *every* map that factors through $E$, or only a
-  negligible family? If the latter, characterize it.
-- Does the categorical setting of [[Backprop over finite fields]] predict which fitness
-  functions are "admissible" (i.e., which arise from a reverse-derivative-like structure)?
+- Is there any data-independent signal in the subfield lattice at all, or is the conjecture
+  above provable?
+- Expressivity: which maps are compositions of $\mathbb{F}_2$-affine maps and inversion with $k$
+  layers of width $w$? (For width 1 and invertible $A$ these maps generate a permutation group of $\mathbb{F}_{2^n}$; which one
+  is a literature question about SPN round functions, not checked here.)
