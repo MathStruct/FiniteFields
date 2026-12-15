@@ -174,19 +174,25 @@ Proposed 2026-12-15, **not approved** (the finite learning theory program; R4 ap
     (the R1 inclusion maps) and operate there; `==`/`hash` as for `Nim` (smallest field, rank);
     a `reduce` that lowers `d` to `minimal_degree` stays type-stable.
   - The lcm problem: $\operatorname{lcm}(d_1, d_2)$ can exceed 128 (e.g. $3 \cdot 5 \cdot 7 \cdot 11$
-    for $d_1 = 15$, $d_2 = 77$); then the operation throws, as promotion does now, unless J7
-    supplies larger fields.
+    for $d_1 = 15$, $d_2 = 77$). The maintainer (2026-12-15) proposed keeping 127 as the largest
+    prime degree but allowing composite degrees above 128; costs measured in ADR-0006.
   - Dispatch inside: the operation must select the field of degree $L$ at runtime without
     runtime dispatch (a table of per-degree function pointers or an explicit branch on $L$, not
     `Val(L)`); measure the overhead against `Nim{L, T}` products.
-  - Not for bulk data: about 17 bytes per element against 1–16, against the rule "no integers
-    wider than necessary". Proposal: static types for arrays and bulk arithmetic, the dynamic
+  - Not for bulk data: 24 bytes per element as `(UInt16, NTuple{2, UInt64})` (32 with a
+    `UInt128` field; `sizeof`, measured) against 1–16, against the rule "no integers wider than
+    necessary". Proposal: static types for arrays and bulk arithmetic, the dynamic
     type for scalar code that mixes degrees, conversion at the boundary.
   - Relation to J7: J7 is the unbounded $\overline{\mathbb{F}}_2$ via Conway polynomials; J11 is
     its bounded, canonical first step on $\mathbf{On}_2$ and could become J7's representation
     up to degree 128.
-  - Before code: an ADR (representation, storage width, behaviour on lcm overflow, naming), then
-    tests and a benchmark first.
+  - **ADR written:** [[ADR-0006 A dynamic-degree element type for On2]] (proposed 2026-12-15,
+    not accepted): `DynNim{W}` with the width as a type parameter and the degree at runtime;
+    admissible degrees have odd prime factors $\le 127$ and 2-part $\le 128$; data above 128
+    generated on request. Measured there: preparing a degree is set by its tower degree $D(L)$
+    (seconds for $D \le 4\,620$, $L \le 4\,620$; 900 of the 3 755 pairwise lcms above 128 have
+    $D > 10^6$, expected infeasible), and products are expected to cost about 0.3 µs at 256 bits,
+    3 µs at 1155. R5 needs only `DynNim{2}`. Then tests and a benchmark first.
 - **J9b — Smallest field for the Conway representation and the others** (requested by the
   maintainer 2026-11-20, to be implemented with or after J1a/J1b; $\overline{\mathbb{F}}_2$ after
   J7; the nimber part, J9, is done): for an element `x` of a Conway field $\mathbb{F}_{2^k}$ (any

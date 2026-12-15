@@ -30,6 +30,23 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **ADR-0006, the dynamic-degree type J11** (maintainer 2026-12-15: "Write the ADR for J11. How
+  expensive would it be to calculate higher degrees? Maybe let 127 be the highest field of prime
+  degree, but maybe support combinations beyond that"). [[ADR-0006 A dynamic-degree element type
+  for On2]], status *proposed*. It recommends `DynNim{W}`: the width as a type parameter and the
+  degree at runtime. Admissible degrees have odd prime factors $\le 127$ (no new Lenstra
+  $\alpha_u$) and 2-part $\le 128$; data above 128 are generated on request.
+
+  Costs, measured with `research/dynamic_degree/`:
+  - preparation is set by the tower degree $D(L)$, not by $L$: 0–19 s for $L \le 4\,620$ with
+    $D \le 4\,620$ (partial pipeline);
+  - 900 of the 3 755 pairwise lcms above 128 have $D > 10^6$ (expected infeasible);
+  - a microbenchmark puts products at about 0.3 µs at 256 bits and 3 µs at 1155, with tables of about
+    $4L^2$ bytes per map.
+
+  R5 needs only $L \le 128$. Not checked: the full pipeline above 128 (the script's ranks are
+  `UInt128`), and an implementation.
+
 - **R4, the large-field experiment** (approved 2026-12-15: "Approve R4"; ported to Julia the same
   day at the maintainer's request). `research/finite_learning/` is a Julia environment:
   `FiniteLearning.jl` (Gaussian elimination/RANSAC generic over any field of the package and
@@ -205,7 +222,7 @@ every element.
    than the nimber defaults from GF(2^32) up (measurement in `src/polyfield.md`): does that
    change anything in ADR-0004 for bulk work?
 1. **Learners on finite fields:** notes now in `vault/Research/` ([[Learning as decoding]] and
-   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15) (Backlog). PR #10 carries the revisions.
+   two others). R4 done; decide on R5–R6 and J11 (dynamic-degree type, proposed 2026-12-15; its ADR-0006 is proposed, awaiting acceptance: width `W`, degree cap, data on request, name) (Backlog). PR #10 carries the revisions.
 2. **GitHub Pages:** check that the repository's Pages setting serves the `gh-pages` branch.
 3. **`main`:** merged on 2026-11-19 at the maintainer's request (fast-forward to `40cd1c2`, J2a).
    That push should run `julia.yml`, `lean.yml` and `pages.yml`; their results could not be
