@@ -211,6 +211,62 @@ models, other target classes, or against tuned generic learners; that the struct
 **Not checked:** RANSAC with non-minimal subsets; seeds beyond 3; tuned generic learners;
 $n = 32$; repeated timings (single runs, except `bench_solve.jl`).
 
+## Results of R5 (2026-12-15)
+
+> Code: `research/finite_learning/SubfieldLattice.jl` (the learners), tests `test_r5.jl` (written
+> first; JET `@test_opt` on `subfield_solve`), driver `r5_experiment.jl` (40 seeds per
+> configuration, 142 600 runs, 17 s); results `results/r5_rates.csv` (successes per sample size)
+> and `results/r5_summary.md` (thresholds). Fields `nim_field(12)` (divisor lattice
+> $1, 2, 3, 4, 6, 12$, so the rank encoding of ADR-0005 is exercised) and `GF2_16`; the subfield
+> bases and random subfield elements come from `DynNim` (J11): the rank basis of
+> $\mathbb{F}_{2^d}$ carried into $\mathbb{F}_{2^n}$ by the inclusion of $\mathbf{On}_2$.
+
+**Setup A (polynomials).** Targets of degree $\le 2$ in $k = 2, 3, 4$ variables ($N = 6, 10, 15$
+monomials) whose coefficients are uniform in $\mathbb{F}_{2^d}$, for every $d \mid n$, the
+learner not told $d$. Learners: `fixed` (Gaussian elimination over $\mathbb{F}_{2^n}$, free
+variables 0), `fixed_unique` (the same, accepted only if the solution is unique), `oracle`
+(told $d$: $N$ unknowns in $\mathbb{F}_{2^d}$, i.e. $dN$ unknown bits and $n$ bit equations per
+sample, solved over $\mathbb{F}_2$), `srm` (classes $H_d$ by increasing $d$, the first
+consistent), `srm_unique` (the first with a consistent *and unique* solution). Success: the
+hypothesis equals the target. Prediction from counting: $\lceil dN/n \rceil$ samples for $H_d$,
+$N$ for the fixed class.
+
+**Setup B (layers).** $\mathbb{F}_{2^d}$-linear maps $L(x) = \sum_l a_l x^{2^{dl}}$, $a_l$ uniform in
+$\mathbb{F}_{2^n}$ ($n/d$ unknowns). Fixed class: all $\mathbb{F}_2$-linear maps ($n$ unknowns);
+SRM by class size $2^{n \cdot n/d}$, i.e. from the largest $d$ down. Prediction: $n/d$ samples
+against $n$.
+
+Observations (`results/r5_summary.md`, $m_{90}$ = the smallest $m$ with success rate $\ge 0.9$):
+
+1. **The counting prediction holds exactly for polynomials.** $m_{90}$ of `srm_unique` equals
+   $\lceil dN/n \rceil$ in 30 of 33 configurations and exceeds it by one in 3; `fixed_unique`
+   needs exactly $N$ in all 33. The sample gain is therefore $N / \lceil dN/n \rceil$: the
+   factor $n/d$ of the bound whenever $dN/n$ is an integer (e.g. $n = 12$, $N = 15$, $d = 4$:
+   15 against 5), less where the ceiling bites (one sample carries $n$ bits, so $d = 1$ with
+   $N = 6$ still needs one sample, gain 6 rather than 12).
+2. **Not knowing $d$ costs nothing at the threshold.** `srm` and `srm_unique` reach the same
+   $m_{50}$ and $m_{90}$ as `oracle` in every configuration except one (`srm_unique`, $n = 16$,
+   $k = 4$, $d = 1$: $m_{90} = 2$ against 1). Below the threshold SRM returns a wrong class
+   (consistent because underdetermined): 0–280 runs per configuration for `srm`, fewer for
+   `srm_unique`, which declines underdetermined classes.
+3. **Layers: gain about $d$.** For $\mathbb{F}_{2^d}$-linear targets `oracle` and `srm_unique`
+   reach $m_{90}$ within 0–4 of $n/d$ (11 configurations), `fixed_unique` within 2–5 of $n$.
+   The excess is the probability that $m$ random points span $\mathbb{F}_{2^n}$ over
+   $\mathbb{F}_{2^d}$ (for $d = 1$: $\prod_{i=0}^{n-1}(1 - 2^{i-m})$, about 0.77 at $m = n + 2$; an ad hoc
+   check of 2 000 draws gave 0.75–0.80, script not kept), not a property of the learner. Plain `fixed` (free variables 0) succeeds below
+   $n$ on these sparse targets (e.g. $d = n$: one sample), the same implicit Occam bias as in R4,
+   observation 1.
+4. **Where On₂ enters.** Only through the subfield bases and inclusions, which make the classes
+   $H_d$ and their nesting canonical for every $d \mid n$, $n = 12$ included. A polynomial-basis
+   field would give the same sample counts with chosen embeddings; the experiment does not
+   compare the two.
+
+**Verdict on R5** ("does SRM over the divisor lattice beat a fixed class, and is the gain the $d/n$
+of the counting bound?"): yes on noiseless data, by $N/\lceil dN/n\rceil$ samples for
+polynomial classes (the bound's $n/d$ up to rounding) and by about $d$ for linearized layers, and
+the learner does not need to know $d$. Not shown: noise (no RANSAC/decoding variant was run),
+targets *near* a subfield class, larger $n$, or a benefit for the generic learners of R4.
+
 ## What is new and what is not
 
 Everything above except the lattice ordering is textbook coding theory or learning theory,
@@ -221,8 +277,9 @@ restated for this repository. Open, and worth an R-item each:
    $\mathbb{F}_{2^n}$, (b) the same learner over $\mathbb{F}_2$ on the bit encoding, (c) reverse
    derivative ascent, (d) a small neural network. Expectation: (a) needs about $N$ samples, the
    others far more.
-2. **The lattice prior.** Does SRM over the divisor lattice beat a fixed class when the target
-   is defined over an unknown subfield, and is the gain the $d/n$ of the counting bound?
+2. **The lattice prior** (R5, done: see *Results of R5* above). Does SRM over the divisor
+   lattice beat a fixed class when the target is defined over an unknown subfield, and is the
+   gain the $d/n$ of the counting bound?
 3. **Beyond polynomial classes.** Networks of $\mathbb{F}_2$-affine layers and inversion express
    functions of very high degree (inversion has degree $2^n - 2$). Is there a parametrized
    class with that expressivity whose learning still reduces to decoding? If not, that is the
