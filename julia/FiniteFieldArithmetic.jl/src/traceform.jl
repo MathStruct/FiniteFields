@@ -199,20 +199,13 @@ end
 dyn_restrict(s::DynNim{W}, d::Int) where {W} =
     DynNim{W}(UInt16(d), apply_map(pair_map(dynstate(Val(W)), 3, d, nim_degree(s)), s.r), Val(:unchecked))
 
-function dyn_frobenius(x::DynNim, s::Int)
-    for _ in 1:s
-        x = frobenius(x)
-    end
-    return x
-end
-
 function field_trace(x::DynNim{W}, d::Integer) where {W}
     check_subdegree(x, d)
     L = nim_degree(x)
     d == L && return x
     y, s = x, x
     for _ in 2:(L ÷ d)
-        y = dyn_frobenius(y, Int(d))
+        y = frobenius(y, Int(d))
         s += y
     end
     return dyn_restrict(s, Int(d))
@@ -226,9 +219,9 @@ function field_norm(x::DynNim{W}, d::Integer) where {W}
     k = L ÷ Int(d)
     γ, j = x, 1
     for i in (8 * sizeof(Int) - leading_zeros(k) - 2):-1:0
-        γ, j = dyn_frobenius(γ, Int(d) * j) * γ, 2j
+        γ, j = frobenius(γ, Int(d) * j) * γ, 2j
         if isodd(k >> i)
-            γ, j = dyn_frobenius(γ, Int(d)) * x, j + 1
+            γ, j = frobenius(γ, Int(d)) * x, j + 1
         end
     end
     return dyn_restrict(γ, Int(d))

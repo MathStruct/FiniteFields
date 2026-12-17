@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (J12), on branch **`dev-danielb`** (the working branch): J12. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (J13), on branch **`dev-danielb`** (the working branch): J12, J13. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,11 +35,23 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **J13 — the Frobenius and additive subfield distances** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J13"): exported `frobenius(x[, k])`, `frobenius_syndrome`,
+  `syndrome_weight` and `level_distance` from `FiniteFieldArithmetic.jl` (`src/frobenius.jl`,
+  note `src/frobenius.md`, tests `test/frobenius.jl`, benchmark `bench/frobenius.jl`).
+  `traceform.jl` and `research/finite_learning/SubfieldLattice.jl` now call `frobenius` instead
+  of their own loops. Full `Pkg.test()` passes locally (4 795 700 tests, Julia 1.13.1, Aqua
+  and JET included; `test/frobenius.jl` 1 750 105 of them), `research/finite_learning/test_r5.jl`
+  passes, the docstring examples checked by hand. **Not checked:** the Lidl–Niederreiter theorem numbers
+  (Thm. 2.3, 2.14, cited from memory); CI. The value range $[0, n-d]$ of `syndrome_weight` that
+  the R7 task list asks about is **not** claimed: the tests check only $[0, n]$; R7 measures it.
+  Proposed from the measurements, not approved: **J13b** (`DynNim` Frobenius powers by cached
+  $\sigma^{2^j}$ maps; today linear in $k$, 1 µs for $\sigma^{64}$ at degree 128).
 - **J12 — trace and norm** (2026-12-17, on `dev-danielb`): `field_trace`, `field_norm`
   exported from `FiniteFieldArithmetic.jl` (`src/traceform.jl`, note `src/traceform.md`, tests
   `test/trace.jl`, benchmark `bench/traceform.jl`); absolute for every field, relative onto any
@@ -307,8 +319,8 @@ Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directl
 Euclid, bulk inversion (Montgomery's trick).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
-"The round J12–J16 and R7–R12 is approved, start with J12"). **J12 is done** (trace and norm).
-Next, in order: **J13** (a public Frobenius plus `frobenius_syndrome`/`syndrome_weight`),
+"The round J12–J16 and R7–R12 is approved, start with J12"). **J12 and J13 are done** (trace and norm; the public Frobenius,
+`frobenius_syndrome`, `syndrome_weight`, `level_distance`). Next, in order:
 **J14** (subfield splittings and the transverse gate $\sigma_{\text{trans}}$, needs J12),
 **J15** (ANF/Möbius transform and Boolean algebraic degree), **J16** (univariate polynomials with
 `divrem`/`gcd`); then the research rows **R7** (graded additive distances vs. inversion
@@ -323,7 +335,7 @@ is called "R6" in the request, but R6 is the Lean difference-category item (done
 numbered R7–R12 while the file names were left as asked, so decide whether they become `r7_*` and
 "Results of R7".
 
-Not approved (need the maintainer's go): **J12b** (nimber norms by the tower recursion, from
+Not approved (need the maintainer's go): **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
 **FF-P1**; **J1b** (arbitrary $n$, above 128); linear algebra (V5). Seen earlier, not measured:

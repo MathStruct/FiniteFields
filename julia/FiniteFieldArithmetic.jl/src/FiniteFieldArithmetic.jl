@@ -36,6 +36,9 @@ The smallest field of an element (`src/subfield.md`): [`minimal_level`](@ref),
 Trace and norm, absolute and onto any subfield (`src/traceform.md`): [`field_trace`](@ref),
 [`field_norm`](@ref).
 
+The Frobenius and additive distances to subfields (`src/frobenius.md`): [`frobenius`](@ref),
+[`frobenius_syndrome`](@ref), [`syndrome_weight`](@ref), [`level_distance`](@ref).
+
 Type stability of the arithmetic is enforced by DispatchDoctor's `@stable` (mode `"error"`); set
 the preference `instability_check = "disable"` for this package to switch the checks off.
 """
@@ -54,6 +57,7 @@ export pseudo_conway_field, pseudo_conway_degrees, is_pseudo_conway
 export GF256_AES, GF2_128_GHASH, embed
 export Nim, nim_field
 export field_trace, field_norm
+export frobenius, frobenius_syndrome, syndrome_weight, level_distance
 export DynNim, nim_degree, reduce_degree, embed_degree, is_admissible_degree, has_nim_degree, load_nim_degree!
 
 include("binaryfield.jl")
@@ -66,6 +70,7 @@ include("polyfield.jl")
 include("inversion.jl")
 include("nimfield.jl")
 include("dynnim.jl")
+include("frobenius.jl")
 include("traceform.jl")
 
 end

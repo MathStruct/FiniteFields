@@ -104,6 +104,22 @@ using JET, Test
         @test_opt field_trace(x, 4)
         @test_opt field_norm(x, 4)
     end
+    # Frobenius and subfield distances (J13)
+    for F in (GF2, GF256, GF2_128, nim_field(Val(12)), conway_field(Val(12)), GF256_AES,
+              GF2_128_GHASH)
+        x = F(1)
+        @test_opt frobenius(x)
+        @test_opt frobenius(x, 3)
+        @test_opt frobenius_syndrome(x, 2)
+        @test_opt syndrome_weight(x, 2)
+    end
+    @test_opt level_distance(GF2_64(5), 3)
+    for W in (2, 3)
+        x = DynNim{W}(12, 5)
+        @test_opt frobenius(x, 5)
+        @test_opt frobenius_syndrome(x, 4)
+        @test_opt syndrome_weight(x, 4)
+    end
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

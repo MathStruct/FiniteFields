@@ -240,7 +240,7 @@ files and the note section become `r7_*` / "Results of R7" instead.
   against the nimber results through the isomorphism of J1a.
 
 The next five are the library prerequisites of the subfield-geometry round R7–R12 above
-(proposed and approved 2026-12-17; J12 done, see *Done*). They are general field features, not learning code,
+(proposed and approved 2026-12-17; J12 and J13 done, see *Done*). They are general field features, not learning code,
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
@@ -249,16 +249,12 @@ the usual Aqua/JET gates.
   quadratic norms $N(a_1 X + a_0) = a_1^2 \cdot F/2 + a_0 a_1 + a_0^2$ that the nimber `inv`
   already uses (`nimber.jl`). Today's generic chain costs 450 ns for GF16 ⊂ GF2_128, `inv` 159 ns
   (`src/traceform.md`, "Measurements"). Benchmark first; adopt only if faster.
-- **J13 — The Frobenius as public API, and additive subfield distances.** `frobenius(x, k)` is
-  public only for `DynNim`; static fields have it as the private `frobenius_table` of
-  `inversion.jl` and as repeated squaring in callers' own helpers (`SubfieldLattice.frob`,
-  `test/subfield.jl`). Export one $x \mapsto x^{2^k}$ for every representation, then on top of it:
-  `frobenius_syndrome(x, d)` $= x^{2^d} + x$, whose kernel is exactly $\mathbb{F}_{2^d}$ when
-  $d \mid n$, and `syndrome_weight(x, d)` $= w_H$ of its rank encoding (an
-  $\mathbb{F}_2$-linear-image Hamming weight, so a graded additive distance to the subfield, not a
-  metric — see R7). For $n = 2^k$ a nimber high-bit/bit-length distance to
-  $\mathbb{F}_{2^{2^j}}$, which `minimal_level` already computes in the form needed. Tests first
-  (kernel, additivity $\phi(x+y) = \phi(x)+\phi(y)$, the value range). Blocks R7 and R11.
+- **J13b — Fast Frobenius powers for `DynNim`** (proposed 2026-12-17 while measuring J13, **not
+  approved**): `frobenius(x::DynNim, k)` applies the stored squaring map $k \bmod n$ times (1.0 µs
+  for $\sigma^{64}$ at degree 128, against 17 ns for the static `GF2_128` with tables of
+  $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
+  in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on
+  `DynNim`.
 - **J14 — Subfield splittings and the transverse gate.** A direct-sum decomposition
   $\mathbb{F}_{2^n} = E \oplus E^\perp$ for $E = \mathbb{F}_{2^d}$, as an explicit
   $\mathbb{F}_2$-basis pair extending `subfield_basis`, in three cases: the canonical
@@ -293,6 +289,16 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J13 — The Frobenius as public API, and additive subfield distances** (approved and done
+  2026-12-17): exported `frobenius(x)`, `frobenius(x, k)` ($x^{2^{k \bmod n}}$, negative $k$
+  inverse) for every `BinaryFieldElement` and `DynNim`, `frobenius_syndrome(x, d)` $= x^{2^d} + x$
+  (kernel $\mathbb{F}_{2^{\gcd(d,n)}}$), `syndrome_weight(x, d)` (its Hamming weight: zero set the
+  subfield, constant on cosets, subadditive) and `level_distance(x::Nimber, j)` (high-bit length,
+  ultrametric). Static fields: one byte table of $\sigma^{2^j}$ per set bit of $k$, 2–17 ns
+  for $\sigma^{n/2}$ up to 128 bits (32 squarings on GF2_64: 682 ns); the square uses the table
+  where it beats `x * x` (GF2_32 and above, `Nim`). Note `src/frobenius.md`, tests
+  `test/frobenius.jl`, benchmark `bench/frobenius.jl`. `SubfieldLattice.frob` (research) now
+  calls `frobenius`. Proposed from it: J13b.
 - **J12 — Trace and norm** (approved and done 2026-12-17): exported `field_trace` and
   `field_norm` (names chosen to avoid `LinearAlgebra.tr`/`norm`): absolute (`GF2` result) for every
   `BinaryFieldElement`, relative `field_trace(E, x)` returning an `E` wherever `embed(F, ::E)` is a

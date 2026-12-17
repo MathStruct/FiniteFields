@@ -104,12 +104,11 @@ end
 
 "L(x) = Σ_l a_l x^(2^(d l)) for each entry of `x`."
 function linearized_eval(a::AbstractVector{F}, d::Int, x::AbstractVector{F}) where {F}
-    return [sum(a[l + 1] * frob(xi, d * l) for l in 0:(length(a) - 1)) for xi in x]
+    return [sum(a[l + 1] * frobenius(xi, d * l) for l in 0:(length(a) - 1)) for xi in x]
 end
-frob(x, k::Int) = (for _ in 1:k; x = x * x; end; x)
 
 linearized_features(x::AbstractVector{F}, d::Int) where {F} =
-    [frob(x[s], d * l) for s in eachindex(x), l in 0:(degree(F) ÷ d - 1)]
+    [frobenius(x[s], d * l) for s in eachindex(x), l in 0:(degree(F) ÷ d - 1)]
 
 "Coefficients a_l of an F_{2^d}-linear map through the points (x_s, y_s): `(a, rank)` or `(nothing, rank)`."
 function linearized_solve(x::AbstractVector{F}, y::AbstractVector{F}, d::Int) where {F}
