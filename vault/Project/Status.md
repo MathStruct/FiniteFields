@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (J15), on branch **`dev-danielb`** (the working branch): J12–J15. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (J16), on branch **`dev-danielb`** (the working branch): J12–J16. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,11 +35,23 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **J16 — univariate polynomials over a binary field** (2026-12-17, on `dev-danielb`;
+  maintainer: "start J16"): exported `FieldPoly{F}`, `coefficients`, `leading_coefficient` and
+  `monic` from `FiniteFieldArithmetic.jl`, with methods of `degree` (`-1` for zero), `+`, `-`,
+  `*`, `^`, evaluation, `divrem`, `div`, `rem`, `gcd` (monic), `gcdx` and `powermod`
+  (`src/polynomial.jl`, note `src/polynomial.md`, tests `test/polynomial.jl`, benchmark
+  `bench/polynomial.jl`). The two private gcds (`polyfield.jl`, `nimber_fast.jl`) stay; the tests
+  check agreement with both, the note says what replacing them would need (a packed
+  `FieldPoly{GF2}`; a strategy parameter for `find_root`). Full `Pkg.test()` passes locally
+  (6 218 538 tests, Julia 1.13.1, Aqua and JET included; `test/polynomial.jl` 11 475 of them);
+  docstring example checked by hand. **Not checked:** CI; the cofactor degree bounds of `gcdx`
+  rest on the tests only (no theorem number cited); the `MulBy` break-even degrees in the note
+  are estimates (J16b).
 - **J15 — algebraic normal form and Boolean algebraic degree** (2026-12-17, on `dev-danielb`;
   maintainer: "Start J15", in reply to "Keep `c & (c >> 1)` as the gate map and start J15?",
   so J14's gate map stands unless the maintainer says otherwise): exported `anf!`, `anf`, `algebraic_degrees` and `algebraic_degree` from
@@ -343,10 +355,10 @@ Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directl
 Euclid, bulk inversion (Montgomery's trick).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
-"The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J15 are done** (trace and norm; the public Frobenius,
+"The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`; `anf!` and `algebraic_degree`). Next, in order: **J16** (univariate polynomials with
-`divrem`/`gcd`); then the research rows **R7** (graded additive distances vs. inversion
+`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`). Next, in
+order: the research rows **R7** (graded additive distances vs. inversion
 scrambling), **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**
 (`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor lattice, with pole
 filtering), **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
@@ -358,7 +370,8 @@ is called "R6" in the request, but R6 is the Lean difference-category item (done
 numbered R7–R12 while the file names were left as asked, so decide whether they become `r7_*` and
 "Results of R7".
 
-Not approved (need the maintainer's go): **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
+Not approved (need the maintainer's go): **J16b** (`FieldPoly` products through `MulBy` at large
+degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
 **FF-P1**; **J1b** (arbitrary $n$, above 128); linear algebra (V5). Seen earlier, not measured:

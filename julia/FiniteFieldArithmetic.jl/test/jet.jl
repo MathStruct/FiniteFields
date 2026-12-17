@@ -139,6 +139,23 @@ using JET, Test
     @test_opt anf(x -> x * x * x, GF256)
     @test_opt algebraic_degree(x -> x * x * x, nim_field(Val(6)))
     @test_opt algebraic_degrees(x -> field_trace(x), GF16)
+    # univariate polynomials (J16)
+    for F in (GF2, GF256, GF2_128, nim_field(Val(12)), conway_field(Val(13)), GF256_AES)
+        p, q = FieldPoly(F[1, 1, 0, 1]), FieldPoly(F[1, 1])     # 0/1: valid in GF2 too
+        x = F(1)
+        @test_opt p + q
+        @test_opt p * q
+        @test_opt x * p
+        @test_opt p(x)
+        @test_opt divrem(p, q)
+        @test_opt rem(p, q)
+        @test_opt gcd(p, q)
+        @test_opt gcdx(p, q)
+        @test_opt monic(p)
+        @test_opt powermod(p, 5, q)
+        @test_opt p^3
+    end
+    @test_opt FieldPoly(GF16[1, 2])(GF256(3))                # evaluation in an extension
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

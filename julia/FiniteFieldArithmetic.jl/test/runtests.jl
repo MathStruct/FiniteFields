@@ -19,6 +19,7 @@ const SUITES = [
         ("Frobenius and subfield distances (J13)", "frobenius.jl"),
         ("subfield splittings and the transverse gate (J14)", "splitting.jl"),
         ("algebraic normal form and degree (J15)", "anf.jl"),
+        ("univariate polynomials over a binary field (J16)", "polynomial.jl"),
         ("printing", "printing.jl"),
     ]
 

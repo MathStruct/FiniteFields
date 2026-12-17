@@ -240,7 +240,7 @@ files and the note section become `r7_*` / "Results of R7" instead.
   against the nimber results through the isomorphism of J1a.
 
 The next five are the library prerequisites of the subfield-geometry round R7–R12 above
-(proposed and approved 2026-12-17; J12–J15 done, see *Done*). They are general field features, not learning code,
+(proposed and approved 2026-12-17; J12–J16 done, see *Done*). They are general field features, not learning code,
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
@@ -255,13 +255,13 @@ the usual Aqua/JET gates.
   $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
   in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on
   `DynNim`.
-- **J16 — Univariate polynomials over a binary field.** Needed to canonicalise a rational
-  hypothesis $(P, Q)$ in R9 and generally missing: a lightweight dense univariate type over any
-  `BinaryFieldElement` with degree, evaluation, `divrem` and `gcd`. The package already has two
-  private copies of a polynomial gcd (`polyfield.jl`'s `pgcd` over $\mathbb{F}_2$ bit patterns,
-  `nimber_fast.jl`'s inside Cantor–Zassenhaus); this replaces neither at first, but the note should
-  record whether they can later be expressed through it. Tests first (Euclid's identity, degree
-  bounds, agreement with the private versions where they overlap). Blocks R9.
+- **J16b — `FieldPoly` products through `MulBy`** (proposed 2026-12-17 while measuring J16, **not
+  approved**): at `GF2_64` and `GF2_128` a `FieldPoly` product or gcd is bound by the scalar `*`
+  (19 and 40 ns), while `MulBy` costs 2.0 and 11 ns per product after a 2.4 or 8.4 µs build; each
+  row of a product and each reduction step uses one constant $d + 1$ times, so it should pay from
+  about $d \approx 140$ (`GF2_64`) or $300$ (`GF2_128`), an estimate (`src/polynomial.md`,
+  "Measurements"). Select by degree; benchmark first. Only worth it once a caller needs such
+  degrees.
 
 ## Sorry ledger
 
@@ -272,6 +272,18 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J16 — Univariate polynomials over a binary field** (approved and done 2026-12-17): exported
+  `FieldPoly{F}` (dense, trimmed coefficients lowest first, over any `BinaryFieldElement`),
+  `coefficients`, `leading_coefficient`, `monic`, with methods of `degree` (`-1` for zero), `+`,
+  `-`, `*`, `^`, evaluation `p(x)` (Horner, also at a point of a nimber extension), `divrem`, `div`,
+  `rem`, `gcd` (monic, in-place Euclid), `gcdx` (Bézout) and `powermod`. Tested: ring axioms,
+  evaluation, $a = qb + r$ with $\deg r < \deg b$, the gcd's universal property, Bézout and the
+  cofactor degree bounds on 13 fields; Rabin's test written with `FieldPoly{GF2}` agrees with
+  `polyfield.jl`'s `is_irreducible_poly` on every polynomial of degree $\le 9$; the `GF2_16`/`GF2_32`
+  moduli split as `find_root` assumes. Bound by the scalar product ($\approx d^2$ of them; gcd of
+  degree 128: 9 µs `GF256`, 674 µs `GF2_128`). The private gcds stay; the note says what replacing
+  them would need. Note `src/polynomial.md`, tests `test/polynomial.jl`, benchmark
+  `bench/polynomial.jl`.
 - **J15 — Algebraic normal form and Boolean algebraic degree** (approved and done 2026-12-17):
   exported `anf!` (in-place Möbius butterfly on a table of $2^n$ packed outputs, an involution),
   `anf(f, F)`, `algebraic_degrees` (per output bit, `-1` for a zero bit) and `algebraic_degree`.
