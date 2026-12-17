@@ -97,6 +97,76 @@ The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved 
   to depend on `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) instead of
   `lean/FiniteFields/DifferenceCategory.lean`.
 
+### Subfield-geometry learners (the "R6 task list", requested by the maintainer 2026-12-17)
+
+A second round after R4/R5, on the two research notes [[Subfield-guided learning]] and
+[[Learning as decoding]]: graded additive distances on pre-activations, controlled-degree
+activations, and rational (cleared-denominator) decoding over the divisor lattice. **No new
+Python**: `checks.py` stays as it is, every primitive is a Julia library feature (J12–J16) and
+every check a Julia test. Proposed 2026-12-17, **not approved**; the library prerequisites are
+J12–J16 below.
+
+**Open naming question (maintainer):** the task list calls this round "R6" and asks for
+`r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md` and a "Results of R6" section,
+but **R6 is already taken** by the Lean Cartesian-difference-category item (done 2026-12-15). The
+rows below are numbered R7–R11; the file names are left as the task list asked. Decide whether the
+files and the note section become `r7_*` / "Results of R7" instead.
+
+- **R7 — Graded additive distances vs. inversion scrambling.** Measure, on $n \in \{6, 8, 12\}$ and
+  every $d \mid n$, that $\ker \phi_E = \mathbb{F}_{2^d}$ for the Frobenius syndrome
+  $\phi_E(x) = x^{2^d} + x$ (J13), that $w_H(\phi_E(x))$ takes integer values across $[0, n - d]$
+  with bounded step under single-bit flips, and that for $n = 8$ the nimber high-bit length
+  separates $\mathbb{F}_2 \subset \mathbb{F}_4 \subset \mathbb{F}_{16} \subset \mathbb{F}_{256}$.
+  Then the single-bit neighbour correlation of $w_H(\phi_E(h))$ before and after
+  $\sigma(h) = h^{-1}$: the claim to test is that the additive slope survives $Ax + b$ and is
+  destroyed by inversion. Needs J13. Checks in `research/finite_learning/test_r6.jl`.
+- **R8 — Controlled-degree activations and norm readout, measured.** On $n = 6$ ($d = 2$ through
+  $\ker \mathrm{Tr}_{F/E}$, $d = 3$ through an explicit complement since $n/d$ is even) and
+  $n = 8$ (nimber upper bits): that `σ_trans` (J14) fixes $E$ pointwise and contracts
+  $w_H(x_\perp)$ near $E$. For the readout $f(x) = N_{F/E}(Ax + b)$ with
+  $E = \mathbb{F}_{2^4} \hookrightarrow F = \mathbb{F}_{2^8}$ ($k = 2$) and $F = \mathbb{F}_{2^{12}}$
+  ($k = 3$): the Boolean algebraic degree over $\mathbb{F}_2$ (J15) is $\le k$ always and $= k$ for
+  generic full-rank $\mathbb{F}_2$-affine $Ax + b$. Needs J12, J14, J15.
+- **R9 — Rational decoding over the divisor lattice.** `rational_solve(xs, ys, d, r1, r2)` and
+  `rational_srm_solve(xs, ys, r1, r2)` in `research/finite_learning/` (new
+  `RationalDecoding.jl`, or inside `SubfieldLattice.jl`): the homogeneous cleared-denominator
+  system $y_i Q(x_i) - P(x_i) = 0$ over $\mathbb{F}_{2^d}$, expanded over $\mathbb{F}_2$ exactly as
+  `subfield_solve` does and solved with the existing `bit_solve`. Counting bound: $(P, Q)$ with
+  $\deg P \le r_1$, $\deg Q \le r_2$ has $r_1 + r_2 + 2$ coefficients, so $r_1 + r_2 + 1$ degrees of
+  freedom modulo scaling, and the threshold should be about
+  $\lceil d(r_1 + r_2 + 1)/n \rceil$ **non-pole** samples. Canonicalise $(P, Q)$ by dividing out
+  $\gcd(P, Q)$ (J16) and normalising the leading nonzero coefficient of $Q$ to 1. Poles: since
+  $\sigma(0) = 0$, at the at most $r_2$ inputs with $Q(x_i) = 0$ the equation reads
+  $-P(x_i) \neq 0$; filter them (minimal-subset/RANSAC or residual rejection, reusing
+  `field_ransac`) and verify exactness on held-out points. Needs J16.
+- **R10 — The experiment** (`r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`,
+  R5's format: $m_{50}$, $m_{90}$, runtimes). Fields `nim_field(12)` and `GF2_16`, every $d \mid n$,
+  $m \in \{2, 4, 8, 16, 32, 64, 128, 256\}$. *Setup A*, one-layer rational targets over
+  $\mathbb{F}_{2^d}$ (Möbius $c_2(c_1x + b_1)^{-1} + b_2$ and general degree-$(2,2)$
+  $P(x)/Q(x)$): compare polynomial `srm_unique`, fixed-field `rational_solve`, lattice
+  `rational_srm_solve` and the $(1+\lambda)$ ES of R11. *Setup B*, depth-2 mixed SPN targets
+  $f(x) = \sigma(A_2\sigma(A_1x + b_1) + b_2)$ with $\mathbb{F}_{2^d}$-structured and with general
+  $\mathbb{F}_2$-affine layers: locate where rational SRM and local search both hit the depth-2
+  wall. Needs R8, R9, R11.
+- **R11 — A $(1 + \lambda)$ evolution-strategy baseline.** Local search over affine
+  pre-activations, `minimal_degree` fitness against syndrome-regularised fitness
+  $L_{\text{data}}(f) + \alpha \sum_i w_H(\phi_E(Ax_i + b))$ ($\alpha$ the regularisation weight,
+  kept notationally distinct from the offspring count $\lambda$). The control for R10: does the
+  graded distance of R7 actually help a search that has no algebraic solver? Needs J13.
+- **R12 — The two notes after this round.** In [[Subfield-guided learning]]: replace the
+  Galois-orbit conjecture with the sharper obstruction (Frobenius acts transitively only within one
+  minimal polynomial, leaving $\sim 2^n/n$ orbits, while the actual theorem is that
+  $\mathbb{F}_{2^n}$ carries no nontrivial metric compatible with its field operations, since
+  $x^{2^n - 1} = 1$ forces $|x| = 1$), and document the $\sigma$ alternatives with their measured
+  outcomes (piecewise subfield-identity and its $2^{-n/2}$ sparsity, transverse gates with the odd
+  vs. even $n/d$ split, linear extensions in $\mathbb{F}_{2^{kn}}$ with the $N_{F/E}$ readout).
+  In [[Learning as decoding]]: answer Open Question 3 with the boundary this round establishes
+  (polynomials → Reed–Muller/Reed–Solomon; unmixed one-layer rational maps → linear algebra after
+  clearing denominators, capturing reduced degree $2^n - 2$ near
+  $\lceil d(r_1 + r_2 + 1)/n \rceil$ non-pole samples; depth $\ge 2$ mixed → multiplicative
+  denominator blowup and key-recovery hardness), and add a "Results" section with the measured
+  thresholds, pole-handling notes and runtimes. Needs R7–R11.
+
 ## J — Julia (`FiniteFieldArithmetic.jl`)
 
 - **J10 — Rank-encoded fields, remaining** (approved 2026-11-21; the type is done, see *Done*):
@@ -167,6 +237,57 @@ The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved 
   be tried from the smallest (or the largest proper ones ruled out first); measure which.
   Tests first, with the Frobenius oracle of `test/subfield.jl`; for $k = 2^j$, also cross-checked
   against the nimber results through the isomorphism of J1a.
+
+The next five are the library prerequisites of the subfield-geometry round R7–R12 above
+(proposed 2026-12-17, **not approved**). They are general field features, not learning code,
+so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
+the usual Aqua/JET gates.
+
+- **J12 — Trace and norm.** Neither exists in the package today. Relative
+  $\mathrm{Tr}_{F/E}(x) = \sum_{i<n/d} x^{2^{di}}$ and $N_{F/E}(x) = \prod_{i<n/d} x^{2^{di}} =
+  x^{(2^n-1)/(2^d-1)}$, with the absolute ones ($E = \mathbb{F}_2$) as the default, for every
+  representation (`Nimber`, `Nim`, `PolyElement`, `DynNim`), returning an element of $E$ through
+  the existing `reduce_field`/`embed_degree` inclusions rather than of $F$. The trace is
+  $\mathbb{F}_2$-linear, so it is one byte-table map (the `frobenius_table` machinery of
+  `inversion.jl`); the norm is an Itoh–Tsujii-shaped addition chain, not $n/d$ separate products.
+  Tests first: $\mathrm{Tr}$ and $N$ land in $E$, are surjective onto it, $\mathrm{Tr}$ is
+  additive and $N$ multiplicative, $\mathrm{Tr}_{F/E}(1) = n/d \bmod 2$, $N$ restricted to
+  $E^\times$ is the $(n/d)$-th power, transitivity in a tower, and agreement across
+  representations through `embed`. Note `src/traceform.md`. Blocks J14 and R8.
+- **J13 — The Frobenius as public API, and additive subfield distances.** `frobenius(x, k)` is
+  public only for `DynNim`; static fields have it as the private `frobenius_table` of
+  `inversion.jl` and as repeated squaring in callers' own helpers (`SubfieldLattice.frob`,
+  `test/subfield.jl`). Export one $x \mapsto x^{2^k}$ for every representation, then on top of it:
+  `frobenius_syndrome(x, d)` $= x^{2^d} + x$, whose kernel is exactly $\mathbb{F}_{2^d}$ when
+  $d \mid n$, and `syndrome_weight(x, d)` $= w_H$ of its rank encoding (an
+  $\mathbb{F}_2$-linear-image Hamming weight, so a graded additive distance to the subfield, not a
+  metric — see R7). For $n = 2^k$ a nimber high-bit/bit-length distance to
+  $\mathbb{F}_{2^{2^j}}$, which `minimal_level` already computes in the form needed. Tests first
+  (kernel, additivity $\phi(x+y) = \phi(x)+\phi(y)$, the value range). Blocks R7 and R11.
+- **J14 — Subfield splittings and the transverse gate.** A direct-sum decomposition
+  $\mathbb{F}_{2^n} = E \oplus E^\perp$ for $E = \mathbb{F}_{2^d}$, as an explicit
+  $\mathbb{F}_2$-basis pair extending `subfield_basis`, in three cases: the canonical
+  $E^\perp = \ker \mathrm{Tr}_{F/E}$ when $n/d$ is **odd** (then $\mathrm{Tr}_{F/E}(1) = 1$, so
+  $E \cap E^\perp = 0$); the upper nimber bits when $n = 2^k$; and, when $n/d$ is **even** and $n$
+  is not a power of two (e.g. $n = 6$, $d = 3$), an explicit complement in the rank basis, whose
+  choice is documented and is not canonical. On that split, the transverse gate
+  $\sigma_{\text{trans}}(x_E + x_\perp) = x_E + \tilde\sigma(x_\perp)$ with $\tilde\sigma$ a
+  Hamming-weight-contractive quadratic map on $E^\perp$: it fixes $E$ pointwise and contracts
+  $w_H(x_\perp)$ near $E$, unlike inversion. Tests first. Needs J12; blocks R8.
+- **J15 — Algebraic normal form and Boolean algebraic degree.** The Möbius transform of a
+  function $\mathbb{F}_{2^n} \to \mathbb{F}_{2^n}$ (or $\mathbb{F}_2^n \to \mathbb{F}_2^m$) read
+  through the rank encoding: the in-place butterfly over all $2^n$ inputs, and from it the
+  algebraic degree over $\mathbb{F}_2$ of each output bit and their maximum. Exhaustive, so it is a
+  diagnostic for $n \le 20$, not a hot path; say so in the note. Tests first: known degrees
+  (affine maps 1, $x \mapsto x^3$ is 2, inversion is $n - 1$), and agreement with a direct
+  coefficient computation on small $n$. Blocks R8.
+- **J16 — Univariate polynomials over a binary field.** Needed to canonicalise a rational
+  hypothesis $(P, Q)$ in R9 and generally missing: a lightweight dense univariate type over any
+  `BinaryFieldElement` with degree, evaluation, `divrem` and `gcd`. The package already has two
+  private copies of a polynomial gcd (`polyfield.jl`'s `pgcd` over $\mathbb{F}_2$ bit patterns,
+  `nimber_fast.jl`'s inside Cantor–Zassenhaus); this replaces neither at first, but the note should
+  record whether they can later be expressed through it. Tests first (Euclid's identity, degree
+  bounds, agreement with the private versions where they overlap). Blocks R9.
 
 ## Sorry ledger
 

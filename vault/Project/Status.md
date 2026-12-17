@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-15, on branch **`dev-danielb`** (the working branch): `main` (the
+**Last updated:** 2026-12-17, on branch **`dev-danielb`** (the working branch): `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -294,6 +294,23 @@ using the one of least rank. Within J8b only ARM `PMULL` and GPU kernels remain
 
 Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directly, a faster
 Euclid, bulk inversion (Montgomery's trick).
+
+**Awaiting approval, the subfield-geometry round (Backlog R7–R12 and J12–J16, added
+2026-12-17 at the maintainer's request).** Nothing of it is implemented yet. In order:
+the library prerequisites **J12** (trace and norm, absent from the package), **J13** (a public
+Frobenius plus `frobenius_syndrome`/`syndrome_weight`), **J14** (subfield splittings and the
+transverse gate $\sigma_{\text{trans}}$), **J15** (ANF/Möbius transform and Boolean algebraic
+degree), **J16** (univariate polynomials with `divrem`/`gcd`); then the research rows **R7**
+(graded additive distances vs. inversion scrambling), **R8** (transverse gates and the $N_{F/E}$
+readout), **R9** (`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor
+lattice, with pole filtering), **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs.
+`minimal_degree`), **R10** (the experiment: `r6_experiment.jl`, `results/r6_rates.csv`,
+`results/r6_summary.md`) and **R12** (the two notes). Constraint from the maintainer: **no new
+Python**, `research/finite_learning/checks.py` stays untouched and every check becomes a Julia
+test in `research/finite_learning/test_r6.jl`. **Open for the maintainer:** the round is called
+"R6" in the request, but R6 is the Lean difference-category item (done); the rows are numbered
+R7–R12 while the file names were left as asked, so decide whether they become `r7_*` and
+"Results of R7".
 
 Not approved (need the maintainer's go): **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
