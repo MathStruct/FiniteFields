@@ -33,6 +33,23 @@ of their lcm.
 The smallest field of an element (`src/subfield.md`): [`minimal_level`](@ref),
 [`minimal_degree`](@ref), [`reduce_field`](@ref).
 
+Trace and norm, absolute and onto any subfield (`src/traceform.md`): [`field_trace`](@ref),
+[`field_norm`](@ref).
+
+The Frobenius and additive distances to subfields (`src/frobenius.md`): [`frobenius`](@ref),
+[`frobenius_syndrome`](@ref), [`syndrome_weight`](@ref), [`level_distance`](@ref).
+
+Subfield splittings ``F = E \\oplus E^\\perp`` and the transverse gate (`src/splitting.md`):
+[`SubfieldSplitting`](@ref), [`split_subfield`](@ref), [`splitting_bases`](@ref),
+[`transverse_coordinates`](@ref), [`transverse_weight`](@ref), [`transverse_gate`](@ref).
+
+Algebraic normal form and degree over ``\\mathbb{F}_2``, an exhaustive diagnostic (`src/anf.md`):
+[`anf!`](@ref), [`anf`](@ref), [`algebraic_degrees`](@ref), [`algebraic_degree`](@ref).
+
+Dense univariate polynomials over a binary field, with division, `gcd` and `gcdx`
+(`src/polynomial.md`): [`FieldPoly`](@ref), [`coefficients`](@ref),
+[`leading_coefficient`](@ref), [`monic`](@ref).
+
 Type stability of the arithmetic is enforced by DispatchDoctor's `@stable` (mode `"error"`); set
 the preference `instability_check = "disable"` for this package to switch the checks off.
 """
@@ -50,6 +67,12 @@ export PolyElement, poly_field, conway_field, conway_degrees, conway_generator, 
 export pseudo_conway_field, pseudo_conway_degrees, is_pseudo_conway
 export GF256_AES, GF2_128_GHASH, embed
 export Nim, nim_field
+export field_trace, field_norm
+export frobenius, frobenius_syndrome, syndrome_weight, level_distance
+export SubfieldSplitting, split_subfield, splitting_bases, transverse_coordinates,
+       transverse_weight, transverse_gate
+export anf!, anf, algebraic_degrees, algebraic_degree
+export FieldPoly, coefficients, leading_coefficient, monic
 export DynNim, nim_degree, reduce_degree, embed_degree, is_admissible_degree, has_nim_degree, load_nim_degree!
 
 include("binaryfield.jl")
@@ -62,5 +85,10 @@ include("polyfield.jl")
 include("inversion.jl")
 include("nimfield.jl")
 include("dynnim.jl")
+include("frobenius.jl")
+include("traceform.jl")
+include("splitting.jl")
+include("anf.jl")
+include("polynomial.jl")
 
 end

@@ -4,9 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-15, on branch **`dev-danielb`** (the working branch): `main` (the
-finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
-work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
+**Last updated:** 2026-12-17 (R10), on **`dev-danielb`**. R10 and the Quartz Julia documentation are included in the merge into `main`.
 `plan/agents-handoff` is merged into it and no longer used.
 
 ## Stage
@@ -33,14 +31,151 @@ with option B"), the **J1a table strategies for small degrees** (2026-11-22: "Pl
 next item!", taken as item 1 of the then "Next" list, within the approved J1a), option (c), the
 AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R4"), and **J11, R5
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
-numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]). Ask before
+numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
+**subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"; R9 2026-12-17: "Start R9"; R11 2026-12-17: "Do R11 then!"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- Quartz builds include the Julia Markdown files under `/julia/`, linked from the home page.
+  The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
+- **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
+  See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
+  all 220 setup A targets. Structured depth two gave 22/110 exact, rising to 106/110 with
+  the inner-zero prediction rule. Generic depth two gave 0/110. ES used 1024 offspring per fit.
+  R9 and R11 review fixes are in [[Backlog]]. Independent reviewers were quota-limited.
+- **R11 — the $(1 + \lambda)$ evolution-strategy baseline** (2026-12-17, on `dev-danielb`;
+  maintainer: "Do R11 then!"). `research/finite_learning/EvolutionSearch.jl`: the one-layer model
+  $f(x) = \mathrm{act}(Ax + b)$ over the $n(n+1)$ parameter bits, the activations `inv_act` and
+  `gate_act` (R8's transverse gate), the losses `mismatch_loss`, `hamming_loss`, `degree_loss`
+  (data-free, the obstruction's fitness) and `syndrome_penalty` (R7), combined by `make_fitness`
+  ($L_{\text{data}} + \alpha \sum_i w_H(\varphi_d(Ax_i + b))$), the operator `mutate` (per-bit
+  flips), `es_search` ($(1 + \lambda)$ ES, `accept = :neutral` or `:strict`), the control
+  `random_search`, and `random_structured_layer` ($x \mapsto ax + b$ over $E$). Tests in
+  `test_r6.jl` (R11 part), driver `r11_experiment.jl` (164 s, 1632 runs), results
+  `results/r11_summary.md` and `results/r11_rates.csv`, written up in
+  [[Subfield-guided learning]], "Results of R11". Found: the `minimal_degree` fitness fails in all
+  272 runs and is minimised by a constant network; the syndrome regulariser gives no gain at
+  $\alpha = 0.1$ (11 and 31 successes against 9 and 34) and ruins the search at $\alpha = 1$
+  (1 of 136), structured targets included; success is decided by the activation's algebraic degree
+  (gate 32–34 of 136 against inversion 9–20), which the landscape table explains (one wrong
+  parameter bit costs inversion 54 % of the random-layer loss at $n = 12$, the gate 11 %); the step
+  loss beat the graded Hamming loss for inversion (20 against 9); nothing was solved at $n \ge 8$
+  within $2 \cdot 10^5$ evaluations, so the ES is not competitive with R9's solver.
+  **Not checked:** CI (`research/` has no CI job); other mutation operators, restarts, crossover,
+  adaptive rates; reverse derivative ascent on this parametrisation; depth $\ge 2$; $\alpha$
+  between 0.1 and 1; Conway fields and `DynNim`.
+- **R9 — rational decoding over the divisor lattice** (2026-12-17, on `dev-danielb`; maintainer:
+  "Start R9"). `research/finite_learning/RationalDecoding.jl`: `cleared_solve` (the system
+  $y\,Q(x) + P(x) = 0$ over the rank basis of $\mathbb{F}_{2^d}$, scaling fixed by $q_J = 1$ for
+  the first consistent $J$ from $r_2$ down, solved with `bit_solve`), `canonical` (J16 `gcd`, $Q$
+  monic), `orbit_mass`, `rational_solve(xs, ys, d, r1, r2; poles)` with `poles = :none`,
+  `:clear` (solve for $(PQ, Q^2)$, which holds at poles) or `:ransac`, `rational_srm_solve`, and
+  the targets `random_rational`, `mobius`. Each answer carries a `certified` flag: Frobenius-orbit
+  mass of the regular samples $> r_1 + r_2$ (strict) or $> r_1 + 2r_2$ (with poles) proves
+  uniqueness in the class (proof in [[Learning as decoding]], "Rational decoding (R9)", citing
+  mathlib's `eq_zero_of_natDegree_lt_card_of_eval_eq_zero'` and `aeval_algHom_apply`). For
+  full-orbit samples the strict bound equals the backlog's $\lceil d(r_1 + r_2 + 1)/n \rceil$.
+  Tests in `test_r6.jl` (R9 part, whole file 33 s, all pass, Julia 1.13.1): soundness of the
+  certificate for every $m$ up to $r_1 + 2r_2 + 1$, pole samples (`:none` fails, `:clear`/`:ransac`
+  recover), SRM returns the smallest class, held-out prediction. Ad hoc timings (script not kept):
+  16–500 µs per solve at $m = 16$, $(r_1, r_2) = (2, 2)$, `nim_field(12)`/`GF2_16`; R10 measures
+  properly. **Order:** the module was drafted before its tests, contrary to "test first".
+  **Not checked:** CI (`research/` has no CI job); thresholds between the counting bound and the
+  sufficient conditions (R10); noise beyond poles; Conway fields and `DynNim`; depth $\ge 2$.
+- **R8 — controlled-degree activations and the norm readout** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start R8"). `research/finite_learning/ControlledDegree.jl` (`max_run`,
+  `gate_steps`, `gate_power`, `contraction_table`, `random_bitaffine_rank`, `layered`), checks in
+  `test_r6.jl` (R8 part), driver `r8_experiment.jl` (8 s), results `results/r8_summary.md`,
+  `results/r8_degrees.csv`, written up in [[Subfield-guided learning]], "Results of R8". Found:
+  the transverse gate fixes $E$ pointwise and lowers the transverse weight by exactly the number
+  of runs of ones of $c$ (every $x$, ten configurations: `nim_field(6)` $d = 2$ trace / $d = 3$
+  coordinate, `GF256` $d = 1, 2, 4$, `nim_field(12)` $d = 4, 6$, Conway 6/8 contrast); the
+  contraction depends only on $m = n - d$, $\mathbb{E}[w' \mid w] = w(w-1)/m$;
+  $\deg\sigma_{\text{trans}}^t = t + 1$ (then 1); in the nimber fields at $d = n/2$ one step also
+  strictly lowers the R7 syndrome weight for every $x \notin E$. $\deg N_{F/E} = n/d$ for every
+  $d \mid n$ (six fields); $\deg N_{F/E}(Ax + b) = k$ for **every** full-rank $A$ (the backlog
+  said "generic"; affine invariance makes it all), $\le \min(k, r)$ at rank $r$. Gate networks
+  of depth $t$ on GF256 reach degree 2; 3–4; 4–6; 6–8 vs. 7 for inversion at depth 1.
+  `test_r6.jl` passes locally (Julia 1.13.1). Tests written before the driver, after a first
+  draft of the helpers. **Not checked:** CI (`research/` has no CI job); other gate maps $g$;
+  $n > 12$; `DynNim`; uniformity of `random_bitaffine_rank` (not claimed).
+- **R7 — graded additive distances vs. inversion scrambling** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start R7"). `research/finite_learning/GradedDistance.jl` (exhaustive helpers, an
+  `F_2`-affine map type, the exact correlation formula), checks in `test_r6.jl` (the file name the
+  task list asked for; the naming question below is still open), driver `r7_experiment.jl`
+  (12 s), results `results/r7_summary.md`, `results/r7_correlations.csv`, written up in
+  [[Subfield-guided learning]], "Results of R7". Found: $\ker\varphi_d = \mathbb{F}_{2^d}$ in
+  all six fields (`nim_field(6)`, GF256, `nim_field(12)`, Conway 6/8/12). In the rank encoding
+  $w_d$ takes exactly $0..n-d$ ($W$ a coordinate subspace), except $d = 3$, where it runs to
+  $n-d+1$. Conway fields overshoot and have gaps. $\ell_j$ separates the GF256 chain. The
+  **claim "the slope survives $Ax+b$, inversion destroys it" is refuted as stated**: for any
+  $\mathbb{F}_2$-affine bijection the neighbour correlation has a closed form (proved in the note,
+  checked to $10^{-10}$), with mean $-1/(2^n-1)$ over random layers. So a generic layer already
+  destroys the slope, and inversion after one cannot be told apart from a random permutation.
+  The slope survives only near-structured layers (identity: 0.29–0.83; $a \in E^\times$: partly).
+  `test_r6.jl` passes locally (Julia 1.13.1). The tests were written after a first draft of
+  `GradedDistance.jl`, not strictly before it. **Not checked:** CI (`research/` has no CI job);
+  $n > 12$; `DynNim`; other bases; the explanation of inversion's small residual correlation
+  (labelled unproved in the note).
 
-- The Quartz site includes the Julia Markdown files under `/julia/`. The local build
-  rendered all 11 Julia pages on `main`. The serve command stages a snapshot at startup.
-
+- **J16 — univariate polynomials over a binary field** (2026-12-17, on `dev-danielb`;
+  maintainer: "start J16"): exported `FieldPoly{F}`, `coefficients`, `leading_coefficient` and
+  `monic` from `FiniteFieldArithmetic.jl`, with methods of `degree` (`-1` for zero), `+`, `-`,
+  `*`, `^`, evaluation, `divrem`, `div`, `rem`, `gcd` (monic), `gcdx` and `powermod`
+  (`src/polynomial.jl`, note `src/polynomial.md`, tests `test/polynomial.jl`, benchmark
+  `bench/polynomial.jl`). The two private gcds (`polyfield.jl`, `nimber_fast.jl`) stay; the tests
+  check agreement with both, the note says what replacing them would need (a packed
+  `FieldPoly{GF2}`; a strategy parameter for `find_root`). Full `Pkg.test()` passes locally
+  (6 218 538 tests, Julia 1.13.1, Aqua and JET included; `test/polynomial.jl` 11 475 of them);
+  docstring example checked by hand. **Not checked:** CI; the cofactor degree bounds of `gcdx`
+  rest on the tests only (no theorem number cited); the `MulBy` break-even degrees in the note
+  are estimates (J16b).
+- **J15 — algebraic normal form and Boolean algebraic degree** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J15", in reply to "Keep `c & (c >> 1)` as the gate map and start J15?",
+  so J14's gate map stands unless the maintainer says otherwise): exported `anf!`, `anf`, `algebraic_degrees` and `algebraic_degree` from
+  `FiniteFieldArithmetic.jl` (`src/anf.jl`, note `src/anf.md`, tests `test/anf.jl`, benchmark
+  `bench/anf.jl`). Exhaustive, limited to $n \le 20$. Full `Pkg.test()` passes locally
+  (6 206 996 tests, Julia 1.13.1, Aqua and JET included; `test/anf.jl` 1 177 of them); docstring
+  examples checked by hand. **Not checked:** CI; no theorem number cited for
+  $\deg x^e = \mathrm{wt}(e)$ (the tests back it for every $e$, $n \le 8$); the R8 claim on
+  $N_{F/E}(Ax + b)$, which R8 measures.
+- **J14 — subfield splittings and the transverse gate** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J14"): exported `SubfieldSplitting(F, d; kind)`, `split_subfield`,
+  `splitting_bases`, `transverse_coordinates`, `transverse_weight` and `transverse_gate` from
+  `FiniteFieldArithmetic.jl` (`src/splitting.jl`, note `src/splitting.md`, tests
+  `test/splitting.jl`, benchmark `bench/splitting.jl`). Complements: $\ker \mathrm{Tr}_{F/E}$ for
+  $n/d$ odd, else the non-pivot unit vectors of $E$ (the nimber upper bits; outside the nimbers not
+  canonical, pinned example $\mathbb{F}_8 \subset$ `nim_field(6)`). **Decision taken for the
+  maintainer to review:** the backlog left $\tilde\sigma$ open; I chose
+  $\tilde\sigma(c)_i = c_i c_{i+1}$ (`c & (c >> 1)`) on the transverse coordinates. It is quadratic,
+  lowers the transverse weight by at least one per step and fixes $E$; any other map can be
+  passed as `g`. Full `Pkg.test()` passes locally (6 205 810 tests, Julia 1.13.1, Aqua and JET
+  included; `test/splitting.jl` 1 410 070 of them); docstring examples checked by hand.
+  **Not checked:** CI; `DynNim` (not covered); the "unlike inversion" contrast (left to R7/R8);
+  the E-module and Galois properties of the nimber and coordinate complements beyond the tested
+  pairs.
+- **J13 — the Frobenius and additive subfield distances** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J13"): exported `frobenius(x[, k])`, `frobenius_syndrome`,
+  `syndrome_weight` and `level_distance` from `FiniteFieldArithmetic.jl` (`src/frobenius.jl`,
+  note `src/frobenius.md`, tests `test/frobenius.jl`, benchmark `bench/frobenius.jl`).
+  `traceform.jl` and `research/finite_learning/SubfieldLattice.jl` now call `frobenius` instead
+  of their own loops. Full `Pkg.test()` passes locally (4 795 700 tests, Julia 1.13.1, Aqua
+  and JET included; `test/frobenius.jl` 1 750 105 of them), `research/finite_learning/test_r5.jl`
+  passes, the docstring examples checked by hand. **Not checked:** the Lidl–Niederreiter theorem numbers
+  (Thm. 2.3, 2.14, cited from memory); CI. The value range $[0, n-d]$ of `syndrome_weight` that
+  the R7 task list asks about is **not** claimed: the tests check only $[0, n]$; R7 measures it.
+  Proposed from the measurements, not approved: **J13b** (`DynNim` Frobenius powers by cached
+  $\sigma^{2^j}$ maps; today linear in $k$, 1 µs for $\sigma^{64}$ at degree 128).
+- **J12 — trace and norm** (2026-12-17, on `dev-danielb`): `field_trace`, `field_norm`
+  exported from `FiniteFieldArithmetic.jl` (`src/traceform.jl`, note `src/traceform.md`, tests
+  `test/trace.jl`, benchmark `bench/traceform.jl`); absolute for every field, relative onto any
+  subfield with a standard inclusion, and for `DynNim`. Full `Pkg.test()` passes locally (3 045 560
+  tests, Julia 1.13.1, Aqua and JET included). **Full CI** (run 50023919615 on `e85887e`):
+  Lean, Julia 1, Julia 1.11 and Quartz all pass. **Not checked:** the Lidl–Niederreiter theorem
+  numbers (cited from memory). The names avoid
+  `LinearAlgebra.tr`/`norm`; the maintainer may prefer others. Found while doing it:
+  `vault/templates/`, named in `AGENTS.md`, does not exist (recorded in [[Problems]]).
 - **`main` merged into `dev-danielb`** (2026-12-15, maintainer: "bring main into dev-danielb,
   resolve the conflicts … a consistent branch that has all the work"). The two had diverged:
   `dev-danielb` had J10/J1a work, the CI fix and R3 (2026-11-21/22); `main` had the
@@ -298,7 +433,19 @@ using the one of least rank. Within J8b only ARM `PMULL` and GPU kernels remain
 Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directly, a faster
 Euclid, bulk inversion (Montgomery's trick).
 
-Not approved (need the maintainer's go): **J9b** (smallest field for Conway fields; now possible,
+**The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
+"The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
+`frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
+`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled); **R9 is done**
+(`RationalDecoding.jl`, certified rational decoding with three pole modes); **R11 is done**
+(`EvolutionSearch.jl`: the ES learns nothing above $n = 6$, the degree fitness nothing at all, the
+syndrome regulariser does not help). **R10 is done. R12 is next** (the two notes). No new Python.
+`research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
+`research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames pending a naming decision.
+
+Not approved (need the maintainer's go): **J16b** (`FieldPoly` products through `MulBy` at large
+degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
+the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
 **FF-P1**; **J1b** (arbitrary $n$, above 128); linear algebra (V5). Seen earlier, not measured:
 in the scalar GF(2^16) `LazyMulBy` loop the size of the global `NIM256_MUL` table is reloaded
@@ -381,3 +528,10 @@ every element.
   module system). Adopt it with the Lean layout (L0).
 - Wikilinks use two styles (`[[Decisions/…]]` and `[[Project/Decisions/…]]`); move to by-name links
   with V0.
+
+
+## Planned follow-up
+
+R13 in [[Backlog]] records the active learning experiment requested on 2026-12-17.
+It follows R10 setup A and tests whether choosing queries helps recover both the function
+and its smallest coefficient subfield. Implementation awaits approval.

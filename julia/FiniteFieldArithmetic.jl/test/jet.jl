@@ -89,6 +89,73 @@ using JET, Test
         @test_opt minimal_degree(x)
         @test_opt reduce_degree(x)
     end
+    # trace and norm (J12)
+    for (E, F) in ((GF16, GF256), (GF4, GF2_128), (nim_field(Val(3)), nim_field(Val(12))),
+                   (GF16, nim_field(Val(12))), (conway_field(Val(4)), conway_field(Val(12))),
+                   (GF2, GF256_AES), (GF2_128_GHASH, GF2_128_GHASH))
+        x = F(5)
+        @test_opt field_trace(x)
+        @test_opt field_norm(x)
+        @test_opt field_trace(E, x)
+        @test_opt field_norm(E, x)
+    end
+    for W in (2, 3)
+        x = DynNim{W}(12, 5)
+        @test_opt field_trace(x, 4)
+        @test_opt field_norm(x, 4)
+    end
+    # Frobenius and subfield distances (J13)
+    for F in (GF2, GF256, GF2_128, nim_field(Val(12)), conway_field(Val(12)), GF256_AES,
+              GF2_128_GHASH)
+        x = F(1)
+        @test_opt frobenius(x)
+        @test_opt frobenius(x, 3)
+        @test_opt frobenius_syndrome(x, 2)
+        @test_opt syndrome_weight(x, 2)
+    end
+    @test_opt level_distance(GF2_64(5), 3)
+    for W in (2, 3)
+        x = DynNim{W}(12, 5)
+        @test_opt frobenius(x, 5)
+        @test_opt frobenius_syndrome(x, 4)
+        @test_opt syndrome_weight(x, 4)
+    end
+    # subfield splittings and the transverse gate (J14)
+    for (F, d) in ((GF2, 1), (GF256, 4), (GF2_128, 32), (nim_field(Val(6)), 3), (nim_field(Val(12)), 4),
+                   (conway_field(Val(12)), 6), (GF256_AES, 2), (GF2_128_GHASH, 64))
+        S = SubfieldSplitting(F, d)
+        x = F(1)
+        @test_opt split_subfield(S, x)
+        @test_opt transverse_coordinates(S, x)
+        @test_opt transverse_weight(S, x)
+        @test_opt transverse_gate(S, x)
+        @test_opt transverse_gate(S, x, identity)
+    end
+    # algebraic normal form and degree (J15)
+    for T in (UInt8, UInt16, UInt128)
+        @test_opt anf!(zeros(T, 16))
+        @test_opt algebraic_degrees(zeros(T, 16), 3)
+    end
+    @test_opt anf(x -> x * x * x, GF256)
+    @test_opt algebraic_degree(x -> x * x * x, nim_field(Val(6)))
+    @test_opt algebraic_degrees(x -> field_trace(x), GF16)
+    # univariate polynomials (J16)
+    for F in (GF2, GF256, GF2_128, nim_field(Val(12)), conway_field(Val(13)), GF256_AES)
+        p, q = FieldPoly(F[1, 1, 0, 1]), FieldPoly(F[1, 1])     # 0/1: valid in GF2 too
+        x = F(1)
+        @test_opt p + q
+        @test_opt p * q
+        @test_opt x * p
+        @test_opt p(x)
+        @test_opt divrem(p, q)
+        @test_opt rem(p, q)
+        @test_opt gcd(p, q)
+        @test_opt gcdx(p, q)
+        @test_opt monic(p)
+        @test_opt powermod(p, 5, q)
+        @test_opt p^3
+    end
+    @test_opt FieldPoly(GF16[1, 2])(GF256(3))                # evaluation in an extension
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

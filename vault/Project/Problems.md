@@ -94,3 +94,13 @@ Do not use this log as a substitute for feature planning; planned work belongs i
 - **Consequence:** the package requires Julia 1.11 (FF-P4's resolution). Supporting 1.10 again
   would need this investigated first.
 
+
+## FF-P6 — `vault/templates/` does not exist (open, 2026-12-17)
+
+- **Where:** `AGENTS.md` ("The repository" table: "`vault/templates/` — note templates; start every
+  new note from one"; "Vault conventions").
+- **Reproduction:** `ls vault/templates` → no such directory (commit `7b7c0a8`).
+- **Expected:** the templates the instructions refer to, or no reference to them.
+- **Actual:** new notes (e.g. `src/traceform.md`, J12) follow the shape of the existing notes
+  (tag line, summary, sources block) instead.
+- **Fix:** the maintainer's call: add templates, or drop the reference from `AGENTS.md`.

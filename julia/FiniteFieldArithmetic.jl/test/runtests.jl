@@ -15,6 +15,11 @@ const SUITES = [
         ("inversion strategies (J3)", "inversion.jl"),
         ("rank-encoded fields GF(2^n) in On_2 (J10)", "nimfield.jl"),
         ("dynamic degrees DynNim (J11)", "dynnim.jl"),
+        ("trace and norm (J12)", "trace.jl"),
+        ("Frobenius and subfield distances (J13)", "frobenius.jl"),
+        ("subfield splittings and the transverse gate (J14)", "splitting.jl"),
+        ("algebraic normal form and degree (J15)", "anf.jl"),
+        ("univariate polynomials over a binary field (J16)", "polynomial.jl"),
         ("printing", "printing.jl"),
     ]
 
