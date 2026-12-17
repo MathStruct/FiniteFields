@@ -4,13 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R11), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9, R11.
-R11's commit is also pushed to **`claude/r11-evolution-strategy-baseline`** (maintainer, 2026-12-17:
-"just push to a new branch!"), because the remote `claude/compassionate-dijkstra-7tnxo3` carries 12
-diverged commits of an earlier session (tip `6153440`, the R3 Lean proof) that are not in
-`dev-danielb`; `origin/dev-danielb` itself is one commit behind the local branch. Earlier that day `main` (the
-finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
-work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
+**Last updated:** 2026-12-17 (R10), on **`dev-danielb`**. Integrated R11 from `ba506dc`. R10 is local.
 `plan/agents-handoff` is merged into it and no longer used.
 
 ## Stage
@@ -43,6 +37,11 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
+  See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
+  all 220 setup A targets. Structured depth two gave 22/110 exact, rising to 106/110 with
+  the inner-zero prediction rule. Generic depth two gave 0/110. ES used 1024 offspring per fit.
+  R9 and R11 review fixes are in [[Backlog]]. Independent reviewers were quota-limited.
 - **R11 — the $(1 + \lambda)$ evolution-strategy baseline** (2026-12-17, on `dev-danielb`;
   maintainer: "Do R11 then!"). `research/finite_learning/EvolutionSearch.jl`: the one-layer model
   $f(x) = \mathrm{act}(Ax + b)$ over the $n(n+1)$ parameter bits, the activations `inv_act` and
@@ -438,13 +437,9 @@ Euclid, bulk inversion (Montgomery's trick).
 `transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled); **R9 is done**
 (`RationalDecoding.jl`, certified rational decoding with three pole modes); **R11 is done**
 (`EvolutionSearch.jl`: the ES learns nothing above $n = 6$, the degree fitness nothing at all, the
-syndrome regulariser does not help). Next, in order: **R10** (the experiment, which can now use
-`rational_srm_solve` of R9 and `es_search` of R11 as its two ends) and **R12** (the two notes). Constraint from the maintainer: **no new Python**,
+syndrome regulariser does not help). **R10 is done. R12 is next** (the two notes). No new Python.
 `research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
-`research/finite_learning/test_r6.jl`. **Still open for the maintainer** (needed by R10): the round
-is called "R6" in the request, but R6 is the Lean difference-category item (done); the rows are
-numbered R7–R12 while the file names were left as asked, so decide whether they become `r7_*` and
-"Results of R7".
+`research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames pending a naming decision.
 
 Not approved (need the maintainer's go): **J16b** (`FieldPoly` products through `MulBy` at large
 degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
@@ -532,12 +527,6 @@ every element.
 - Wikilinks use two styles (`[[Decisions/…]]` and `[[Project/Decisions/…]]`); move to by-name links
   with V0.
 
-## Review on 2026-12-17
-
-Reviewed finite learning through `ba506dc` on `origin/claude/r11-evolution-strategy-baseline`,
-two commits ahead of `867b173`. Julia 1.13.1 passed `research/finite_learning/test_r6.jl`
-there. See [[Backlog]] for the R9 counterexample and R11 measurement issues before R10.
-Independent reviewers were quota-limited.
 
 ## Planned follow-up
 

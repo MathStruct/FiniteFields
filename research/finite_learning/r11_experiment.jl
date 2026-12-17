@@ -67,8 +67,8 @@ end
 """
     landscape_row(rng, F, act; samples, kmax)
 
-The landscape: mean Hamming loss (over all of F as the sample set) of a parent perturbed in `k`
-parameter bits, against the loss of an independent random layer. Explains the difference between
+The landscape: mean Hamming loss (over all of F as the sample set) of a parent perturbed by `k`
+flip attempts with replacement, against the loss of an independent random layer. Explains the difference between
 the activations without any search.
 """
 function landscape_row(rng, F, act; samples = 40, kmax = 6)
@@ -142,7 +142,7 @@ function main()
                     r.field, r.n, r.d, r.act, r.target, r.learner, r.trials, r.solved,
                     fmt(r.median_evals), fmt(r.median_gens), r.mean_final_err, r.generalised)
         end
-        println(io, "\n## The landscape: mean Hamming loss at parameter distance k (all of F as the sample set, gate at d = n/2)\n")
+        println(io, "\n## The landscape: mean Hamming loss after k flip attempts (repeats can cancel) (all of F as the sample set, gate at d = n/2)\n")
         println(io, "`random` is the loss of an independent uniform layer, `total` = n · 2^n the loss of ",
                 "an unrelated bit string; a searchable landscape needs the loss at small k well below `random`.\n")
         println(io, "| field | activation | total | k = 1 | 2 | 3 | 4 | 5 | 6 | random |")

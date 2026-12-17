@@ -287,7 +287,7 @@ verdict carries over to parameter space: the regulariser rewards near-structured
 not the same as being near the target layer, so it adds no usable signal.
 
 **3. The activation decides the landscape, not the fitness.** Mean Hamming loss (over all of $F$)
-of a parent perturbed in $k$ parameter bits, against the loss of an independent random layer:
+of a parent after $k$ bit flips with replacement (repeats can cancel), against the loss of an independent random layer:
 
 | field | activation | $k = 1$ | 2 | 3 | 6 | random | total |
 |---|---|---|---|---|---|---|---|
@@ -314,11 +314,9 @@ slope, while the mismatch count at least tracks exact agreements.
 
 **5. Nothing was solved at $n \ge 8$.** Every run on `GF256` and `nim_field(12)` failed, for every
 fitness, with final errors 0.56–1.00; all 191 successes (of 1632 runs; 189 of them reproduce the
-target on all of $F$, not just on the samples) are at $n = 4$ and $n = 6$, where the whole
-parameter space ($2^{20}$, $2^{42}$) is within reach of the budget — at $n = 4$ uniform random
-search matched the ES (32/96 gate, 12/96 inversion against the ES's 32 and 20), so the ES's
-advantage there is a constant factor in evaluations (median 3.5 k against 21 k evaluations for the
-gate), not a different scaling.
+target on all of $F$) are at $n = 4$ and $n = 6$. At $n = 4$, random search solved 32/32 gate
+and 12/32 inversion trials. Mismatch ES solved 30/32 and 18/32 respectively. The denominator
+96 would pool both field sizes.
 
 **Verdict on R11.** A gradient-free local search over the layer's parameter bits is not a learner
 for this class beyond toy sizes, and neither subfield-derived fitness rescues it: the

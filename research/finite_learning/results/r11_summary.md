@@ -125,7 +125,7 @@ Success = zero mismatches on the training samples within the evaluation budget; 
 | Nim{12, UInt16} | 12 | 6 | gate | structured | ES, degree fitness (data-free) | 8 | 0 | - | - | 0.99 | 0 |
 | Nim{12, UInt16} | 12 | 6 | gate | structured | random search, Hamming loss | 8 | 0 | - | - | 0.99 | 0 |
 
-## The landscape: mean Hamming loss at parameter distance k (all of F as the sample set, gate at d = n/2)
+## The landscape: mean Hamming loss after k flip attempts (repeats can cancel) (all of F as the sample set, gate at d = n/2)
 
 `random` is the loss of an independent uniform layer, `total` = n · 2^n the loss of an unrelated bit string; a searchable landscape needs the loss at small k well below `random`.
 

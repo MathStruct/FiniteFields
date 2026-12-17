@@ -301,7 +301,7 @@ coprime. Two models: *strict*, every sample satisfies $y\,Q(x) = P(x)$; *with po
 satisfies it or is a root of $Q$ (`consistent`). Three ways to handle pole samples
 (`rational_solve`, keyword `poles`):
 
-- `:none`, the strict system; it has no solution when a pole is sampled (tested).
+- `:none` solves the strict system. A pole alone can admit an uncertified constant (R10 regression test).
 - `:clear`, the system for $(PQ, Q^2)$, degrees $(r_1 + r_2, 2r_2)$. $y\,Q^2 = PQ$ holds at every
   sample, poles included, so the true pair is a solution; reduction by the gcd gives back $P/Q$.
   Deterministic; costs $r_1 + 2r_2 + 1$ extra coefficients, i.e. more unknowns.
@@ -343,9 +343,13 @@ coefficients for the same map as a polynomial function.
 
 **SRM.** `rational_srm_solve` tries $d \mid n$ in ascending order and returns the first class with a
 certified hypothesis. If the target's smallest class is $d_0$ and the sample has more than
-$r_1 + 2r_2$ distinct points (orbit mass at least that in every class), a certified answer in a
+$r_1 + 2r_2$ distinct target-regular points (orbit mass at least that in every class), a certified answer in a
 class $d'$ is the target: both lie in the class $\operatorname{lcm}(d', d_0)$, where the claim
 applies. So SRM returns exactly $d_0$ and the target (tested).
+At a Möbius pole the network returns $b_2$, the linear coefficient of the reduced numerator
+with monic denominator. `rational_eval` returns zero there. The R10 driver restores $b_2$.
+The R10 regression in `test_r6.jl` shows why regularity matters. For $1/x+1$ on inputs
+$0,1,2,3$ in GF(16), the three regular points give mass three at $d=4$, below the required four.
 
 **Tested** (`test_r6.jl`, fields `nim_field(6)`, `GF256`, `nim_field(12)`, `GF2_16`, $d$ proper
 divisors): the canonical form; the Möbius reduction and its pole value $b_2$; `orbit_mass` (the

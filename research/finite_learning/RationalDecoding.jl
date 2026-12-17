@@ -135,7 +135,7 @@ within(P, Q, r1, r2) = degree(P) <= r1 && degree(Q) <= r2
 
 A reduced hypothesis P/Q of the class (d, r1, r2) consistent with the data, or `nothing`.
 
-- `poles = :none`: the strict system (degrees r1, r2); `nothing` if a sample is a pole.
+- `poles = :none`: the strict system (degrees r1, r2); a pole alone may admit a spurious constant.
   `certified`: `orbit_mass(xs, d) > r1 + r2`.
 - `poles = :clear`: the system for (P Q, Q²) (degrees r1 + r2, 2 r2), which holds at the poles
   as well, then reduced; `nothing` unless the result lies in the class and is consistent.

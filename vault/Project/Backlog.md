@@ -168,6 +168,9 @@ files and the note section become `r7_*` / "Results of R7" instead.
   $f(x) = \sigma(A_2\sigma(A_1x + b_1) + b_2)$ with $\mathbb{F}_{2^d}$-structured and with general
   $\mathbb{F}_2$-affine layers: locate where rational SRM and local search both hit the depth-2
   wall. Needs R8, R9, R11.
+  **Done 2026-12-17.** Full grid, ten trials per cell, Julia 1.13.1. See
+  `research/finite_learning/results/r6_summary.md` for thresholds and timings.
+  Structured depth two has a recoverable inner-zero exception (R10 regression tests).
 - **R11 — A $(1 + \lambda)$ evolution-strategy baseline.** Local search over affine
   pre-activations, `minimal_degree` fitness against syndrome-regularised fitness
   $L_{\text{data}}(f) + \alpha \sum_i w_H(\phi_E(Ax_i + b))$ ($\alpha$ the regularisation weight,
@@ -528,18 +531,10 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 - **FF-001 — Prime-field starter** (2026-11): Lean smoke test of mathlib's `ZMod` field instance.
   Its Julia half was removed on 2026-11-19 (implemented without the maintainer's go).
 
-## Open review findings for R10 (2026-12-17, ba506dc)
+## R10 review triage (2026-12-17, ba506dc)
 
-- R9, [[Learning as decoding]], SRM paragraph. Count distinct regular points for the
-  sufficient guarantee. In `RationalDecoding.jl` with `F = nim_field(4)`, take
-  `f, P, Q = mobius(one(F), zero(F), one(F), one(F))` and `xs = F[0,1,2,3]`.
-  Julia 1.13.1 yielded `(0, nothing, nothing)` for `rational_srm_solve(xs,f.(xs),1,1)`
-  despite four distinct points. At d = 4 the correct fraction has regular mass three,
-  short of the strict inequality in the certificate. Also test the prediction rule at
-  zero, where `f` returns one and `rational_eval` returns zero. The strict solver on
-  just that pole returned an uncertified constant, contrary to the blanket failure claim.
-- R11, [[Subfield-guided learning]], result 5. Filtering `r11_rates.csv` to n = 4
-  gives 32 trials per learner and activation. Random search solved 32 gate and 12
-  inversion trials, mismatch ES 30 and 18. The denominator 96 pools n = 4 and 6.
-  In `r11_experiment.jl`, sample distinct positions in `landscape_row` or label the
-  horizontal axis as flip attempts. Repeated flips cancel.
+- R9 confirmed. [[Learning as decoding]] now counts distinct regular inputs.
+  `test_r6.jl` covers the GF(16) counterexample, the strict single-pole fit and Möbius prediction.
+- R11 confirmed. [[Subfield-guided learning]] separates the 32 trials per activation at n = 4.
+  The driver and summary label flip attempts with replacement. Raw measurements are unchanged.
+- The active sampling proposal is tracked as R13.

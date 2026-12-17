@@ -142,10 +142,10 @@ fitness evaluations is spent (checked per generation, so at most λ − 1 extra 
 judged by the data. `trace` holds the parent's fitness per generation (`trace[1]` = `init`'s),
 `evals` counts the calls to `fit` after the first.
 """
-function es_search(rng::AbstractRNG, fit, init::BitAffine{T}; solved,
+function es_search(rng::AbstractRNG, fit, init; solved, offspring = mutate,
                    lambda::Int = 16, max_evals::Int = 100_000,
                    rate::Float64 = default_rate(length(init.cols)),
-                   accept::Symbol = :neutral) where {T}
+                   accept::Symbol = :neutral)
     lambda >= 1 || throw(ArgumentError("lambda must be positive"))
     accept in (:strict, :neutral) || throw(ArgumentError("accept must be :strict or :neutral"))
     better = accept === :neutral ? (<=) : (<)
@@ -157,7 +157,7 @@ function es_search(rng::AbstractRNG, fit, init::BitAffine{T}; solved,
         gens += 1
         best, bfit = parent, pfit
         for _ in 1:lambda
-            child = mutate(rng, parent, rate)
+            child = offspring(rng, parent, rate)
             cfit = fit(child)
             evals += 1
             better(cfit, bfit) && ((best, bfit) = (child, cfit))

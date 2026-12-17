@@ -563,3 +563,31 @@ end
     @test_opt target_modules = (EvolutionSearch,) syndrome_penalty(A, xs, 4)
     @test_opt target_modules = (EvolutionSearch,) mutate(rng, A, 0.1)
 end
+
+include("R10.jl")
+@testset "R10 pole conventions and recovery" begin
+    F = nim_field(4)
+    f, P, Q = mobius(one(F), zero(F), one(F), one(F))
+    xs = F[0,1,2,3]
+    @test rational_srm_solve(xs, f.(xs), 1, 1)[1] == 0
+    @test !rational_solve(xs[1:1], f.(xs[1:1]), 4, 1, 1; poles=:none).certified
+    @test rational_eval(P,Q,zero(F)) == zero(F)
+    @test predict_fraction(:mobius,P,Q,zero(F)) == f(zero(F)) == one(F)
+    allx = field_elements(F)
+    for kind in (:mobius, :quadratic, :structured, :generic)
+        rows = trial(F, 2, kind, 1, allx, [4,16]; budget=16)
+        @test length(rows) == (kind === :structured ? 10 : 8)
+        @test all(r -> !r.exact || r.fit, rows)
+        if kind in (:mobius, :quadratic)
+            @test all(r -> r.exact, filter(r -> r.m == 16 && r.method in (:fixed,:lattice), rows))
+        end
+    end
+end
+
+@testset "R10 inner inversion exception" begin
+    F = nim_field(4)
+    a = (one(F),zero(F),one(F),one(F))
+    P,Q = FieldPoly(F[0,1]), FieldPoly(F[1,1])
+    @test all(x -> predict_fraction(:inner,P,Q,x) == network(:structured,a,x), field_elements(F))
+    @test predict_fraction(:structured,P,Q,zero(F)) != network(:structured,a,zero(F))
+end
