@@ -33,6 +33,9 @@ of their lcm.
 The smallest field of an element (`src/subfield.md`): [`minimal_level`](@ref),
 [`minimal_degree`](@ref), [`reduce_field`](@ref).
 
+Trace and norm, absolute and onto any subfield (`src/traceform.md`): [`field_trace`](@ref),
+[`field_norm`](@ref).
+
 Type stability of the arithmetic is enforced by DispatchDoctor's `@stable` (mode `"error"`); set
 the preference `instability_check = "disable"` for this package to switch the checks off.
 """
@@ -50,6 +53,7 @@ export PolyElement, poly_field, conway_field, conway_degrees, conway_generator, 
 export pseudo_conway_field, pseudo_conway_degrees, is_pseudo_conway
 export GF256_AES, GF2_128_GHASH, embed
 export Nim, nim_field
+export field_trace, field_norm
 export DynNim, nim_degree, reduce_degree, embed_degree, is_admissible_degree, has_nim_degree, load_nim_degree!
 
 include("binaryfield.jl")
@@ -62,5 +66,6 @@ include("polyfield.jl")
 include("inversion.jl")
 include("nimfield.jl")
 include("dynnim.jl")
+include("traceform.jl")
 
 end

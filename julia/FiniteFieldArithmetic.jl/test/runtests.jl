@@ -15,6 +15,7 @@ const SUITES = [
         ("inversion strategies (J3)", "inversion.jl"),
         ("rank-encoded fields GF(2^n) in On_2 (J10)", "nimfield.jl"),
         ("dynamic degrees DynNim (J11)", "dynnim.jl"),
+        ("trace and norm (J12)", "trace.jl"),
         ("printing", "printing.jl"),
     ]
 

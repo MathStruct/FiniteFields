@@ -2,7 +2,7 @@
 
 > Planned work, by section, and the ledger of open `sorry`s. A row moves to *Done* with the commit
 > that completes it. Rows were proposed in the planning phase (2026-11-19); the maintainer
-> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, R4, R5, R6, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, J11, FF-P2); `Status.md` says which.
+> approves sections for implementation (so far: J0, the nimber fields, J1a, J2a, J3, J10, R1, R2, R3, R4, R5, R6, R7–R12, J2b, J8, J8b, J8c, J8d, J8e, J8g, J9, J11, J12–J16, FF-P2); `Status.md` says which.
 
 Sections: **V** vault content, **T** tooling and site, **R** research, **L** Lean, **J** Julia. Characteristic 2
 comes first in every section.
@@ -103,8 +103,9 @@ A second round after R4/R5, on the two research notes [[Subfield-guided learning
 [[Learning as decoding]]: graded additive distances on pre-activations, controlled-degree
 activations, and rational (cleared-denominator) decoding over the divisor lattice. **No new
 Python**: `checks.py` stays as it is, every primitive is a Julia library feature (J12–J16) and
-every check a Julia test. Proposed 2026-12-17, **not approved**; the library prerequisites are
-J12–J16 below.
+every check a Julia test. Proposed 2026-12-17, **approved 2026-12-17** (maintainer: "The round
+J12–J16 and R7–R12 is approved, start with J12"); the library prerequisites are J12–J16 below
+(J12 done, see *Done*).
 
 **Open naming question (maintainer):** the task list calls this round "R6" and asks for
 `r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md` and a "Results of R6" section,
@@ -239,21 +240,15 @@ files and the note section become `r7_*` / "Results of R7" instead.
   against the nimber results through the isomorphism of J1a.
 
 The next five are the library prerequisites of the subfield-geometry round R7–R12 above
-(proposed 2026-12-17, **not approved**). They are general field features, not learning code,
+(proposed and approved 2026-12-17; J12 done, see *Done*). They are general field features, not learning code,
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
-- **J12 — Trace and norm.** Neither exists in the package today. Relative
-  $\mathrm{Tr}_{F/E}(x) = \sum_{i<n/d} x^{2^{di}}$ and $N_{F/E}(x) = \prod_{i<n/d} x^{2^{di}} =
-  x^{(2^n-1)/(2^d-1)}$, with the absolute ones ($E = \mathbb{F}_2$) as the default, for every
-  representation (`Nimber`, `Nim`, `PolyElement`, `DynNim`), returning an element of $E$ through
-  the existing `reduce_field`/`embed_degree` inclusions rather than of $F$. The trace is
-  $\mathbb{F}_2$-linear, so it is one byte-table map (the `frobenius_table` machinery of
-  `inversion.jl`); the norm is an Itoh–Tsujii-shaped addition chain, not $n/d$ separate products.
-  Tests first: $\mathrm{Tr}$ and $N$ land in $E$, are surjective onto it, $\mathrm{Tr}$ is
-  additive and $N$ multiplicative, $\mathrm{Tr}_{F/E}(1) = n/d \bmod 2$, $N$ restricted to
-  $E^\times$ is the $(n/d)$-th power, transitivity in a tower, and agreement across
-  representations through `embed`. Note `src/traceform.md`. Blocks J14 and R8.
+- **J12b — Nimber norms by the tower recursion** (proposed 2026-12-17 while measuring J12, **not
+  approved**): for nimber levels $E \subset F$, $N_{F/E}$ as the composite of the
+  quadratic norms $N(a_1 X + a_0) = a_1^2 \cdot F/2 + a_0 a_1 + a_0^2$ that the nimber `inv`
+  already uses (`nimber.jl`). Today's generic chain costs 450 ns for GF16 ⊂ GF2_128, `inv` 159 ns
+  (`src/traceform.md`, "Measurements"). Benchmark first; adopt only if faster.
 - **J13 — The Frobenius as public API, and additive subfield distances.** `frobenius(x, k)` is
   public only for `DynNim`; static fields have it as the private `frobenius_table` of
   `inversion.jl` and as repeated squaring in callers' own helpers (`SubfieldLattice.frob`,
@@ -298,6 +293,16 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J12 — Trace and norm** (approved and done 2026-12-17): exported `field_trace` and
+  `field_norm` (names chosen to avoid `LinearAlgebra.tr`/`norm`): absolute (`GF2` result) for every
+  `BinaryFieldElement`, relative `field_trace(E, x)` returning an `E` wherever `embed(F, ::E)` is a
+  standard inclusion (nimber levels, `nim_field`, Conway fields and their mixtures; AES/GHASH only
+  absolute), and `field_trace(x::DynNim, d)`. Absolute trace a masked parity, relative trace one
+  byte-table map built at compile time, relative norm an Itoh–Tsujii-shaped chain on $k = n/d$
+  with Frobenius tables. Trace 0.1–12 ns (25–700× the definition), norm 3–30× the definition.
+  Tests (`test/trace.jl`, about 396 000 checks) against the definitions, the properties of
+  Lidl–Niederreiter Thm. 2.23/2.28, transitivity in nine towers, agreement across
+  representations; JET `@test_opt`. Details in `src/traceform.md`.
 - **J11 — `DynNim{W}`, a dynamic-degree element type for $\mathbf{On}_2$** (proposed by the
   maintainer, ADR-0007 accepted, approved and done 2026-12-15): one concrete type
   `(d::UInt16, r::NTuple{W, UInt64})` (24 bytes for `W = 2`); mixed degrees computed in the field

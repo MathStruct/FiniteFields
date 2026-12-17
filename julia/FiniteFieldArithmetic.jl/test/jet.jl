@@ -89,6 +89,21 @@ using JET, Test
         @test_opt minimal_degree(x)
         @test_opt reduce_degree(x)
     end
+    # trace and norm (J12)
+    for (E, F) in ((GF16, GF256), (GF4, GF2_128), (nim_field(Val(3)), nim_field(Val(12))),
+                   (GF16, nim_field(Val(12))), (conway_field(Val(4)), conway_field(Val(12))),
+                   (GF2, GF256_AES), (GF2_128_GHASH, GF2_128_GHASH))
+        x = F(5)
+        @test_opt field_trace(x)
+        @test_opt field_norm(x)
+        @test_opt field_trace(E, x)
+        @test_opt field_norm(E, x)
+    end
+    for W in (2, 3)
+        x = DynNim{W}(12, 5)
+        @test_opt field_trace(x, 4)
+        @test_opt field_norm(x, 4)
+    end
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)
