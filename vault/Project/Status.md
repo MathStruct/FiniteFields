@@ -513,3 +513,9 @@ Reviewed finite learning through `ba506dc` on `origin/claude/r11-evolution-strat
 two commits ahead of `867b173`. Julia 1.13.1 passed `research/finite_learning/test_r6.jl`
 there. See [[Backlog]] for the R9 counterexample and R11 measurement issues before R10.
 Independent reviewers were quota-limited.
+
+## Planned follow-up
+
+R13 in [[Backlog]] records the active learning experiment requested on 2026-12-17.
+It follows R10 setup A and tests whether choosing queries helps recover both the function
+and its smallest coefficient subfield. Implementation awaits approval.
