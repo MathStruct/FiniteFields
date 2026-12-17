@@ -44,8 +44,9 @@ starting a backlog section the maintainer has not approved.
   exported from `FiniteFieldArithmetic.jl` (`src/traceform.jl`, note `src/traceform.md`, tests
   `test/trace.jl`, benchmark `bench/traceform.jl`); absolute for every field, relative onto any
   subfield with a standard inclusion, and for `DynNim`. Full `Pkg.test()` passes locally (3 045 560
-  tests, Julia 1.13.1, Aqua and JET included). **Not checked:** CI (nothing pushed, so not
-  run on Julia 1.11), and the Lidl–Niederreiter theorem numbers (cited from memory). The names avoid
+  tests, Julia 1.13.1, Aqua and JET included). **Full CI** (run 50023919615 on `e85887e`):
+  Lean, Julia 1, Julia 1.11 and Quartz all pass. **Not checked:** the Lidl–Niederreiter theorem
+  numbers (cited from memory). The names avoid
   `LinearAlgebra.tr`/`norm`; the maintainer may prefer others. Found while doing it:
   `vault/templates/`, named in `AGENTS.md`, does not exist (recorded in [[Problems]]).
 - **`main` merged into `dev-danielb`** (2026-12-15, maintainer: "bring main into dev-danielb,
