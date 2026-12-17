@@ -23,7 +23,7 @@
 > (`algebraic_degree`).
 > Checks: `research/finite_learning/checks.py` (items 1, 1b, 2); R7: `research/finite_learning/test_r6.jl`,
 > `GradedDistance.jl`, `r7_experiment.jl`; R8: `test_r6.jl`, `ControlledDegree.jl`,
-> `r8_experiment.jl`.
+> `r8_experiment.jl`; R11: `test_r6.jl`, `EvolutionSearch.jl`, `r11_experiment.jl`.
 
 ## The model
 
@@ -247,6 +247,91 @@ contraction is a property of the coordinates $c$ alone, so like R7's slope it is
 learner through the splitting, i.e. after a layer that respects it. Not measured: other $g$ than
 `c & (c >> 1)`; $n > 12$; `DynNim`; whether the gate networks can express the targets of R10.
 
+## Results of R11 (2026-12-17): the $(1 + \lambda)$ evolution strategy
+
+> Code: `research/finite_learning/EvolutionSearch.jl`, checks `test_r6.jl` (R11 part), driver
+> `r11_experiment.jl` (164 s); results `results/r11_summary.md` and `results/r11_rates.csv`.
+> Library: `syndrome_weight` (J13), `SubfieldSplitting`/`transverse_gate` (J14), `minimal_degree`.
+> Fields: `nim_field(4)` (= `GF16`), `nim_field(6)` ($d = 2, 3$), `GF256` ($d = 4$),
+> `nim_field(12)` ($d = 6$).
+
+R11 is the control for R10: a learner with **no algebraic solver**. The hypothesis is one layer
+$f(x) = \mathrm{act}(Ax + b)$ with $A$ an $\mathbb{F}_2$-bit-matrix and $b$ a bit-vector, so
+$n(n+1)$ parameter bits; the target is drawn from the same class, either with a generic full-rank
+layer or with a **structured** one ($x \mapsto ax + b$, $a \in E^\times$, $b \in E$, the kind whose
+slope R7 found to survive). The activation is either inversion (the note's $\sigma$) or the
+transverse gate of R8. The search is a $(1 + \lambda)$ ES, $\lambda = 16$, per-bit mutation rate
+$1/(n(n+1))$ (one expected flip), neutral acceptance (an offspring of equal fitness replaces the
+parent: drift along the plateaus; measured better than strict acceptance), $m = 24$ samples, at most
+$2 \cdot 10^5$ fitness evaluations per run. Success is zero mismatches on the samples; the found
+layer is then checked against the target on **all** of $F$. Fitnesses: mismatch loss
+$\#\{i: f(x_i) \ne y_i\}$, Hamming loss $\sum_i w_H(f(x_i) \oplus y_i)$, the syndrome-regularised
+Hamming loss $L_{\text{data}} + \alpha \sum_i w_H(\varphi_d(Ax_i + b))$ ($\alpha = 0.1, 1.0$), and
+the data-free `minimal_degree` fitness $\sum_i \deg(f(x_i))$ of the obstruction. Uniform random
+search on the same budget is the control.
+
+**1. The degree fitness fails, as predicted: 0 of 272 runs.** In every field, with either
+activation, the search on $\sum_i \mathrm{minimal\_degree}(f(x_i))$ never fitted the data (final
+error 0.85–1.00). This is not budget: the fitness has a global minimum that is **wrong by
+construction**, attained by the constant network $A = 0$, $b = 1$ (every output $1 \in
+\mathbb{F}_2$, loss $m$; tested exhaustively, and no layer scores below $m$). It is the
+needle-in-plateau obstruction made concrete, and it confirms the note's item 4.
+
+**2. The syndrome regulariser does not help, and enough of it hurts.** Totals over all
+configurations (136 runs each per activation): Hamming alone 9 (inversion) and 34 (gate);
+$\alpha = 0.1$: 11 and 31; $\alpha = 1.0$: 9 and **1**. At $\alpha = 1$ the penalty outweighs the
+data term and the search is pulled to layers whose pre-activations sit near $E$, which the targets
+are not. Nor does it help where R7 said the slope survives: with structured targets,
+$\alpha = 0.1$ gives 5/68 (inversion) and 17/68 (gate) against 4/68 and 17/68 unregularised. R7's
+verdict carries over to parameter space: the regulariser rewards near-structured *layers*, which is
+not the same as being near the target layer, so it adds no usable signal.
+
+**3. The activation decides the landscape, not the fitness.** Mean Hamming loss (over all of $F$)
+of a parent perturbed in $k$ parameter bits, against the loss of an independent random layer:
+
+| field | activation | $k = 1$ | 2 | 3 | 6 | random | total |
+|---|---|---|---|---|---|---|---|
+| `GF16` | inversion | 21 | 21 | 27 | 29 | 32 | 64 |
+| `GF16` | gate | 7 | 13 | 15 | 19 | 22 | 64 |
+| `nim_field(6)` | inversion | 100 | 141 | 155 | 184 | 192 | 384 |
+| `nim_field(6)` | gate | 50 | 71 | 105 | 140 | 185 | 384 |
+| `GF256` | inversion | 575 | 718 | 835 | 980 | 1024 | 2048 |
+| `GF256` | gate | 125 | 215 | 298 | 482 | 800 | 2048 |
+| `nim_field(12)` | inversion | 13180 | 17788 | 20498 | 23338 | 24582 | 49152 |
+| `nim_field(12)` | gate | 2125 | 3968 | 5530 | 8781 | 19955 | 49152 |
+
+A single wrong parameter bit already costs inversion 54 % of the random-layer loss at $n = 12$
+(2/3 of it at $n = 6$), against 11 % for the gate: inversion flattens the loss to the random level
+within a few bits, the gate keeps a slope out to $k = 6$. Accordingly the ES solved 32–34 of 136
+gate runs and 9–20 of 136 inversion runs, with the same fitnesses. This is the R8 degree bound
+seen from the search side: the gate has algebraic degree $t + 1$, inversion $n - 1$, and a
+low-degree map changes little when one input bit of its pre-activation changes.
+
+**4. The step loss beat the graded loss for inversion** (20/136 against 9/136; for the gate they
+tie, 32 against 34). Unexpected, and the counts are small, but it points the same way as 3: once
+inversion has destroyed the bit correlation, grading the loss by wrong bits adds noise rather than
+slope, while the mismatch count at least tracks exact agreements.
+
+**5. Nothing was solved at $n \ge 8$.** Every run on `GF256` and `nim_field(12)` failed, for every
+fitness, with final errors 0.56–1.00; all 191 successes (of 1632 runs; 189 of them reproduce the
+target on all of $F$, not just on the samples) are at $n = 4$ and $n = 6$, where the whole
+parameter space ($2^{20}$, $2^{42}$) is within reach of the budget — at $n = 4$ uniform random
+search matched the ES (32/96 gate, 12/96 inversion against the ES's 32 and 20), so the ES's
+advantage there is a constant factor in evaluations (median 3.5 k against 21 k evaluations for the
+gate), not a different scaling.
+
+**Verdict on R11.** A gradient-free local search over the layer's parameter bits is not a learner
+for this class beyond toy sizes, and neither subfield-derived fitness rescues it: the
+`minimal_degree` fitness is minimised by a constant network, and the R7 syndrome weight carries no
+signal into parameter space. What does matter is the algebraic degree of the activation (R8): the
+gate is three times as learnable as inversion by every measure here. The comparison R10 needs is
+therefore lopsided before it starts — R9's `rational_solve` recovers a one-layer rational target
+from $\lceil d(r_1 + r_2 + 1)/n \rceil$ samples in microseconds, where the ES at $n = 8$ fails with
+$2 \cdot 10^5$ evaluations. **Not measured:** other mutation operators (block flips, column
+swaps), restarts, population-based or crossover variants, $(1 + \lambda)$ with adaptive rate,
+reverse derivative ascent on this parametrisation (the note's item 2 still lists it), depth
+$\ge 2$, and $\alpha$ between 0.1 and 1.
+
 ## What remains to test
 
 At $n = 3, 6, 12$ (exhaustive ground truth), with a supervised task, the protocol of the first
@@ -254,13 +339,14 @@ draft still applies, re-aimed:
 
 1. Targets: maps $\mathbb{F}_{2^n}^k \to \mathbb{F}_{2^n}$ defined over a subfield $E$ (see
    [[Learning as decoding]] for the definition) versus random maps.
-2. Learners: uniform search; a $(1 + \lambda)$ evolution strategy on the mismatch loss;
-   reverse derivative ascent on the bit encoding (Wilson–Zanasi); and the algebraic learner of
-   [[Learning as decoding]] restricted to $E$.
+2. Learners: uniform search and a $(1 + \lambda)$ evolution strategy on the mismatch loss (both
+   done, R11); reverse derivative ascent on the bit encoding (Wilson–Zanasi); and the algebraic
+   learner of [[Learning as decoding]] restricted to $E$.
 3. Measure: samples and evaluations needed to reach a consistent hypothesis; whether
    restricting to $E$ lowers the sample count as the counting bound predicts.
 4. Baseline for the obstruction: random search with the binary degree fitness (expected to
-   fail; confirming it is a deliverable).
+   fail; confirming it is a deliverable). **Done, R11:** it fails in 272 of 272 runs, and its
+   global minimum is a constant network.
 
 ## Open questions
 
