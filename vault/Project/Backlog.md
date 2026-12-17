@@ -134,6 +134,12 @@ files and the note section become `r7_*` / "Results of R7" instead.
   $E = \mathbb{F}_{2^4} \hookrightarrow F = \mathbb{F}_{2^8}$ ($k = 2$) and $F = \mathbb{F}_{2^{12}}$
   ($k = 3$): the Boolean algebraic degree over $\mathbb{F}_2$ (J15) is $\le k$ always and $= k$ for
   generic full-rank $\mathbb{F}_2$-affine $Ax + b$. Needs J12, J14, J15.
+  **Done 2026-12-17** ([[Subfield-guided learning]], "Results of R8"; `ControlledDegree.jl`,
+  `test_r6.jl`, `r8_experiment.jl`, `results/r8_summary.md`). Both claims hold: the gate fixes $E$
+  and lowers the transverse weight by exactly the number of runs of $c$ ($\mathbb{E}[w' \mid w] =
+  w(w-1)/m$, independent of field and complement); $\deg \sigma_{\text{trans}}^t = t + 1$; $\deg
+  N_{F/E} = n/d$ for every $d \mid n$, and $= k$ for **every** full-rank layer (affine invariance),
+  $\le \min(k, r)$ at rank $r$.
 - **R9 — Rational decoding over the divisor lattice.** `rational_solve(xs, ys, d, r1, r2)` and
   `rational_srm_solve(xs, ys, r1, r2)` in `research/finite_learning/` (new
   `RationalDecoding.jl`, or inside `SubfieldLattice.jl`): the homogeneous cleared-denominator

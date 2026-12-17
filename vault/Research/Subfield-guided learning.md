@@ -18,9 +18,12 @@
 > $\mathbb{Z}_2$, no field or subfield structure. (The first draft attributed both papers to wrong
 > authors; corrected from the arXiv records.)
 > Julia: `src/nimfield.jl` (`minimal_degree`, `reduce_field`, `embed`); `src/frobenius.jl`
-> (`frobenius_syndrome`, `syndrome_weight`, `level_distance`).
+> (`frobenius_syndrome`, `syndrome_weight`, `level_distance`); `src/splitting.jl`
+> (`SubfieldSplitting`, `transverse_gate`); `src/traceform.jl` (`field_norm`); `src/anf.jl`
+> (`algebraic_degree`).
 > Checks: `research/finite_learning/checks.py` (items 1, 1b, 2); R7: `research/finite_learning/test_r6.jl`,
-> `GradedDistance.jl`, `r7_experiment.jl`.
+> `GradedDistance.jl`, `r7_experiment.jl`; R8: `test_r6.jl`, `ControlledDegree.jl`,
+> `r8_experiment.jl`.
 
 ## The model
 
@@ -172,6 +175,77 @@ the permutation). For R11 this means: a syndrome-regularised fitness can only he
 pre-activations $Ax + b$ whose layer is near-structured. It carries no signal through a generic
 layer. Not measured: $n > 12$, `DynNim`, and other bases (normal bases, the nimber complements of
 J14).
+
+## Results of R8 (2026-12-17): the transverse gate and the norm readout
+
+> Code: `research/finite_learning/ControlledDegree.jl`, checks `test_r6.jl` (R8 part), driver
+> `r8_experiment.jl` (exhaustive, 8 s); results `results/r8_summary.md` and
+> `results/r8_degrees.csv`. Library: `SubfieldSplitting`, `transverse_gate` (J14,
+> `src/splitting.md`), `field_norm` (J12), `algebraic_degree` (J15). Fields: `nim_field(6)`
+> ($d = 2$, trace-kernel complement; $d = 3$, coordinate complement), `GF256` (nimber upper bits,
+> $d = 1, 2, 4$), `nim_field(12)` ($d = 4, 6$), and `conway_field(6, 8, 12)` as contrast.
+
+R7 found no slope that survives a generic layer. R8 looks at the other half of the design: an
+activation whose **algebraic degree over $\mathbb{F}_2$ is controlled**, unlike inversion (degree
+$n - 1$ in one step), and an $E$-valued readout of known degree. Write
+$x = x_E + x_\perp$ for the splitting $F = E \oplus E^\perp$, $c \in \mathbb{F}_2^m$ ($m = n - d$)
+for the coordinates of $x_\perp$, and $\sigma_{\text{trans}}(x) = x_E + \tilde\sigma(x_\perp)$ with
+the J14 default $\tilde\sigma(c)_i = c_i c_{i+1}$ (`c & (c >> 1)`).
+
+**1. Fixes $E$, contracts the transverse weight** (tests, every $x$ of every configuration).
+$\sigma_{\text{trans}}$ keeps $x_E$ and fixes $E$ pointwise. One step removes the top bit of every
+run of ones in $c$, so the transverse weight drops by exactly the number of runs, $w' = w -
+\#\text{runs}(c) \le w - 1$ off $E$. The number of steps to reach $E$ is the length of the longest
+run of $c$, at most $m$; the weight-1 shell reaches $E$ in one step. Because
+$x \mapsto (x_E, c)$ is a bijection, all of this depends only on $m$, not on the field, the
+encoding or the kind of complement: the contraction tables of the summary are identical for
+`nim_field(6)`, $d = 2$ (trace kernel) and `conway_field(8)`, $d = 4$ (both $m = 4$). Their means
+follow $\mathbb{E}[w' \mid w] = w(w - 1)/m$ (each of the $m - 1$ adjacent pairs is fully set with
+probability $\binom{m-2}{w-2}/\binom{m}{w}$ when $c$ is uniform of weight $w$; matches every row of
+table 2). The gate is not injective: its image has $2^d \cdot |\{c \,\&\, (c \gg 1)\}|$ elements
+(28 of 64 at $n = 6$, $d = 2$; 112 of 256 at $n = 8$, $d = 4$).
+
+*Against the syndrome weight of R7* (basis-independent kernel, basis-dependent weight): one step
+never increases $w_d$ for the nimber coordinate complements at $d = n/2$ ($\mathbb{F}_{16} \subset
+\mathbb{F}_{256}$, $\mathbb{F}_{64} \subset \mathbb{F}_{2^{12}}$, strictly decreasing for every
+$x \notin E$) and for $\mathbb{F}_8 \subset$ `nim_field(6)`; elsewhere in the rank encoding it
+does not increase for 89–93 % of $x \notin E$. In the Conway fields only 57–93 %. Inversion, for
+contrast, lowers the transverse weight for only 29–41 % of $x \notin E$ (its mean change is
+exactly 0, since it permutes $F \setminus E$).
+
+**2. Controlled degree** (tests and table 3). $\sigma_{\text{trans}}^t$ keeps $x_E$ and sends
+$c_i \mapsto c_i c_{i+1} \cdots c_{i+t}$, so its algebraic degree is exactly $t + 1$ while
+$t + 1 \le m$, and 1 afterwards (the projection onto $E$). Measured in all ten configurations. A
+network of $t$ gates with random full-rank $\mathbb{F}_2$-affine layers between them has degree at
+most $2^t$; on $\mathbb{F}_{256}$, $d = 4$ the measured degrees are 2; 3–4; 4–6; 6–8 for
+$t = 1, \dots, 4$ (20 networks each), against 7 (the maximum for a permutation) for inversion at
+every depth.
+
+**3. The norm readout** $f(x) = N_{F/E}(Ax + b)$, $E = \mathbb{F}_{16}$ (tests, table 4).
+$N_{F/E}(x) = \prod_{i < k} x^{2^{di}}$ is a product of $k = n/d$ $\mathbb{F}_2$-linear maps, so
+its degree is at most $k$; measured **exactly $n/d$ for every $d \mid n$** in all six fields of R7
+(the exponent $(2^n - 1)/(2^d - 1)$ has binary weight $k$, consistent with
+$\deg x^e = \mathrm{wt}(e)$, J15). The algebraic degree is invariant under an affine bijection of
+the input, so the backlog's claim "$= k$ for generic full-rank $Ax + b$" holds for **every**
+full-rank $A$, and for $a x + b$, $a \in F^\times$: measured $k$ in all 20 + 20 samples for
+`GF256`, `nim_field(12)`, `conway_field(8)`, `conway_field(12)`. For rank $r < n$ the map factors
+through $r$ coordinates, so the degree is at most $\min(k, r)$ (tested); it equals $\min(k, r)$ in
+most samples, less in 0–4 of 20 at each $r \le k$. As a readout, $N_{F/E}$ is onto $E$ with every
+nonzero fibre of size $(2^n - 1)/(2^d - 1)$ (tested) and zero only at 0. With a gate network
+before it, the degree on $\mathbb{F}_{256}$ is 3–4, 5–6, 6–8, 7–8 for $t = 1, \dots, 4$.
+
+**Verdict on R8.** Both claims of the backlog hold, the second in a stronger form: the gate fixes
+$E$ pointwise and contracts the transverse weight by at least one per step, and the norm readout
+has degree $\le k$ always and $= k$ for every (not just generic) full-rank layer. Both are
+consequences of the definitions (proofs above), so the measurements confirm the constructions
+rather than discover anything about learning. What R8 adds for the learners: with the gate, the
+degree of a depth-$t$ network is controlled ($\le 2^t$, measured lower), while one inversion
+already reaches degree $n - 1$; so every output bit of a depth-$t$ gate network lies in the
+Reed–Muller code of order $2^t$, the kind of class [[Learning as decoding]] can decode, at the
+price of the gate being far from injective. (Whether that helps a learner is R10's question.) The
+contraction is a property of the coordinates $c$ alone, so like R7's slope it is only visible to a
+learner through the splitting, i.e. after a layer that respects it. Not measured: other $g$ than
+`c & (c >> 1)`; $n > 12$; `DynNim`; whether the gate networks can express the targets of R10.
 
 ## What remains to test
 

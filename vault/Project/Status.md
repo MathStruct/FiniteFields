@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R7), on branch **`dev-danielb`** (the working branch): J12–J16, R7. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (R8), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,10 +35,27 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R8 — controlled-degree activations and the norm readout** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start R8"). `research/finite_learning/ControlledDegree.jl` (`max_run`,
+  `gate_steps`, `gate_power`, `contraction_table`, `random_bitaffine_rank`, `layered`), checks in
+  `test_r6.jl` (R8 part), driver `r8_experiment.jl` (8 s), results `results/r8_summary.md`,
+  `results/r8_degrees.csv`, written up in [[Subfield-guided learning]], "Results of R8". Found:
+  the transverse gate fixes $E$ pointwise and lowers the transverse weight by exactly the number
+  of runs of ones of $c$ (every $x$, ten configurations: `nim_field(6)` $d = 2$ trace / $d = 3$
+  coordinate, `GF256` $d = 1, 2, 4$, `nim_field(12)` $d = 4, 6$, Conway 6/8 contrast); the
+  contraction depends only on $m = n - d$, $\mathbb{E}[w' \mid w] = w(w-1)/m$;
+  $\deg\sigma_{\text{trans}}^t = t + 1$ (then 1); in the nimber fields at $d = n/2$ one step also
+  strictly lowers the R7 syndrome weight for every $x \notin E$. $\deg N_{F/E} = n/d$ for every
+  $d \mid n$ (six fields); $\deg N_{F/E}(Ax + b) = k$ for **every** full-rank $A$ (the backlog
+  said "generic"; affine invariance makes it all), $\le \min(k, r)$ at rank $r$. Gate networks
+  of depth $t$ on GF256 reach degree 2; 3–4; 4–6; 6–8 vs. 7 for inversion at depth 1.
+  `test_r6.jl` passes locally (Julia 1.13.1). Tests written before the driver, after a first
+  draft of the helpers. **Not checked:** CI (`research/` has no CI job); other gate maps $g$;
+  $n > 12$; `DynNim`; uniformity of `random_bitaffine_rank` (not claimed).
 - **R7 — graded additive distances vs. inversion scrambling** (2026-12-17, on `dev-danielb`;
   maintainer: "Start R7"). `research/finite_learning/GradedDistance.jl` (exhaustive helpers, an
   `F_2`-affine map type, the exact correlation formula), checks in `test_r6.jl` (the file name the
@@ -375,8 +392,8 @@ Euclid, bulk inversion (Montgomery's trick).
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
 "The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers). Next, in
-order: the research rows **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**
+`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled). Next, in
+order: the research rows **R9**
 (`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor lattice, with pole
 filtering), **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
 **R10** (the experiment: `r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`) and
