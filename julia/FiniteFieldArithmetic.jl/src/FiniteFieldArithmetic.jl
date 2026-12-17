@@ -43,6 +43,9 @@ Subfield splittings ``F = E \\oplus E^\\perp`` and the transverse gate (`src/spl
 [`SubfieldSplitting`](@ref), [`split_subfield`](@ref), [`splitting_bases`](@ref),
 [`transverse_coordinates`](@ref), [`transverse_weight`](@ref), [`transverse_gate`](@ref).
 
+Algebraic normal form and degree over ``\\mathbb{F}_2``, an exhaustive diagnostic (`src/anf.md`):
+[`anf!`](@ref), [`anf`](@ref), [`algebraic_degrees`](@ref), [`algebraic_degree`](@ref).
+
 Type stability of the arithmetic is enforced by DispatchDoctor's `@stable` (mode `"error"`); set
 the preference `instability_check = "disable"` for this package to switch the checks off.
 """
@@ -64,6 +67,7 @@ export field_trace, field_norm
 export frobenius, frobenius_syndrome, syndrome_weight, level_distance
 export SubfieldSplitting, split_subfield, splitting_bases, transverse_coordinates,
        transverse_weight, transverse_gate
+export anf!, anf, algebraic_degrees, algebraic_degree
 export DynNim, nim_degree, reduce_degree, embed_degree, is_admissible_degree, has_nim_degree, load_nim_degree!
 
 include("binaryfield.jl")
@@ -79,5 +83,6 @@ include("dynnim.jl")
 include("frobenius.jl")
 include("traceform.jl")
 include("splitting.jl")
+include("anf.jl")
 
 end

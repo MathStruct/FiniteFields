@@ -131,6 +131,14 @@ using JET, Test
         @test_opt transverse_gate(S, x)
         @test_opt transverse_gate(S, x, identity)
     end
+    # algebraic normal form and degree (J15)
+    for T in (UInt8, UInt16, UInt128)
+        @test_opt anf!(zeros(T, 16))
+        @test_opt algebraic_degrees(zeros(T, 16), 3)
+    end
+    @test_opt anf(x -> x * x * x, GF256)
+    @test_opt algebraic_degree(x -> x * x * x, nim_field(Val(6)))
+    @test_opt algebraic_degrees(x -> field_trace(x), GF16)
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (J14), on branch **`dev-danielb`** (the working branch): J12, J13, J14. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (J15), on branch **`dev-danielb`** (the working branch): J12–J15. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,11 +35,20 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **J15 — algebraic normal form and Boolean algebraic degree** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J15", in reply to "Keep `c & (c >> 1)` as the gate map and start J15?",
+  so J14's gate map stands unless the maintainer says otherwise): exported `anf!`, `anf`, `algebraic_degrees` and `algebraic_degree` from
+  `FiniteFieldArithmetic.jl` (`src/anf.jl`, note `src/anf.md`, tests `test/anf.jl`, benchmark
+  `bench/anf.jl`). Exhaustive, limited to $n \le 20$. Full `Pkg.test()` passes locally
+  (6 206 996 tests, Julia 1.13.1, Aqua and JET included; `test/anf.jl` 1 177 of them); docstring
+  examples checked by hand. **Not checked:** CI; no theorem number cited for
+  $\deg x^e = \mathrm{wt}(e)$ (the tests back it for every $e$, $n \le 8$); the R8 claim on
+  $N_{F/E}(Ax + b)$, which R8 measures.
 - **J14 — subfield splittings and the transverse gate** (2026-12-17, on `dev-danielb`;
   maintainer: "Start J14"): exported `SubfieldSplitting(F, d; kind)`, `split_subfield`,
   `splitting_bases`, `transverse_coordinates`, `transverse_weight` and `transverse_gate` from
@@ -334,10 +343,9 @@ Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directl
 Euclid, bulk inversion (Montgomery's trick).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
-"The round J12–J16 and R7–R12 is approved, start with J12"). **J12, J13 and J14 are done** (trace and norm; the public Frobenius,
+"The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J15 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`). Next, in order:
-**J15** (ANF/Möbius transform and Boolean algebraic degree), **J16** (univariate polynomials with
+`transverse_gate`; `anf!` and `algebraic_degree`). Next, in order: **J16** (univariate polynomials with
 `divrem`/`gcd`); then the research rows **R7** (graded additive distances vs. inversion
 scrambling), **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**
 (`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor lattice, with pole

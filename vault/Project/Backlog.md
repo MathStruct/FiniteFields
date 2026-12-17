@@ -240,7 +240,7 @@ files and the note section become `r7_*` / "Results of R7" instead.
   against the nimber results through the isomorphism of J1a.
 
 The next five are the library prerequisites of the subfield-geometry round R7–R12 above
-(proposed and approved 2026-12-17; J12, J13 and J14 done, see *Done*). They are general field features, not learning code,
+(proposed and approved 2026-12-17; J12–J15 done, see *Done*). They are general field features, not learning code,
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
@@ -255,13 +255,6 @@ the usual Aqua/JET gates.
   $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
   in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on
   `DynNim`.
-- **J15 — Algebraic normal form and Boolean algebraic degree.** The Möbius transform of a
-  function $\mathbb{F}_{2^n} \to \mathbb{F}_{2^n}$ (or $\mathbb{F}_2^n \to \mathbb{F}_2^m$) read
-  through the rank encoding: the in-place butterfly over all $2^n$ inputs, and from it the
-  algebraic degree over $\mathbb{F}_2$ of each output bit and their maximum. Exhaustive, so it is a
-  diagnostic for $n \le 20$, not a hot path; say so in the note. Tests first: known degrees
-  (affine maps 1, $x \mapsto x^3$ is 2, inversion is $n - 1$), and agreement with a direct
-  coefficient computation on small $n$. Blocks R8.
 - **J16 — Univariate polynomials over a binary field.** Needed to canonicalise a rational
   hypothesis $(P, Q)$ in R9 and generally missing: a lightweight dense univariate type over any
   `BinaryFieldElement` with degree, evaluation, `divrem` and `gcd`. The package already has two
@@ -279,6 +272,13 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J15 — Algebraic normal form and Boolean algebraic degree** (approved and done 2026-12-17):
+  exported `anf!` (in-place Möbius butterfly on a table of $2^n$ packed outputs, an involution),
+  `anf(f, F)`, `algebraic_degrees` (per output bit, `-1` for a zero bit) and `algebraic_degree`.
+  Exhaustive, limited to $n \le 20$ (5.7 ms butterfly, 63 ms for the inversion's degree at
+  $n = 20$). Tested against subset sums, and $\deg x^e = \mathrm{wt}(e)$ for every $e$, $n \le 8$;
+  also the norm (degree $n/d$) and the J14 gate (degree 2). Note `src/anf.md`, tests
+  `test/anf.jl`, benchmark `bench/anf.jl`.
 - **J14 — Subfield splittings and the transverse gate** (approved and done 2026-12-17):
   `SubfieldSplitting(F, d; kind)` for every static representation: $F = E \oplus E^\perp$ with
   $E^\perp = \ker \mathrm{Tr}_{F/E}$ (`:trace`, $n/d$ odd, canonical) or the non-pivot unit

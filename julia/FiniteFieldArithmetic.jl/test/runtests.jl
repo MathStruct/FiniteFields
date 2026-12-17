@@ -18,6 +18,7 @@ const SUITES = [
         ("trace and norm (J12)", "trace.jl"),
         ("Frobenius and subfield distances (J13)", "frobenius.jl"),
         ("subfield splittings and the transverse gate (J14)", "splitting.jl"),
+        ("algebraic normal form and degree (J15)", "anf.jl"),
         ("printing", "printing.jl"),
     ]
 
