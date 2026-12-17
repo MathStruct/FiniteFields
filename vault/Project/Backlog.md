@@ -121,6 +121,12 @@ files and the note section become `r7_*` / "Results of R7" instead.
   Then the single-bit neighbour correlation of $w_H(\phi_E(h))$ before and after
   $\sigma(h) = h^{-1}$: the claim to test is that the additive slope survives $Ax + b$ and is
   destroyed by inversion. Needs J13. Checks in `research/finite_learning/test_r6.jl`.
+  **Done 2026-12-17** ([[Subfield-guided learning]], "Results of R7"; `GradedDistance.jl`,
+  `test_r6.jl`, `r7_experiment.jl`, `results/r7_summary.md`). The kernel is confirmed. The range is
+  exactly $[0, n-d]$ in the rank encoding except $d = 3$ ($n - d + 1$). The claim is **refuted as
+  stated**: a generic $\mathbb{F}_2$-affine layer already destroys the slope (exact formula,
+  $\mathbb{E}\rho = -1/(2^n - 1)$). It survives only layers whose columns have low-weight
+  syndromes.
 - **R8 — Controlled-degree activations and norm readout, measured.** On $n = 6$ ($d = 2$ through
   $\ker \mathrm{Tr}_{F/E}$, $d = 3$ through an explicit complement since $n/d$ is even) and
   $n = 8$ (nimber upper bits): that `σ_trans` (J14) fixes $E$ pointwise and contracts

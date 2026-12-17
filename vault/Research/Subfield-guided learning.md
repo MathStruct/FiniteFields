@@ -17,8 +17,10 @@
 > ([arXiv:2101.10488](https://arxiv.org/abs/2101.10488)): learning without descent over
 > $\mathbb{Z}_2$, no field or subfield structure. (The first draft attributed both papers to wrong
 > authors; corrected from the arXiv records.)
-> Julia: `src/nimfield.jl` (`minimal_degree`, `reduce_field`, `embed`).
-> Checks: `research/finite_learning/checks.py` (items 1, 1b, 2).
+> Julia: `src/nimfield.jl` (`minimal_degree`, `reduce_field`, `embed`); `src/frobenius.jl`
+> (`frobenius_syndrome`, `syndrome_weight`, `level_distance`).
+> Checks: `research/finite_learning/checks.py` (items 1, 1b, 2); R7: `research/finite_learning/test_r6.jl`,
+> `GradedDistance.jl`, `r7_experiment.jl`.
 
 ## The model
 
@@ -84,6 +86,92 @@ So the subfield lattice gives no slope on the values of a network. Conjecture: n
 field-theoretic invariant of a single element does, because the automorphisms of
 $\mathbb{F}_{2^n}$ (Frobenius powers) preserve every such invariant and act transitively on the
 elements of a given minimal polynomial; a slope would have to come from the data.
+
+## Results of R7 (2026-12-17): the syndrome weight as a graded distance
+
+> Code: `research/finite_learning/GradedDistance.jl`, checks `test_r6.jl` (the round's test
+> file; R7 part), driver `r7_experiment.jl` (exhaustive, 12 s); results
+> `results/r7_summary.md` and `results/r7_correlations.csv`. Library: `frobenius_syndrome`,
+> `syndrome_weight`, `level_distance` (J13, `src/frobenius.md`). Fields: the rank-encoded
+> `nim_field(6)`, `GF256`, `nim_field(12)` of $\mathbf{On}_2$, and `conway_field(6, 8, 12)` as
+> contrast; every $d \mid n$.
+
+The candidates above are invariants of a single element and are binary. The Frobenius syndrome
+$\varphi_d(x) = x^{2^d} + x$ gives a different kind of measure: $w_d(x) = w_H(\varphi_d(x))$, the
+Hamming weight of its stored bits, is an integer, $0$ exactly on $E = \mathbb{F}_{2^d}$, and
+constant on the cosets $x + E$. It depends on the basis, so it is **not** a field invariant and the
+conjecture above does not apply to it. R7 measures whether it grades and whether the grading
+survives a layer.
+
+**1. Kernel and range** (`test_r6.jl`, table 1 of the summary). $\ker\varphi_d$ equals
+$\mathbb{F}_{2^d}$ (membership by the least $e$ with $x^{2^e} = x$, computed with `*`) for all six
+fields and every $d \mid n$. In the rank encoding the image $W = \varphi_d(F)$ (dimension $n - d$)
+is a **coordinate subspace** for $d = 1, 2, 4, 6$. So $w_d$ takes exactly the values
+$0, 1, \dots, n - d$, with no gaps. The exception is the cubic subfield, $d = 3$ for $n = 6$ and
+$n = 12$: two coordinates of $W$ coincide, the support has $n - d + 2$ coordinates and $w_d$ runs
+to $n - d + 1$. The range $[0, n - d]$ asked for in the task list therefore holds in the rank
+encoding except at $d = 3$. In the Conway fields it fails more widely: the range reaches 6 for
+$n = 8$, $d = 4$ and 12 for $n = 12$, $d = 1, 2$, and it has gaps ($\{0, 2, 4\}$ for $n = 6$,
+$d = 2$). The step under a single-bit flip is at most $\max_i w_d(e_i)$ (linearity and
+subadditivity; tested for every $x$ and $i$). In the rank encoding it is 1–5, and only 1 for
+$\mathbb{F}_{16} \subset \mathbb{F}_{256}$ and $\mathbb{F}_{64} \subset \mathbb{F}_{2^{12}}$. In
+the Conway fields it is 4–9.
+
+**2. The nimber chain.** On $\mathbb{F}_{256}$ the high-bit length $\ell_j$ is $0$ exactly on
+level $j$, takes every value $0, \dots, 8 - 2^j$, and its zero levels are nested with the first
+zero at `minimal_level` (exhaustive): it separates
+$\mathbb{F}_2 \subset \mathbb{F}_4 \subset \mathbb{F}_{16} \subset \mathbb{F}_{256}$.
+
+**3. Exact neighbour correlation for $\mathbb{F}_2$-affine layers.** Let $g = w_d \circ T$ with
+$T(x) = Lx + b$ bijective. Let $\rho$ be the Pearson correlation of $(g(x), g(x \oplus e_i))$
+over all $x$ and $i$. Then
+
+$$
+\rho = \frac{1}{n}\sum_{i} \frac{\sum_C c_C^2\,(-1)^{v_i[C]}}{\sum_C c_C^2}, \qquad v_i = \varphi_d(L e_i),
+$$
+
+where $C$ runs over the classes of support coordinates that agree on $W$, $c_C = |C|$, and
+$v_i[C]$ is the common bit of $v_i$ on $C$. *Proof.* $u = \varphi_d(Tx)$ is uniform on $W$, and
+$g(x \oplus e_i) = w_H(u + v_i)$. A coordinate bit $u_j$ is a linear functional on $W$. Two such
+bits are independent unless they are the same functional, and then they agree. So
+$\operatorname{Var} w_H(u) = \tfrac14 \sum_C c_C^2$ and
+$\operatorname{Cov}(w_H(u), w_H(u + v)) = \tfrac14\sum_C c_C^2 (-1)^{v[C]}$. Both terms of every
+pair have the same distribution, so the pooled correlation is the mean over $i$. When $W$ is a
+coordinate subspace of dimension $m$, this reads $\rho = 1 - 2\,\overline{w_H(v_i)}/m$. For $L$
+uniform among invertible maps, $L e_i$ is uniform on $F \setminus \{0\}$ and every class
+functional is nonzero on $F$, so **$\mathbb{E}\rho = -1/(2^n - 1)$**. The tests check the formula
+against the measured $\rho$ to $10^{-10}$, and the mean exactly.
+
+**4. Measured** (table 2; 20 random maps per row; at $n = 12$ a random permutation gives
+$|\rho| \le 0.02$):
+
+| $g = w_d \circ T$, $T$ = | rank encoding, $\rho$ | Conway, $\rho$ |
+|---|---|---|
+| identity | 0.29 – 0.83 (0.75 and 0.83 at $d = n/2$) | −0.10 – 0.36 |
+| $ax + b$, $a \in E^\times$ | 0.04 – 0.69 (mean over maps) | 0.03 – 0.36 |
+| $ax + b$, $a \in F^\times$ | −0.10 – 0.09 | −0.05 – 0.09 |
+| random $\mathbb{F}_2$-affine $Lx + b$ | −0.04 – 0.04 (sd 0.07–0.23) | −0.07 – 0.09 |
+| inversion $x^{-1}$ | −0.03 – 0.14 | −0.003 – 0.06 |
+| inversion after random $\mathbb{F}_2$-affine | −0.03 – 0.01 (sd 0.004–0.09) | −0.02 – 0.005 |
+| random permutation | −0.04 – 0.002 | −0.04 – 0.00 |
+
+On $\mathbb{F}_{256}$, $\ell_j$ has $\rho = 0.65$–$0.68$ and $\ell_j \circ \mathrm{inv}$ has
+$0.18$–$0.23$. Inversion preserves the levels, so $\ell_j(x^{-1}) = 0 \iff \ell_j(x) = 0$, and
+part of the correlation survives.
+
+**Verdict on R7.** The task list's claim was that the additive slope survives $Ax + b$ and is
+destroyed by inversion. That is **false as stated**. The slope is the slope of the encoding:
+it is strongest in the rank encoding at large $d$, and it survives a layer exactly when the
+syndromes $\varphi_d(L e_i)$ of the layer's columns have low weight. That holds for the identity
+and in part for multiplication by $E^\times$. A *generic* $\mathbb{F}_2$-affine layer already
+destroys it, in expectation exactly ($\mathbb{E}\rho = -1/(2^n - 1)$). Field multiplication by
+$a \in F^\times$ destroys it too. Inversion on its own keeps a small residue (up to 0.14; presumably because it preserves
+$E$ and commutes with the Frobenius, not shown). Inversion after a random affine layer cannot be
+told apart from a random permutation (at $n = 12$ its sd is 0.004–0.007, against 0.006–0.008 for
+the permutation). For R11 this means: a syndrome-regularised fitness can only help on
+pre-activations $Ax + b$ whose layer is near-structured. It carries no signal through a generic
+layer. Not measured: $n > 12$, `DynNim`, and other bases (normal bases, the nimber complements of
+J14).
 
 ## What remains to test
 

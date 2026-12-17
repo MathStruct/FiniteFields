@@ -64,7 +64,9 @@ a **graded additive distance to the subfield**. It is invariant under translatio
 multiplication, and it depends on the basis; nothing in it is compatible with the field's
 multiplication (see the contrast below). Its value range is $[0, n]$; which values occur, and
 whether they stay within $[0, n - d]$ as the R7 task list asks, is a property of the
-representation's basis and is measured in R7, not claimed here.
+representation's basis and is measured in R7, not claimed here. (R7, 2026-12-17: in the rank
+encoding exactly $0, \dots, n - d$ except $d = 3$, where it reaches $n - d + 1$; in Conway fields up
+to $n$, with gaps. See [[Subfield-guided learning]], "Results of R7".)
 
 **Nimber high-bit length.** For $n = 2^K$ the nimber levels are nested as integers,
 $\mathbb{F}_{2^{2^j}} = \{x < 2^{2^j}\}$, so the bit length of $x \gg 2^j$,

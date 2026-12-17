@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (J16), on branch **`dev-danielb`** (the working branch): J12–J16. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (R7), on branch **`dev-danielb`** (the working branch): J12–J16, R7. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,10 +35,28 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R7 — graded additive distances vs. inversion scrambling** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start R7"). `research/finite_learning/GradedDistance.jl` (exhaustive helpers, an
+  `F_2`-affine map type, the exact correlation formula), checks in `test_r6.jl` (the file name the
+  task list asked for; the naming question below is still open), driver `r7_experiment.jl`
+  (12 s), results `results/r7_summary.md`, `results/r7_correlations.csv`, written up in
+  [[Subfield-guided learning]], "Results of R7". Found: $\ker\varphi_d = \mathbb{F}_{2^d}$ in
+  all six fields (`nim_field(6)`, GF256, `nim_field(12)`, Conway 6/8/12). In the rank encoding
+  $w_d$ takes exactly $0..n-d$ ($W$ a coordinate subspace), except $d = 3$, where it runs to
+  $n-d+1$. Conway fields overshoot and have gaps. $\ell_j$ separates the GF256 chain. The
+  **claim "the slope survives $Ax+b$, inversion destroys it" is refuted as stated**: for any
+  $\mathbb{F}_2$-affine bijection the neighbour correlation has a closed form (proved in the note,
+  checked to $10^{-10}$), with mean $-1/(2^n-1)$ over random layers. So a generic layer already
+  destroys the slope, and inversion after one cannot be told apart from a random permutation.
+  The slope survives only near-structured layers (identity: 0.29–0.83; $a \in E^\times$: partly).
+  `test_r6.jl` passes locally (Julia 1.13.1). The tests were written after a first draft of
+  `GradedDistance.jl`, not strictly before it. **Not checked:** CI (`research/` has no CI job);
+  $n > 12$; `DynNim`; other bases; the explanation of inversion's small residual correlation
+  (labelled unproved in the note).
 
 - **J16 — univariate polynomials over a binary field** (2026-12-17, on `dev-danielb`;
   maintainer: "start J16"): exported `FieldPoly{F}`, `coefficients`, `leading_coefficient` and
@@ -357,9 +375,8 @@ Euclid, bulk inversion (Montgomery's trick).
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
 "The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`). Next, in
-order: the research rows **R7** (graded additive distances vs. inversion
-scrambling), **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**
+`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers). Next, in
+order: the research rows **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**
 (`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor lattice, with pole
 filtering), **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
 **R10** (the experiment: `r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`) and
