@@ -188,10 +188,11 @@ starting a backlog section the maintainer has not approved.
     marked resolved in [[Problems]].
   - `lean/FiniteFields.lean` imports both `NimberTower` (R3) and `DifferenceCategory` (R6);
     `test/jet.jl` keeps both sets of checks (J10/J1a embeddings and pseudo-Conway, J11 `DynNim`).
-  - **Not merged:** a second proof of R3 written on the session branch
-    `claude/compassionate-dijkstra-7tnxo3` (`TowerDigits.lean`, commit `6153440`), made without
-    knowing that `NimberTower.lean` existed. It proves the same statements and has no concrete
-    instance like `isTower_F4`, so it stays out; it remains on that branch.
+  - **R3 branch reconciled on 2026-12-18.** The 11 earlier patches on
+    `claude/compassionate-dijkstra-7tnxo3` have equivalents on `main` (`git cherry`).
+    The ancestry merge records its independent R3 proof (`6153440`). The active proof in
+    `NimberTower.lean` supplies the digit formula, colex order and rank monotonicity,
+    plus the concrete `isTower_F4` example.
   - Verified after the merge: `lake build` (no `sorry`, standard axioms), the full `Pkg.test()`
     (2 649 625 tests), `test_r4.jl`, `test_r5.jl`, `checks.py`, all locally. **Full CI** (run
     49635524409 on `cf14f6a`): Lean, Julia 1, Quartz pass; Julia min failed (1.10.0 did not start,
