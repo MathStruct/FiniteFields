@@ -506,3 +506,10 @@ every element.
   module system). Adopt it with the Lean layout (L0).
 - Wikilinks use two styles (`[[Decisions/…]]` and `[[Project/Decisions/…]]`); move to by-name links
   with V0.
+
+## Review on 2026-12-17
+
+Reviewed finite learning through `ba506dc` on `origin/claude/r11-evolution-strategy-baseline`,
+two commits ahead of `867b173`. Julia 1.13.1 passed `research/finite_learning/test_r6.jl`
+there. See [[Backlog]] for the R9 counterexample and R11 measurement issues before R10.
+Independent reviewers were quota-limited.

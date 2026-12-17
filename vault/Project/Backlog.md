@@ -502,3 +502,23 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 - **T5 — `flake.lock` and `lean/lake-manifest.json` committed** (2026-11-19).
 - **FF-001 — Prime-field starter** (2026-11): Lean smoke test of mathlib's `ZMod` field instance.
   Its Julia half was removed on 2026-11-19 (implemented without the maintainer's go).
+
+## Open review findings for R10 (2026-12-17, ba506dc)
+
+- R9, [[Learning as decoding]], SRM paragraph. Count distinct regular points for the
+  sufficient guarantee. In `RationalDecoding.jl` with `F = nim_field(4)`, take
+  `f, P, Q = mobius(one(F), zero(F), one(F), one(F))` and `xs = F[0,1,2,3]`.
+  Julia 1.13.1 yielded `(0, nothing, nothing)` for `rational_srm_solve(xs,f.(xs),1,1)`
+  despite four distinct points. At d = 4 the correct fraction has regular mass three,
+  short of the strict inequality in the certificate. Also test the prediction rule at
+  zero, where `f` returns one and `rational_eval` returns zero. The strict solver on
+  just that pole returned an uncertified constant, contrary to the blanket failure claim.
+- R11, [[Subfield-guided learning]], result 5. Filtering `r11_rates.csv` to n = 4
+  gives 32 trials per learner and activation. Random search solved 32 gate and 12
+  inversion trials, mismatch ES 30 and 18. The denominator 96 pools n = 4 and 6.
+  In `r11_experiment.jl`, sample distinct positions in `landscape_row` or label the
+  horizontal axis as flip attempts. Repeated flips cancel.
+- Proposed experiment, pending approval. Compare random sampling with choosing one
+  input per fresh full Frobenius orbit and a redundant conjugate control. Hold the
+  target and query budget fixed. Report regular orbit mass, certification and exhaustive
+  prediction separately, including poles.
