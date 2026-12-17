@@ -120,6 +120,17 @@ using JET, Test
         @test_opt frobenius_syndrome(x, 4)
         @test_opt syndrome_weight(x, 4)
     end
+    # subfield splittings and the transverse gate (J14)
+    for (F, d) in ((GF2, 1), (GF256, 4), (GF2_128, 32), (nim_field(Val(6)), 3), (nim_field(Val(12)), 4),
+                   (conway_field(Val(12)), 6), (GF256_AES, 2), (GF2_128_GHASH, 64))
+        S = SubfieldSplitting(F, d)
+        x = F(1)
+        @test_opt split_subfield(S, x)
+        @test_opt transverse_coordinates(S, x)
+        @test_opt transverse_weight(S, x)
+        @test_opt transverse_gate(S, x)
+        @test_opt transverse_gate(S, x, identity)
+    end
     # inversion strategies (J3)
     for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
               conway_field(Val(127)), GF2_128_GHASH)

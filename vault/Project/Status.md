@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (J13), on branch **`dev-danielb`** (the working branch): J12, J13. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (J14), on branch **`dev-danielb`** (the working branch): J12, J13, J14. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,11 +35,26 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- **J14 — subfield splittings and the transverse gate** (2026-12-17, on `dev-danielb`;
+  maintainer: "Start J14"): exported `SubfieldSplitting(F, d; kind)`, `split_subfield`,
+  `splitting_bases`, `transverse_coordinates`, `transverse_weight` and `transverse_gate` from
+  `FiniteFieldArithmetic.jl` (`src/splitting.jl`, note `src/splitting.md`, tests
+  `test/splitting.jl`, benchmark `bench/splitting.jl`). Complements: $\ker \mathrm{Tr}_{F/E}$ for
+  $n/d$ odd, else the non-pivot unit vectors of $E$ (the nimber upper bits; outside the nimbers not
+  canonical, pinned example $\mathbb{F}_8 \subset$ `nim_field(6)`). **Decision taken for the
+  maintainer to review:** the backlog left $\tilde\sigma$ open; I chose
+  $\tilde\sigma(c)_i = c_i c_{i+1}$ (`c & (c >> 1)`) on the transverse coordinates. It is quadratic,
+  lowers the transverse weight by at least one per step and fixes $E$; any other map can be
+  passed as `g`. Full `Pkg.test()` passes locally (6 205 810 tests, Julia 1.13.1, Aqua and JET
+  included; `test/splitting.jl` 1 410 070 of them); docstring examples checked by hand.
+  **Not checked:** CI; `DynNim` (not covered); the "unlike inversion" contrast (left to R7/R8);
+  the E-module and Galois properties of the nimber and coordinate complements beyond the tested
+  pairs.
 - **J13 — the Frobenius and additive subfield distances** (2026-12-17, on `dev-danielb`;
   maintainer: "Start J13"): exported `frobenius(x[, k])`, `frobenius_syndrome`,
   `syndrome_weight` and `level_distance` from `FiniteFieldArithmetic.jl` (`src/frobenius.jl`,
@@ -319,9 +334,9 @@ Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directl
 Euclid, bulk inversion (Montgomery's trick).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
-"The round J12–J16 and R7–R12 is approved, start with J12"). **J12 and J13 are done** (trace and norm; the public Frobenius,
-`frobenius_syndrome`, `syndrome_weight`, `level_distance`). Next, in order:
-**J14** (subfield splittings and the transverse gate $\sigma_{\text{trans}}$, needs J12),
+"The round J12–J16 and R7–R12 is approved, start with J12"). **J12, J13 and J14 are done** (trace and norm; the public Frobenius,
+`frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
+`transverse_gate`). Next, in order:
 **J15** (ANF/Möbius transform and Boolean algebraic degree), **J16** (univariate polynomials with
 `divrem`/`gcd`); then the research rows **R7** (graded additive distances vs. inversion
 scrambling), **R8** (transverse gates and the $N_{F/E}$ readout; uses `field_norm`), **R9**

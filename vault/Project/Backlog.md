@@ -240,7 +240,7 @@ files and the note section become `r7_*` / "Results of R7" instead.
   against the nimber results through the isomorphism of J1a.
 
 The next five are the library prerequisites of the subfield-geometry round R7–R12 above
-(proposed and approved 2026-12-17; J12 and J13 done, see *Done*). They are general field features, not learning code,
+(proposed and approved 2026-12-17; J12, J13 and J14 done, see *Done*). They are general field features, not learning code,
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
@@ -255,16 +255,6 @@ the usual Aqua/JET gates.
   $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
   in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on
   `DynNim`.
-- **J14 — Subfield splittings and the transverse gate.** A direct-sum decomposition
-  $\mathbb{F}_{2^n} = E \oplus E^\perp$ for $E = \mathbb{F}_{2^d}$, as an explicit
-  $\mathbb{F}_2$-basis pair extending `subfield_basis`, in three cases: the canonical
-  $E^\perp = \ker \mathrm{Tr}_{F/E}$ when $n/d$ is **odd** (then $\mathrm{Tr}_{F/E}(1) = 1$, so
-  $E \cap E^\perp = 0$); the upper nimber bits when $n = 2^k$; and, when $n/d$ is **even** and $n$
-  is not a power of two (e.g. $n = 6$, $d = 3$), an explicit complement in the rank basis, whose
-  choice is documented and is not canonical. On that split, the transverse gate
-  $\sigma_{\text{trans}}(x_E + x_\perp) = x_E + \tilde\sigma(x_\perp)$ with $\tilde\sigma$ a
-  Hamming-weight-contractive quadratic map on $E^\perp$: it fixes $E$ pointwise and contracts
-  $w_H(x_\perp)$ near $E$, unlike inversion. Tests first. Needs J12; blocks R8.
 - **J15 — Algebraic normal form and Boolean algebraic degree.** The Möbius transform of a
   function $\mathbb{F}_{2^n} \to \mathbb{F}_{2^n}$ (or $\mathbb{F}_2^n \to \mathbb{F}_2^m$) read
   through the rank encoding: the in-place butterfly over all $2^n$ inputs, and from it the
@@ -289,6 +279,16 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- **J14 — Subfield splittings and the transverse gate** (approved and done 2026-12-17):
+  `SubfieldSplitting(F, d; kind)` for every static representation: $F = E \oplus E^\perp$ with
+  $E^\perp = \ker \mathrm{Tr}_{F/E}$ (`:trace`, $n/d$ odd, canonical) or the non-pivot unit
+  vectors of $E$'s reduced echelon form (`:coordinate`; for nimbers the upper bits; for $n/d$ even
+  outside the nimbers not canonical, pinned example $\mathbb{F}_8 \subset$ `nim_field(6)`).
+  `split_subfield`, `splitting_bases`, `transverse_coordinates`, `transverse_weight` and
+  `transverse_gate` ($\tilde\sigma(c) = $ `c & (c >> 1)`: quadratic, weight drops by $\ge 1$ per
+  step, fixes $E$; our choice, the backlog fixed none; any `g` accepted). Two byte-table lookups per
+  call, 6–29 ns at 64–128 bits. `DynNim` not covered. Note `src/splitting.md`, tests
+  `test/splitting.jl`, benchmark `bench/splitting.jl`.
 - **J13 — The Frobenius as public API, and additive subfield distances** (approved and done
   2026-12-17): exported `frobenius(x)`, `frobenius(x, k)` ($x^{2^{k \bmod n}}$, negative $k$
   inverse) for every `BinaryFieldElement` and `DynNim`, `frobenius_syndrome(x, d)` $= x^{2^d} + x$

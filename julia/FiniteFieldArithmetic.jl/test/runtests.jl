@@ -17,6 +17,7 @@ const SUITES = [
         ("dynamic degrees DynNim (J11)", "dynnim.jl"),
         ("trace and norm (J12)", "trace.jl"),
         ("Frobenius and subfield distances (J13)", "frobenius.jl"),
+        ("subfield splittings and the transverse gate (J14)", "splitting.jl"),
         ("printing", "printing.jl"),
     ]
 
