@@ -152,6 +152,13 @@ files and the note section become `r7_*` / "Results of R7" instead.
   $\sigma(0) = 0$, at the at most $r_2$ inputs with $Q(x_i) = 0$ the equation reads
   $-P(x_i) \neq 0$; filter them (minimal-subset/RANSAC or residual rejection, reusing
   `field_ransac`) and verify exactness on held-out points. Needs J16.
+  **Done 2026-12-17** ([[Learning as decoding]], "Rational decoding (R9)"; `RationalDecoding.jl`,
+  `test_r6.jl`). Signatures as above plus a `poles` keyword (`:none`, `:clear` = solve for
+  $(PQ, Q^2)$, which holds at poles, `:ransac` = own sample-level RANSAC, not `field_ransac`) and a
+  `certified` flag: orbit mass of the regular samples under $x \mapsto x^{2^d}$ above $r_1 + r_2$
+  (strict) or $r_1 + 2r_2$ (with poles) proves uniqueness in the class (proof in the note). For full
+  orbits the strict condition is exactly $\lceil d(r_1 + r_2 + 1)/n \rceil$ samples. SRM returns
+  the certified class of least $d$.
 - **R10 — The experiment** (`r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`,
   R5's format: $m_{50}$, $m_{90}$, runtimes). Fields `nim_field(12)` and `GF2_16`, every $d \mid n$,
   $m \in \{2, 4, 8, 16, 32, 64, 128, 256\}$. *Setup A*, one-layer rational targets over

@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R8), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (R9), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,10 +35,28 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"; R9 2026-12-17: "Start R9"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R9 — rational decoding over the divisor lattice** (2026-12-17, on `dev-danielb`; maintainer:
+  "Start R9"). `research/finite_learning/RationalDecoding.jl`: `cleared_solve` (the system
+  $y\,Q(x) + P(x) = 0$ over the rank basis of $\mathbb{F}_{2^d}$, scaling fixed by $q_J = 1$ for
+  the first consistent $J$ from $r_2$ down, solved with `bit_solve`), `canonical` (J16 `gcd`, $Q$
+  monic), `orbit_mass`, `rational_solve(xs, ys, d, r1, r2; poles)` with `poles = :none`,
+  `:clear` (solve for $(PQ, Q^2)$, which holds at poles) or `:ransac`, `rational_srm_solve`, and
+  the targets `random_rational`, `mobius`. Each answer carries a `certified` flag: Frobenius-orbit
+  mass of the regular samples $> r_1 + r_2$ (strict) or $> r_1 + 2r_2$ (with poles) proves
+  uniqueness in the class (proof in [[Learning as decoding]], "Rational decoding (R9)", citing
+  mathlib's `eq_zero_of_natDegree_lt_card_of_eval_eq_zero'` and `aeval_algHom_apply`). For
+  full-orbit samples the strict bound equals the backlog's $\lceil d(r_1 + r_2 + 1)/n \rceil$.
+  Tests in `test_r6.jl` (R9 part, whole file 33 s, all pass, Julia 1.13.1): soundness of the
+  certificate for every $m$ up to $r_1 + 2r_2 + 1$, pole samples (`:none` fails, `:clear`/`:ransac`
+  recover), SRM returns the smallest class, held-out prediction. Ad hoc timings (script not kept):
+  16–500 µs per solve at $m = 16$, $(r_1, r_2) = (2, 2)$, `nim_field(12)`/`GF2_16`; R10 measures
+  properly. **Order:** the module was drafted before its tests, contrary to "test first".
+  **Not checked:** CI (`research/` has no CI job); thresholds between the counting bound and the
+  sufficient conditions (R10); noise beyond poles; Conway fields and `DynNim`; depth $\ge 2$.
 - **R8 — controlled-degree activations and the norm readout** (2026-12-17, on `dev-danielb`;
   maintainer: "Start R8"). `research/finite_learning/ControlledDegree.jl` (`max_run`,
   `gate_steps`, `gate_power`, `contraction_table`, `random_bitaffine_rank`, `layered`), checks in
@@ -392,10 +410,9 @@ Euclid, bulk inversion (Montgomery's trick).
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
 "The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled). Next, in
-order: the research rows **R9**
-(`rational_solve`/`rational_srm_solve`, cleared denominators over the divisor lattice, with pole
-filtering), **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
+`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled); **R9 is done**
+(`RationalDecoding.jl`, certified rational decoding with three pole modes). Next, in
+order: **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
 **R10** (the experiment: `r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`) and
 **R12** (the two notes). Constraint from the maintainer: **no new Python**,
 `research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in

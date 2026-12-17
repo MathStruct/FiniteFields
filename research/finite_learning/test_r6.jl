@@ -1,5 +1,5 @@
 # Checks of the subfield-geometry round (backlog R7–R12; the task list calls the round "R6", hence
-# the file name). This file holds the R7 and R8 checks; R9–R11 add theirs here.
+# the file name). This file holds the R7, R8 and R9 checks; R10–R11 add theirs here.
 # Run: nix develop .#julia -c julia --project=research/finite_learning research/finite_learning/test_r6.jl
 using Test, Random, JET
 using FiniteFieldArithmetic
@@ -8,6 +8,11 @@ include(joinpath(@__DIR__, "GradedDistance.jl"))
 using .GradedDistance
 include(joinpath(@__DIR__, "ControlledDegree.jl"))
 using .ControlledDegree
+include(joinpath(@__DIR__, "FiniteLearning.jl"))
+include(joinpath(@__DIR__, "SubfieldLattice.jl"))
+include(joinpath(@__DIR__, "RationalDecoding.jl"))
+using .SubfieldLattice: subfield_basis, random_over
+using .RationalDecoding
 
 const rng = Xoshiro(7)
 divs(n) = [d for d in 1:n if n % d == 0]
@@ -229,4 +234,164 @@ end
         @test algebraic_degree(layered(σ, As), GF256) <= 2^t
         @test algebraic_degree(x -> field_norm(GF16, layered(σ, As)(x)), GF256) <= min(8, 2^(t + 1))
     end
+end
+
+# ------------------------------------------------------------------ R9: rational decoding
+
+const R9_CONFIGS = ((nim_field(6), 2), (nim_field(6), 3), (GF256, 2), (GF256, 4),
+                    (nim_field(12), 3), (nim_field(12), 4), (nim_field(12), 6))
+"Samples that avoid the poles of Q (Q has coefficients in the subfield, so this is rare)."
+regular_samples(rng, F, Q, m) = (xs = random_over(rng, F, degree(F), m);
+                                 any(x -> iszero(Q(x)), xs) ? regular_samples(rng, F, Q, m) : xs)
+
+@testset "R9: canonical form and evaluation" begin
+    F = GF256
+    for _ in 1:20
+        P, Q = random_rational(rng, F, 4, 2, 2)
+        @test isone(leading_coefficient(Q)) && degree(P) == 2 && degree(Q) == 2
+        @test isone(gcd(P, Q))
+        h = FieldPoly(random_over(rng, F, 4, 2)) + FieldPoly(F[zero(F), zero(F), one(F)])
+        λ = rand(rng, field_elements(F)[2:end])
+        @test canonical(λ * P * h, λ * Q * h) == (P, Q)
+        for x in field_elements(F)
+            q = Q(x)
+            @test rational_eval(P, Q, x) == (iszero(q) ? zero(F) : P(x) / q)
+        end
+        # coefficients stay in GF(16): x^16 = x for each
+        @test all(c -> frobenius(c, 4) == c, [coefficients(P); coefficients(Q)])
+    end
+    @test_throws ArgumentError canonical(FieldPoly(F[one(F)]), zero(FieldPoly{F}))
+end
+
+@testset "R9: Möbius maps and their reduced form ($(F), d = $(d))" for (F, d) in R9_CONFIGS
+    for _ in 1:5
+        c1, c2 = (random_over(rng, F, d, 1)[1] for _ in 1:2)
+        (iszero(c1) || iszero(c2)) && continue
+        b1, b2 = random_over(rng, F, d, 2)
+        f, P, Q = mobius(c1, b1, c2, b2)
+        @test isone(gcd(P, Q)) && degree(P) <= 1 && degree(Q) == 1
+        x0 = b1 / c1                                          # the pole
+        @test iszero(Q(x0)) && f(x0) == b2 && !iszero(P(x0))
+        @test all(x -> x == x0 || f(x) == rational_eval(P, Q, x), field_elements(F))
+    end
+end
+
+@testset "R9: orbit_mass" begin
+    for F in (nim_field(6), GF256, nim_field(12)), d in divs(degree(F))
+        xs = field_elements(F)
+        @test orbit_mass(xs, d) == 2^degree(F)                # the orbits partition F
+        x = rand(rng, xs)
+        orb = orbit_mass([x], d)
+        @test orb == minimal_degree(x) ÷ gcd(minimal_degree(x), d)
+        @test orbit_mass([x, frobenius(x, d), x], d) == orb   # conjugates count once
+    end
+end
+
+# Soundness of the certificates: over random targets and every sample size from 1, a certified
+# hypothesis is the target; and none is certified when even full orbits could not reach the bound.
+@testset "R9: rational_solve, d known, no poles in the sample ($(F), d = $(d))" for (F, d) in R9_CONFIGS
+    n = degree(F)
+    for (r1, r2) in ((1, 1), (2, 2), (2, 1), (1, 2)), _ in 1:4
+        P, Q = random_rational(rng, F, d, r1, r2)
+        for m in 1:(r1 + 2 * r2 + 1)
+            xs = regular_samples(rng, F, Q, m)
+            ys = [rational_eval(P, Q, x) for x in xs]
+            for poles in (:none, :clear, :ransac)
+                h = rational_solve(xs, ys, d, r1, r2; poles, rng)
+                h === nothing && (@test poles !== :none; continue)    # the strict system always has the target
+                @test consistent(h.P, h.Q, xs, ys)
+                @test isone(leading_coefficient(h.Q)) && isone(gcd(h.P, h.Q))
+                bound = poles === :none ? r1 + r2 : r1 + 2 * r2
+                m * (n ÷ d) <= bound && @test !h.certified
+                h.certified && @test (h.P, h.Q) == (P, Q)
+            end
+            # enough samples with full orbits: every mode returns the target, certified
+            if m * (n ÷ d) > r1 + 2 * r2 && orbit_mass(xs, d) == m * (n ÷ d)
+                for poles in (:none, :clear, :ransac)
+                    h = rational_solve(xs, ys, d, r1, r2; poles, rng)
+                    @test h !== nothing && h.certified && (h.P, h.Q) == (P, Q)
+                end
+            end
+        end
+    end
+end
+
+@testset "R9: poles in the sample ($(F), d = $(d))" for (F, d) in R9_CONFIGS
+    n = degree(F)
+    for _ in 1:4
+        c1, c2 = (random_over(rng, F, d, 1)[1] for _ in 1:2)
+        (iszero(c1) || iszero(c2)) && continue
+        b1, b2 = random_over(rng, F, d, 2)
+        f, P, Q = mobius(c1, b1, c2, b2)
+        x0 = b1 / c1
+        m = ransac_size(n, d, 1, 2) + 3
+        xs = [regular_samples(rng, F, Q, m); x0]
+        xs = xs[randperm(rng, length(xs))]
+        ys = f.(xs)
+        @test rational_solve(xs, ys, d, 1, 1; poles = :none) === nothing
+        for poles in (:clear, :ransac)
+            h = rational_solve(xs, ys, d, 1, 1; poles, rng)
+            @test h !== nothing && (h.P, h.Q) == (P, Q)
+            @test h.certified == (orbit_mass(filter(x -> x != x0, xs), d) > 3)
+        end
+    end
+    # degree (2, 2): sample every root of Q in F (there may be none)
+    for _ in 1:4
+        P, Q = random_rational(rng, F, d, 2, 2)
+        roots = [x for x in field_elements(F) if iszero(Q(x))]
+        xs = [regular_samples(rng, F, Q, 8); roots]
+        ys = [rational_eval(P, Q, x) for x in xs]           # 0 at the poles
+        isempty(roots) || @test rational_solve(xs, ys, d, 2, 2; poles = :none) === nothing
+        for poles in (:clear, :ransac)
+            h = rational_solve(xs, ys, d, 2, 2; poles, rng)
+            @test h !== nothing && h.certified && (h.P, h.Q) == (P, Q)
+        end
+    end
+end
+
+@testset "R9: rational_srm_solve over the divisor lattice ($(F))" for F in (nim_field(6), GF256, nim_field(12))
+    n = degree(F)
+    for d in divs(n), (r1, r2) in ((1, 1), (2, 2)), _ in 1:3
+        P, Q = random_rational(rng, F, d, r1, r2)
+        # the smallest class containing the target: the field generated by its coefficients
+        d0 = minimum(e for e in divs(n) if all(c -> frobenius(c, e) == c, [coefficients(P); coefficients(Q)]))
+        # m > r1 + 2 r2 distinct samples certify in every class (orbit mass ≥ m), so a certified
+        # answer at the first class d' is the target (both lie in the class lcm(d', d0))
+        xs = regular_samples(rng, F, Q, r1 + 2 * r2 + 1)
+        allunique(xs) || continue
+        ys = [rational_eval(P, Q, x) for x in xs]
+        for poles in (:none, :clear, :ransac)
+            dd, Ph, Qh = rational_srm_solve(xs, ys, r1, r2; poles, rng)
+            @test dd == d0 && (Ph, Qh) == (P, Q)
+        end
+        # and it predicts held-out points
+        xt = random_over(rng, F, n, 50)
+        _, Ph, Qh = rational_srm_solve(xs, ys, r1, r2; rng)
+        @test all(x -> rational_eval(Ph, Qh, x) == rational_eval(P, Q, x), xt)
+    end
+    xs = random_over(rng, F, n, 6)                         # a target outside every class (1, 1)
+    ys = [x^3 + one(F) for x in xs]
+    allunique(xs) && @test rational_srm_solve(xs, ys, 1, 1)[1] == 0
+end
+
+@testset "R9: GF2_16, d = 4 and 8" begin
+    for d in (4, 8)
+        P, Q = random_rational(rng, GF2_16, d, 2, 2)
+        xs = regular_samples(rng, GF2_16, Q, 4)            # orbit mass 16 (d = 4) or 8 (d = 8) > 6
+        ys = [rational_eval(P, Q, x) for x in xs]
+        @test orbit_mass(xs, d) == 4 * (16 ÷ d)
+        for poles in (:none, :clear, :ransac)
+            h = rational_solve(xs, ys, d, 2, 2; poles, rng)
+            @test h !== nothing && h.certified && (h.P, h.Q) == (P, Q)
+        end
+    end
+end
+
+@testset "R9: type stability" begin
+    P, Q = random_rational(rng, GF256, 4, 1, 1)
+    xs = regular_samples(rng, GF256, Q, 3)
+    ys = [rational_eval(P, Q, x) for x in xs]
+    @test_opt orbit_mass(xs, 4)
+    @test_opt target_modules = (RationalDecoding,) canonical(P, Q)
+    @test_opt target_modules = (RationalDecoding,) rational_eval(P, Q, xs[1])
 end
