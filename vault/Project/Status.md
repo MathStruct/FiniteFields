@@ -4,8 +4,8 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R10), on **`dev-danielb`**. Integrated R11 from `ba506dc`. R10 is local.
-`plan/agents-handoff` is merged into it and no longer used.
+**Last updated:** 2026-12-18, on **`dev-danielb`**. R10 and the Julia documentation were merged
+into `main` at `bc64476` after Full CI passed.
 
 ## Stage
 
@@ -37,13 +37,14 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- [[Backlog]] is the index for the section notes in `vault/Project/Backlog/`.
 - Quartz builds include the Julia Markdown files under `/julia/`, linked from the home page.
   The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
 - **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
   See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
   all 220 setup A targets. Structured depth two gave 22/110 exact, rising to 106/110 with
   the inner-zero prediction rule. Generic depth two gave 0/110. ES used 1024 offspring per fit.
-  R9 and R11 review fixes are in [[Backlog]]. Independent reviewers were quota-limited.
+  R9 and R11 review fixes are in [[Backlog - R10 review triage]]. Independent reviewers were quota-limited.
 - **R11 — the $(1 + \lambda)$ evolution-strategy baseline** (2026-12-17, on `dev-danielb`;
   maintainer: "Do R11 then!"). `research/finite_learning/EvolutionSearch.jl`: the one-layer model
   $f(x) = \mathrm{act}(Ax + b)$ over the $n(n+1)$ parameter bits, the activations `inv_act` and
@@ -419,7 +420,7 @@ Before that: J9 (smallest field of a nimber), FF-P2 (`CLMulMatMul` for matrix ×
 product and vectors at GF(2^64)/GF(2^128).
 Earlier: J8b cache blocking (measured, not adopted), J8b packing by bit-matrix transposes, J2b,
 J8e and J8d, J8c, J8, J2a, nimber GF(2) … GF(2^128), ADR-0004, `AGENTS.md`, CI, the move to
-MathStruct. Details in git and the Backlog's *Done*.
+MathStruct. Details in git and [[Backlog - Done|Done]].
 
 ## Next
 
@@ -532,6 +533,6 @@ every element.
 
 ## Planned follow-up
 
-R13 in [[Backlog]] records the active learning experiment requested on 2026-12-17.
+R13 in [[Backlog - Research|the research backlog]] records the active learning experiment requested on 2026-12-17.
 It follows R10 setup A and tests whether choosing queries helps recover both the function
 and its smallest coefficient subfield. Implementation awaits approval.
