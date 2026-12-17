@@ -173,6 +173,16 @@ files and the note section become `r7_*` / "Results of R7" instead.
   $L_{\text{data}}(f) + \alpha \sum_i w_H(\phi_E(Ax_i + b))$ ($\alpha$ the regularisation weight,
   kept notationally distinct from the offspring count $\lambda$). The control for R10: does the
   graded distance of R7 actually help a search that has no algebraic solver? Needs J13.
+  **Done 2026-12-17** ([[Subfield-guided learning]], "Results of R11"; `EvolutionSearch.jl`,
+  `test_r6.jl`, `r11_experiment.jl`, `results/r11_summary.md`, `results/r11_rates.csv`). The ES is
+  $(1 + \lambda)$, $\lambda = 16$, per-bit rate $1/(n(n+1))$, neutral acceptance, with uniform
+  random search on the same budget as control; both activations (inversion and the R8 gate) and
+  both target kinds (generic and structured layers). Answers: the `minimal_degree` fitness fails in
+  272 of 272 runs (its global minimum is a constant network, tested); the syndrome regulariser does
+  **not** help ($\alpha = 0.1$: 11 and 31 successes against 9 and 34 unregularised, also with
+  structured targets) and $\alpha = 1$ destroys the search (1 of 136); what decides success is the
+  activation's algebraic degree, not the fitness (gate 32–34 of 136, inversion 9–20); nothing is
+  solved at $n \ge 8$ within $2 \cdot 10^5$ evaluations.
 - **R12 — The two notes after this round.** In [[Subfield-guided learning]]: replace the
   Galois-orbit conjecture with the sharper obstruction (Frobenius acts transitively only within one
   minimal polynomial, leaving $\sim 2^n/n$ orbits, while the actual theorem is that

@@ -1,0 +1,121 @@
+field,n,d,activation,target,learner,trials,solved,median_evals,median_gens,mean_final_error,generalised
+"GF16",4,2,inversion,generic,"ES, mismatch loss",16,8,37968,2373,0.164,8
+"GF16",4,2,inversion,generic,"ES, Hamming loss",16,5,1584,99,0.294,5
+"GF16",4,2,inversion,generic,"ES, Hamming + 0.1 · syndrome",16,6,41752,2610,0.331,6
+"GF16",4,2,inversion,generic,"ES, Hamming + 1.0 · syndrome",16,4,146240,9140,0.521,4
+"GF16",4,2,inversion,generic,"ES, degree fitness (data-free)",16,0,-,-,0.911,0
+"GF16",4,2,inversion,generic,"random search, Hamming loss",16,7,112977,-,0.185,7
+"GF16",4,2,inversion,structured,"ES, mismatch loss",16,10,30984,1936,0.146,10
+"GF16",4,2,inversion,structured,"ES, Hamming loss",16,4,90296,5644,0.281,4
+"GF16",4,2,inversion,structured,"ES, Hamming + 0.1 · syndrome",16,5,3568,223,0.273,5
+"GF16",4,2,inversion,structured,"ES, Hamming + 1.0 · syndrome",16,5,22624,1414,0.409,5
+"GF16",4,2,inversion,structured,"ES, degree fitness (data-free)",16,0,-,-,0.943,0
+"GF16",4,2,inversion,structured,"random search, Hamming loss",16,5,140092,-,0.221,5
+"GF16",4,2,gate,generic,"ES, mismatch loss",16,15,4496,281,0.021,15
+"GF16",4,2,gate,generic,"ES, Hamming loss",16,14,3520,220,0.039,14
+"GF16",4,2,gate,generic,"ES, Hamming + 0.1 · syndrome",16,14,12248,766,0.026,13
+"GF16",4,2,gate,generic,"ES, Hamming + 1.0 · syndrome",16,1,320,20,0.245,1
+"GF16",4,2,gate,generic,"ES, degree fitness (data-free)",16,0,-,-,0.872,0
+"GF16",4,2,gate,generic,"random search, Hamming loss",16,16,20913,-,0.000,16
+"GF16",4,2,gate,structured,"ES, mismatch loss",16,15,6288,393,0.021,14
+"GF16",4,2,gate,structured,"ES, Hamming loss",16,14,8072,504,0.023,14
+"GF16",4,2,gate,structured,"ES, Hamming + 0.1 · syndrome",16,15,8736,546,0.010,15
+"GF16",4,2,gate,structured,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.255,0
+"GF16",4,2,gate,structured,"ES, degree fitness (data-free)",16,0,-,-,0.849,0
+"GF16",4,2,gate,structured,"random search, Hamming loss",16,16,30213,-,0.000,16
+"Nim{6, UInt8}",6,2,inversion,generic,"ES, mismatch loss",16,0,-,-,0.510,0
+"Nim{6, UInt8}",6,2,inversion,generic,"ES, Hamming loss",16,0,-,-,0.760,0
+"Nim{6, UInt8}",6,2,inversion,generic,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.867,0
+"Nim{6, UInt8}",6,2,inversion,generic,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.854,0
+"Nim{6, UInt8}",6,2,inversion,generic,"ES, degree fitness (data-free)",16,0,-,-,0.977,0
+"Nim{6, UInt8}",6,2,inversion,generic,"random search, Hamming loss",16,0,-,-,0.768,0
+"Nim{6, UInt8}",6,2,inversion,structured,"ES, mismatch loss",16,1,119632,7477,0.427,1
+"Nim{6, UInt8}",6,2,inversion,structured,"ES, Hamming loss",16,0,-,-,0.828,0
+"Nim{6, UInt8}",6,2,inversion,structured,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.812,0
+"Nim{6, UInt8}",6,2,inversion,structured,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.875,0
+"Nim{6, UInt8}",6,2,inversion,structured,"ES, degree fitness (data-free)",16,0,-,-,0.987,0
+"Nim{6, UInt8}",6,2,inversion,structured,"random search, Hamming loss",16,0,-,-,0.828,0
+"Nim{6, UInt8}",6,2,gate,generic,"ES, mismatch loss",16,1,119232,7452,0.331,1
+"Nim{6, UInt8}",6,2,gate,generic,"ES, Hamming loss",16,2,107040,6690,0.312,2
+"Nim{6, UInt8}",6,2,gate,generic,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.372,0
+"Nim{6, UInt8}",6,2,gate,generic,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.549,0
+"Nim{6, UInt8}",6,2,gate,generic,"ES, degree fitness (data-free)",16,0,-,-,0.859,0
+"Nim{6, UInt8}",6,2,gate,generic,"random search, Hamming loss",16,0,-,-,0.568,0
+"Nim{6, UInt8}",6,2,gate,structured,"ES, mismatch loss",16,1,102000,6375,0.336,1
+"Nim{6, UInt8}",6,2,gate,structured,"ES, Hamming loss",16,3,40128,2508,0.292,3
+"Nim{6, UInt8}",6,2,gate,structured,"ES, Hamming + 0.1 · syndrome",16,1,102528,6408,0.331,1
+"Nim{6, UInt8}",6,2,gate,structured,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.542,0
+"Nim{6, UInt8}",6,2,gate,structured,"ES, degree fitness (data-free)",16,0,-,-,0.854,0
+"Nim{6, UInt8}",6,2,gate,structured,"random search, Hamming loss",16,0,-,-,0.565,0
+"Nim{6, UInt8}",6,3,inversion,generic,"ES, mismatch loss",16,1,79472,4967,0.411,1
+"Nim{6, UInt8}",6,3,inversion,generic,"ES, Hamming loss",16,0,-,-,0.862,0
+"Nim{6, UInt8}",6,3,inversion,generic,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.844,0
+"Nim{6, UInt8}",6,3,inversion,generic,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.945,0
+"Nim{6, UInt8}",6,3,inversion,generic,"ES, degree fitness (data-free)",16,0,-,-,0.990,0
+"Nim{6, UInt8}",6,3,inversion,generic,"random search, Hamming loss",16,0,-,-,0.828,0
+"Nim{6, UInt8}",6,3,inversion,structured,"ES, mismatch loss",16,0,-,-,0.490,0
+"Nim{6, UInt8}",6,3,inversion,structured,"ES, Hamming loss",16,0,-,-,0.846,0
+"Nim{6, UInt8}",6,3,inversion,structured,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.849,0
+"Nim{6, UInt8}",6,3,inversion,structured,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.904,0
+"Nim{6, UInt8}",6,3,inversion,structured,"ES, degree fitness (data-free)",16,0,-,-,0.982,0
+"Nim{6, UInt8}",6,3,inversion,structured,"random search, Hamming loss",16,0,-,-,0.789,0
+"Nim{6, UInt8}",6,3,gate,generic,"ES, mismatch loss",16,0,-,-,0.430,0
+"Nim{6, UInt8}",6,3,gate,generic,"ES, Hamming loss",16,1,6608,413,0.378,1
+"Nim{6, UInt8}",6,3,gate,generic,"ES, Hamming + 0.1 · syndrome",16,0,-,-,0.422,0
+"Nim{6, UInt8}",6,3,gate,generic,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.680,0
+"Nim{6, UInt8}",6,3,gate,generic,"ES, degree fitness (data-free)",16,0,-,-,0.888,0
+"Nim{6, UInt8}",6,3,gate,generic,"random search, Hamming loss",16,0,-,-,0.628,0
+"Nim{6, UInt8}",6,3,gate,structured,"ES, mismatch loss",16,0,-,-,0.372,0
+"Nim{6, UInt8}",6,3,gate,structured,"ES, Hamming loss",16,0,-,-,0.370,0
+"Nim{6, UInt8}",6,3,gate,structured,"ES, Hamming + 0.1 · syndrome",16,1,180256,11266,0.404,1
+"Nim{6, UInt8}",6,3,gate,structured,"ES, Hamming + 1.0 · syndrome",16,0,-,-,0.674,0
+"Nim{6, UInt8}",6,3,gate,structured,"ES, degree fitness (data-free)",16,0,-,-,0.901,0
+"Nim{6, UInt8}",6,3,gate,structured,"random search, Hamming loss",16,0,-,-,0.672,0
+"GF256",8,4,inversion,generic,"ES, mismatch loss",12,0,-,-,0.635,0
+"GF256",8,4,inversion,generic,"ES, Hamming loss",12,0,-,-,0.986,0
+"GF256",8,4,inversion,generic,"ES, Hamming + 0.1 · syndrome",12,0,-,-,0.962,0
+"GF256",8,4,inversion,generic,"ES, Hamming + 1.0 · syndrome",12,0,-,-,0.962,0
+"GF256",8,4,inversion,generic,"ES, degree fitness (data-free)",12,0,-,-,0.990,0
+"GF256",8,4,inversion,generic,"random search, Hamming loss",12,0,-,-,0.962,0
+"GF256",8,4,inversion,structured,"ES, mismatch loss",12,0,-,-,0.684,0
+"GF256",8,4,inversion,structured,"ES, Hamming loss",12,0,-,-,0.948,0
+"GF256",8,4,inversion,structured,"ES, Hamming + 0.1 · syndrome",12,0,-,-,0.969,0
+"GF256",8,4,inversion,structured,"ES, Hamming + 1.0 · syndrome",12,0,-,-,0.951,0
+"GF256",8,4,inversion,structured,"ES, degree fitness (data-free)",12,0,-,-,0.986,0
+"GF256",8,4,inversion,structured,"random search, Hamming loss",12,0,-,-,0.941,0
+"GF256",8,4,gate,generic,"ES, mismatch loss",12,0,-,-,0.559,0
+"GF256",8,4,gate,generic,"ES, Hamming loss",12,0,-,-,0.663,0
+"GF256",8,4,gate,generic,"ES, Hamming + 0.1 · syndrome",12,0,-,-,0.698,0
+"GF256",8,4,gate,generic,"ES, Hamming + 1.0 · syndrome",12,0,-,-,0.747,0
+"GF256",8,4,gate,generic,"ES, degree fitness (data-free)",12,0,-,-,0.965,0
+"GF256",8,4,gate,generic,"random search, Hamming loss",12,0,-,-,0.882,0
+"GF256",8,4,gate,structured,"ES, mismatch loss",12,0,-,-,0.562,0
+"GF256",8,4,gate,structured,"ES, Hamming loss",12,0,-,-,0.601,0
+"GF256",8,4,gate,structured,"ES, Hamming + 0.1 · syndrome",12,0,-,-,0.642,0
+"GF256",8,4,gate,structured,"ES, Hamming + 1.0 · syndrome",12,0,-,-,0.795,0
+"GF256",8,4,gate,structured,"ES, degree fitness (data-free)",12,0,-,-,0.955,0
+"GF256",8,4,gate,structured,"random search, Hamming loss",12,0,-,-,0.899,0
+"Nim{12, UInt16}",12,6,inversion,generic,"ES, mismatch loss",8,0,-,-,0.797,0
+"Nim{12, UInt16}",12,6,inversion,generic,"ES, Hamming loss",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,generic,"ES, Hamming + 0.1 · syndrome",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,generic,"ES, Hamming + 1.0 · syndrome",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,generic,"ES, degree fitness (data-free)",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,generic,"random search, Hamming loss",8,0,-,-,0.995,0
+"Nim{12, UInt16}",12,6,inversion,structured,"ES, mismatch loss",8,0,-,-,0.818,0
+"Nim{12, UInt16}",12,6,inversion,structured,"ES, Hamming loss",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,structured,"ES, Hamming + 0.1 · syndrome",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,structured,"ES, Hamming + 1.0 · syndrome",8,0,-,-,0.995,0
+"Nim{12, UInt16}",12,6,inversion,structured,"ES, degree fitness (data-free)",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,inversion,structured,"random search, Hamming loss",8,0,-,-,0.990,0
+"Nim{12, UInt16}",12,6,gate,generic,"ES, mismatch loss",8,0,-,-,0.740,0
+"Nim{12, UInt16}",12,6,gate,generic,"ES, Hamming loss",8,0,-,-,0.922,0
+"Nim{12, UInt16}",12,6,gate,generic,"ES, Hamming + 0.1 · syndrome",8,0,-,-,0.922,0
+"Nim{12, UInt16}",12,6,gate,generic,"ES, Hamming + 1.0 · syndrome",8,0,-,-,0.927,0
+"Nim{12, UInt16}",12,6,gate,generic,"ES, degree fitness (data-free)",8,0,-,-,1.000,0
+"Nim{12, UInt16}",12,6,gate,generic,"random search, Hamming loss",8,0,-,-,0.984,0
+"Nim{12, UInt16}",12,6,gate,structured,"ES, mismatch loss",8,0,-,-,0.760,0
+"Nim{12, UInt16}",12,6,gate,structured,"ES, Hamming loss",8,0,-,-,0.885,0
+"Nim{12, UInt16}",12,6,gate,structured,"ES, Hamming + 0.1 · syndrome",8,0,-,-,0.891,0
+"Nim{12, UInt16}",12,6,gate,structured,"ES, Hamming + 1.0 · syndrome",8,0,-,-,0.958,0
+"Nim{12, UInt16}",12,6,gate,structured,"ES, degree fitness (data-free)",8,0,-,-,0.995,0
+"Nim{12, UInt16}",12,6,gate,structured,"random search, Hamming loss",8,0,-,-,0.990,0

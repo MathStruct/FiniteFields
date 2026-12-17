@@ -11,8 +11,10 @@ using .ControlledDegree
 include(joinpath(@__DIR__, "FiniteLearning.jl"))
 include(joinpath(@__DIR__, "SubfieldLattice.jl"))
 include(joinpath(@__DIR__, "RationalDecoding.jl"))
+include(joinpath(@__DIR__, "EvolutionSearch.jl"))
 using .SubfieldLattice: subfield_basis, random_over
 using .RationalDecoding
+using .EvolutionSearch
 
 const rng = Xoshiro(7)
 divs(n) = [d for d in 1:n if n % d == 0]
@@ -394,4 +396,170 @@ end
     @test_opt orbit_mass(xs, 4)
     @test_opt target_modules = (RationalDecoding,) canonical(P, Q)
     @test_opt target_modules = (RationalDecoding,) rational_eval(P, Q, xs[1])
+end
+
+# ------------------------------------------------------------------ R11: the (1 + λ) ES baseline
+
+const R11_FIELDS = (nim_field(6), GF256)
+
+@testset "R11: mutation of the layer parameters ($(T), n = $(n))" for (T, n) in ((UInt8, 6), (UInt8, 8), (UInt16, 12))
+    A = random_bitaffine(rng, T, n)
+    mask = n == 8 * sizeof(T) ? typemax(T) : (T(1) << n) - T(1)
+    B = mutate(rng, A, 0.0)
+    @test B.cols == A.cols && B.b == A.b                    # rate 0: the parent
+    C = mutate(rng, A, 1.0)
+    @test C.cols == [c ⊻ mask for c in A.cols] && C.b == A.b ⊻ mask
+    # every offspring stays inside the n-bit mask, and the parent is untouched
+    cols0, b0 = copy(A.cols), A.b
+    for _ in 1:50
+        D = mutate(rng, A, 0.3)
+        @test all(c -> c & ~mask == 0, D.cols) && D.b & ~mask == 0
+        @test length(D.cols) == n
+    end
+    @test A.cols == cols0 && A.b == b0
+    # the expected number of flipped bits is rate · n(n + 1)
+    flips = [sum(count_ones(c ⊻ d) for (c, d) in zip(A.cols, D.cols)) + count_ones(A.b ⊻ D.b)
+             for D in (mutate(rng, A, 0.2) for _ in 1:400)]
+    @test abs(sum(flips) / length(flips) - 0.2 * n * (n + 1)) < 0.1 * n * (n + 1)
+    @test default_rate(n) == 1 / (n * (n + 1))
+end
+
+@testset "R11: the losses ($(F), $(aname))" for F in R11_FIELDS,
+                                                (aname, act) in (("inversion", inv_act),
+                                                                 ("gate", gate_act(SubfieldSplitting(F, degree(F) ÷ 2))))
+    n = degree(F)
+    T = storage_type(F)
+    xs = random_over(rng, F, n, 24)
+    for _ in 1:5
+        A = random_bitaffine(rng, T, n)
+        ys = layer_map(act, A).(xs)
+        @test mismatch_loss(act, A, xs, ys) == 0 && hamming_loss(act, A, xs, ys) == 0
+        B = mutate(rng, A, 0.3)
+        mm, hw = mismatch_loss(act, B, xs, ys), hamming_loss(act, B, xs, ys)
+        @test 0 <= mm <= length(xs)
+        @test mm <= hw <= n * mm                            # ≥ 1 and ≤ n wrong bits per mismatch
+        @test (mm == 0) == (hw == 0)
+    end
+end
+
+@testset "R11: the syndrome penalty ($(F), d = $(d))" for (F, d) in ((nim_field(6), 2), (GF256, 4), (nim_field(12), 6))
+    n = degree(F)
+    T = storage_type(F)
+    xs = random_over(rng, F, n, 16)
+    A = random_bitaffine(rng, T, n)
+    @test syndrome_penalty(A, xs, d) == sum(syndrome_weight(A(x), d) for x in xs)
+    @test syndrome_penalty(A, xs, n) == 0                   # φ_n ≡ 0
+    # a layer whose columns and shift lie in GF(2^d): the pre-activations do too, penalty 0
+    E = [bits(e) for e in subfield_members(F, d)]
+    AE = BitAffine(T[rand(rng, E) for _ in 1:n], rand(rng, E))
+    @test syndrome_penalty(AE, xs, d) == 0
+    @test all(x -> iszero(frobenius_syndrome(AE(x), d)), xs)
+end
+
+@testset "R11: the degree fitness is minimised by a constant network ($(F))" for F in R11_FIELDS
+    n = degree(F)
+    T = storage_type(F)
+    xs = field_elements(F)
+    const_one = BitAffine(zeros(T, n), one(T))              # A(x) = 1 for all x, σ(1) = 1 ∈ GF(2)
+    @test degree_loss(inv_act, const_one, xs) == length(xs)  # minimal_degree ≡ 1, the global minimum
+    @test all(A -> degree_loss(inv_act, A, xs) >= length(xs),
+              (random_bitaffine(rng, T, n) for _ in 1:10))
+    # and it is data-free: it does not see the labels at all
+    A = random_bitaffine(rng, T, n)
+    @test degree_loss(inv_act, A, xs) == sum(minimal_degree(inv_act(A(x))) for x in xs)
+    @test mismatch_loss(inv_act, const_one, xs, layer_map(inv_act, A).(xs)) > 0   # fits no non-constant target
+end
+
+@testset "R11: make_fitness ($(F))" for F in R11_FIELDS
+    n = degree(F)
+    T = storage_type(F)
+    d = n ÷ 2
+    xs = random_over(rng, F, n, 16)
+    A = random_bitaffine(rng, T, n)
+    ys = layer_map(inv_act, A).(xs)
+    @test make_fitness(:mismatch, inv_act, xs, ys)(A) == 0.0
+    @test make_fitness(:hamming, inv_act, xs, ys)(A) == 0.0
+    @test make_fitness(:degree, inv_act, xs, ys)(A) == degree_loss(inv_act, A, xs)
+    f = make_fitness(:hamming, inv_act, xs, ys; d, alpha = 0.5)
+    @test f(A) == 0.5 * syndrome_penalty(A, xs, d)          # the data part vanishes at the target
+    @test make_fitness(:hamming, inv_act, xs, ys; d, alpha = 0.0)(A) == 0.0
+    @test_throws ArgumentError make_fitness(:nonsense, inv_act, xs, ys)
+    @test_throws ArgumentError make_fitness(:hamming, inv_act, xs, ys; alpha = 1.0)   # needs d
+    @test_throws ArgumentError make_fitness(:hamming, inv_act, xs, ys; d = n - 1, alpha = 1.0)
+end
+
+@testset "R11: es_search invariants ($(F), accept = $(accept))" for F in R11_FIELDS, accept in (:strict, :neutral)
+    n = degree(F)
+    T = storage_type(F)
+    xs = random_over(rng, F, n, 12)
+    A = random_bitaffine(rng, T, n)
+    ys = layer_map(inv_act, A).(xs)
+    fit = make_fitness(:hamming, inv_act, xs, ys)
+    solved(B) = mismatch_loss(inv_act, B, xs, ys) == 0
+    r = es_search(rng, fit, A; solved, lambda = 4, max_evals = 100, accept)
+    @test r.solved && r.evals == 0 && r.gens == 0 && r.fitness == 0.0   # started at the target
+    @test r.best.cols == A.cols && r.best.b == A.b
+    r = es_search(rng, fit, random_bitaffine(rng, T, n); solved, lambda = 4, max_evals = 40, accept)
+    @test r.evals <= 40 + 4 && r.gens <= 11                 # the budget is checked per generation
+    @test r.fitness == fit(r.best) && r.fitness <= fit(r.init)
+    @test r.solved == solved(r.best)
+    @test length(r.trace) == r.gens + 1 && all(<=(0), diff(r.trace))    # non-increasing
+    @test_throws ArgumentError es_search(rng, fit, A; solved, lambda = 0)
+    @test_throws ArgumentError es_search(rng, fit, A; solved, accept = :nonsense)
+end
+
+# The gate landscape at n = 4 is searchable (R11's measurements: 8/8 at 24 samples); inversion at
+# n = 6 is not, which is the result, not a flaw of the test.
+@testset "R11: es_search recovers a gate layer (nim_field(4))" begin
+    F = nim_field(4)
+    n = degree(F)
+    act = gate_act(SubfieldSplitting(F, 2))
+    hits = 0
+    for _ in 1:3
+        A = random_bitaffine(rng, UInt8, n)
+        xs = random_over(rng, F, n, 24)
+        ys = layer_map(act, A).(xs)
+        solved(B) = mismatch_loss(act, B, xs, ys) == 0
+        r = es_search(rng, make_fitness(:hamming, act, xs, ys), random_bitaffine(rng, UInt8, n);
+                      solved, lambda = 16, max_evals = 200_000)
+        r.solved || continue
+        hits += 1
+        @test mismatch_loss(act, r.best, xs, ys) == 0
+    end
+    @test hits >= 2                                          # the Hamming loss gives the search a slope
+end
+
+@testset "R11: random_search control (nim_field(4))" begin
+    F = nim_field(4)
+    xs = random_over(rng, F, 4, 16)
+    A = random_bitaffine(rng, UInt8, 4)
+    ys = layer_map(inv_act, A).(xs)
+    fit = make_fitness(:hamming, inv_act, xs, ys)
+    solved(B) = mismatch_loss(inv_act, B, xs, ys) == 0
+    r = random_search(rng, fit, UInt8, 4; solved, max_evals = 500)
+    @test r.evals <= 500 && r.fitness == fit(r.best) && r.solved == solved(r.best)
+end
+
+# A structured layer is x ↦ a x + b with a ∈ E^×, b ∈ E: it maps E into E, and since
+# φ_d(a x) = a φ_d(x) for a ∈ E its pre-activations have syndrome weight 0 exactly on E.
+@testset "R11: structured layers ($(F), d = $(d))" for (F, d) in ((nim_field(6), 2), (GF256, 4), (nim_field(12), 6))
+    E = subfield_members(F, d)
+    for _ in 1:5
+        A = random_structured_layer(rng, F, d)
+        @test syndrome_penalty(A, E, d) == 0
+        @test all(x -> A(x) in E, E)
+        @test all(x -> iszero(frobenius_syndrome(A(x), d)) == (x in E), field_elements(F))
+    end
+    @test_throws ArgumentError random_structured_layer(rng, F, degree(F) - 1)
+end
+
+@testset "R11: type stability" begin
+    F = GF256
+    xs = random_over(rng, F, 8, 8)
+    A = random_bitaffine(rng, UInt8, 8)
+    ys = layer_map(inv_act, A).(xs)
+    @test_opt target_modules = (EvolutionSearch,) mismatch_loss(inv_act, A, xs, ys)
+    @test_opt target_modules = (EvolutionSearch,) hamming_loss(inv_act, A, xs, ys)
+    @test_opt target_modules = (EvolutionSearch,) syndrome_penalty(A, xs, 4)
+    @test_opt target_modules = (EvolutionSearch,) mutate(rng, A, 0.1)
 end

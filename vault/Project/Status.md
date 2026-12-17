@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R9), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (R11), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9, R11. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
@@ -35,10 +35,31 @@ AES/GHASH isomorphisms, approved at low priority, **R4** (2026-12-15: "Approve R
 and R6** (2026-12-15: "Build all of these!", after the dynamic-degree ADR was accepted, then
 numbered 0006, now [[ADR-0007 A dynamic-degree element type for On2]]), and the
 **subfield-geometry round J12–J16, R7–R12** (2026-12-17: "The round J12–J16 and R7–R12 is
-approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"; R9 2026-12-17: "Start R9"). Ask before
+approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17: "Start J14"; J15 2026-12-17: "Start J15"; J16 2026-12-17: "start J16"; R7 2026-12-17: "Start R7"; R8 2026-12-17: "Start R8"; R9 2026-12-17: "Start R9"; R11 2026-12-17: "Do R11 then!"). Ask before
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R11 — the $(1 + \lambda)$ evolution-strategy baseline** (2026-12-17, on `dev-danielb`;
+  maintainer: "Do R11 then!"). `research/finite_learning/EvolutionSearch.jl`: the one-layer model
+  $f(x) = \mathrm{act}(Ax + b)$ over the $n(n+1)$ parameter bits, the activations `inv_act` and
+  `gate_act` (R8's transverse gate), the losses `mismatch_loss`, `hamming_loss`, `degree_loss`
+  (data-free, the obstruction's fitness) and `syndrome_penalty` (R7), combined by `make_fitness`
+  ($L_{\text{data}} + \alpha \sum_i w_H(\varphi_d(Ax_i + b))$), the operator `mutate` (per-bit
+  flips), `es_search` ($(1 + \lambda)$ ES, `accept = :neutral` or `:strict`), the control
+  `random_search`, and `random_structured_layer` ($x \mapsto ax + b$ over $E$). Tests in
+  `test_r6.jl` (R11 part), driver `r11_experiment.jl` (164 s, 1632 runs), results
+  `results/r11_summary.md` and `results/r11_rates.csv`, written up in
+  [[Subfield-guided learning]], "Results of R11". Found: the `minimal_degree` fitness fails in all
+  272 runs and is minimised by a constant network; the syndrome regulariser gives no gain at
+  $\alpha = 0.1$ (11 and 31 successes against 9 and 34) and ruins the search at $\alpha = 1$
+  (1 of 136), structured targets included; success is decided by the activation's algebraic degree
+  (gate 32–34 of 136 against inversion 9–20), which the landscape table explains (one wrong
+  parameter bit costs inversion 54 % of the random-layer loss at $n = 12$, the gate 11 %); the step
+  loss beat the graded Hamming loss for inversion (20 against 9); nothing was solved at $n \ge 8$
+  within $2 \cdot 10^5$ evaluations, so the ES is not competitive with R9's solver.
+  **Not checked:** CI (`research/` has no CI job); other mutation operators, restarts, crossover,
+  adaptive rates; reverse derivative ascent on this parametrisation; depth $\ge 2$; $\alpha$
+  between 0.1 and 1; Conway fields and `DynNim`.
 - **R9 — rational decoding over the divisor lattice** (2026-12-17, on `dev-danielb`; maintainer:
   "Start R9"). `research/finite_learning/RationalDecoding.jl`: `cleared_solve` (the system
   $y\,Q(x) + P(x) = 0$ over the rank basis of $\mathbb{F}_{2^d}$, scaling fixed by $q_J = 1$ for
@@ -411,10 +432,10 @@ Euclid, bulk inversion (Montgomery's trick).
 "The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
 `frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
 `transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled); **R9 is done**
-(`RationalDecoding.jl`, certified rational decoding with three pole modes). Next, in
-order: **R11** (a $(1+\lambda)$ ES baseline, syndrome-regularised vs. `minimal_degree`),
-**R10** (the experiment: `r6_experiment.jl`, `results/r6_rates.csv`, `results/r6_summary.md`) and
-**R12** (the two notes). Constraint from the maintainer: **no new Python**,
+(`RationalDecoding.jl`, certified rational decoding with three pole modes); **R11 is done**
+(`EvolutionSearch.jl`: the ES learns nothing above $n = 6$, the degree fitness nothing at all, the
+syndrome regulariser does not help). Next, in order: **R10** (the experiment, which can now use
+`rational_srm_solve` of R9 and `es_search` of R11 as its two ends) and **R12** (the two notes). Constraint from the maintainer: **no new Python**,
 `research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
 `research/finite_learning/test_r6.jl`. **Still open for the maintainer** (needed by R10): the round
 is called "R6" in the request, but R6 is the Lean difference-category item (done); the rows are
