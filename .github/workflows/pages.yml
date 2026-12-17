@@ -6,6 +6,7 @@ on:
     paths:
       - "vault/**"
       - "site/**"
+      - "julia/**/*.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

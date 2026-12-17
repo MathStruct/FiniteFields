@@ -37,6 +37,8 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- Quartz builds include the Julia Markdown files under `/julia/`, linked from the home page.
+  The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
 - **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
   See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
   all 220 setup A targets. Structured depth two gave 22/110 exact, rising to 106/110 with

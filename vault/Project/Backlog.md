@@ -319,6 +319,9 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- Quartz publishes the package README and implementation notes under `/julia/`. Julia Markdown
+  edits trigger the Pages workflow on `main`.
+
 - **J16 — Univariate polynomials over a binary field** (approved and done 2026-12-17): exported
   `FieldPoly{F}` (dense, trimmed coefficients lowest first, over any `BinaryFieldElement`),
   `coefficients`, `leading_coefficient`, `monic`, with methods of `degree` (`-1` for zero), `+`,
