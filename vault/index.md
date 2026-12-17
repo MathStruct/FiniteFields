@@ -6,6 +6,7 @@ Project notes and specifications for finite-field mathematics in Julia and Lean 
 
 Start reading at [Start Here](Start%20Here.md):
 
+- [Julia documentation](julia/)
 - [Specifications](Specifications/)
 - [Project decisions](Project/Decisions/)
 - [Backlog](Project/Backlog.md)

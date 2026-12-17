@@ -177,6 +177,9 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
+- Quartz publishes the package README and implementation notes under `/julia/`. Julia Markdown
+  edits trigger the Pages workflow on `main`.
+
 - **J11 — `DynNim{W}`, a dynamic-degree element type for $\mathbf{On}_2$** (proposed by the
   maintainer, ADR-0007 accepted, approved and done 2026-12-15): one concrete type
   `(d::UInt16, r::NTuple{W, UInt64})` (24 bytes for `W = 2`); mixed degrees computed in the field

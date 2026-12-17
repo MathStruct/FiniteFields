@@ -15,4 +15,13 @@ if ! git -C "$QUARTZ_DIR" cat-file -e "$QUARTZ_REF^{commit}" 2>/dev/null; then
 fi
 git -C "$QUARTZ_DIR" checkout --detach "$QUARTZ_REF"
 
-exec bash "$QUARTZ_DIR/mathstruct/site.sh" "$SITE" "$ROOT/vault" "$@"
+# Stage both sets of notes in one Quartz content tree.
+CONTENT="$(mktemp -d)"
+trap 'rm -rf -- "$CONTENT"' EXIT
+cp -pR "$ROOT/vault/." "$CONTENT/"
+(
+  cd "$ROOT"
+  find julia -type f -name '*.md' -exec cp -p --parents -t "$CONTENT" -- {} +
+)
+
+bash "$QUARTZ_DIR/mathstruct/site.sh" "$SITE" "$CONTENT" "$@"

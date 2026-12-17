@@ -60,10 +60,13 @@ site/build.sh
 site/build.sh --serve
 ```
 
+The site includes the vault and Markdown files under `julia/`. Restart
+`site/build.sh --serve` to pick up source edits from either directory.
+
 The first build checks out the pinned Quartz revision into `site/.quartz/` and installs its
 locked npm dependencies. Generated files and the Quartz checkout are ignored by Git.
 
-On pushes to `main` that touch `vault/` or `site/`, the
+On pushes to `main` that touch `vault/`, `site/`, or Markdown files under `julia/`, the
 [publish workflow](.github/workflows/pages.yml) rebuilds the site and deploys it to the
 `gh-pages` branch.
 

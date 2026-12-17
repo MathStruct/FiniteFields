@@ -38,6 +38,9 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 
+- The Quartz site includes the Julia Markdown files under `/julia/`. The local build
+  rendered all 11 Julia pages on `main`. The serve command stages a snapshot at startup.
+
 - **`main` merged into `dev-danielb`** (2026-12-15, maintainer: "bring main into dev-danielb,
   resolve the conflicts … a consistent branch that has all the work"). The two had diverged:
   `dev-danielb` had J10/J1a work, the CI fix and R3 (2026-11-21/22); `main` had the
