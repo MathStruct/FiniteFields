@@ -4,7 +4,11 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R11), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9, R11. Earlier that day `main` (the
+**Last updated:** 2026-12-17 (R11), on branch **`dev-danielb`** (the working branch): J12–J16, R7, R8, R9, R11.
+R11's commit is also pushed to **`claude/r11-evolution-strategy-baseline`** (maintainer, 2026-12-17:
+"just push to a new branch!"), because the remote `claude/compassionate-dijkstra-7tnxo3` carries 12
+diverged commits of an earlier session (tip `6153440`, the R3 Lean proof) that are not in
+`dev-danielb`; `origin/dev-danielb` itself is one commit behind the local branch. Earlier that day `main` (the
 finite-learning work of PR #10: R4, R5, R6, J11) merged into it, so `dev-danielb` now has all the
 work of both branches. Before that: `dev-danielb` 2026-11-22, `main` 2026-12-15.
 `plan/agents-handoff` is merged into it and no longer used.
