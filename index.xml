@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>FiniteFields</title>
+      <link>https://mathstruct.org/FiniteFields</link>
+      <description>Last 10 notes on FiniteFields</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>Status</title>
+    <link>https://mathstruct.org/FiniteFields/Project/Status</link>
+    <guid>https://mathstruct.org/FiniteFields/Project/Status</guid>
+    <description><![CDATA[ overview Handoff for the next session: where the work stands, what is next, and what is open. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Backprop over finite fields</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Backprop-over-finite-fields</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Backprop-over-finite-fields</guid>
+    <description><![CDATA[ open-problem categorical characteristic-2 Research note (2026-12-15, revised the same day), asked by the maintainer. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Canonical extension of the nimbers</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Canonical-extension-of-the-nimbers</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Canonical-extension-of-the-nimbers</guid>
+    <description><![CDATA[ overview characteristic-2 categorical open-problem Research note (2026-11-21), asked by the maintainer: is there a canonical structure on all finite fields \mathbb{F}_{2^n} that extends the nimbers, with nesting and embeddings, but no arbitrary choices (no polynomial tables, no pseudo-random searche... ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Functions over a finite field form a Cartesian difference category</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Functions-over-a-finite-field-form-a-Cartesian-difference-category</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Functions-over-a-finite-field-form-a-Cartesian-difference-category</guid>
+    <description><![CDATA[ theorem categorical characteristic-2 comparison Theorem. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Learning as decoding</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Learning-as-decoding</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Learning-as-decoding</guid>
+    <description><![CDATA[ open-problem comparison characteristic-2 Research note (2026-12-15), asked by the maintainer: is there a realistic finite learning theory? Working answer: yes, and much of it exists under other names. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Rank encoding is order-preserving</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Rank-encoding-is-order-preserving</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Rank-encoding-is-order-preserving</guid>
+    <description><![CDATA[ theorem proof characteristic-2 Theorem. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Subfield-guided learning</title>
+    <link>https://mathstruct.org/FiniteFields/Research/Subfield-guided-learning</link>
+    <guid>https://mathstruct.org/FiniteFields/Research/Subfield-guided-learning</guid>
+    <description><![CDATA[ open-problem characteristic-2 Research note (2026-12-15, revised the same day), asked by the maintainer. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Prime field arithmetic</title>
+    <link>https://mathstruct.org/FiniteFields/Specifications/Prime-field-arithmetic</link>
+    <guid>https://mathstruct.org/FiniteFields/Specifications/Prime-field-arithmetic</guid>
+    <description><![CDATA[ Status: planned. Lean reuses mathlib’s field structure (smoke test only). ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>Start Here</title>
+    <link>https://mathstruct.org/FiniteFields/Start-Here</link>
+    <guid>https://mathstruct.org/FiniteFields/Start-Here</guid>
+    <description><![CDATA[ FiniteFields This vault is the project record for a finite-fields library with Julia implementations and Lean formalizations. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item><item>
+    <title>FiniteFields</title>
+    <link>https://mathstruct.org/FiniteFields/</link>
+    <guid>https://mathstruct.org/FiniteFields/</guid>
+    <description><![CDATA[ Project notes and specifications for finite-field mathematics in Julia and Lean 4. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 23:34:36 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
