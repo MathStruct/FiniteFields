@@ -4,8 +4,9 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-17 (R10), on **`dev-danielb`**. Integrated R11 from `ba506dc`. R10 is local.
-`plan/agents-handoff` is merged into it and no longer used.
+**Last updated:** 2026-12-17 (R14 protocol), on **`dev-danielb`**. The R14 backlog row and
+`research/finite_learning/r14_protocol.md` are drafted. Implementation is not approved; no driver,
+tests or results exist yet.
 
 ## Stage
 
@@ -37,6 +38,9 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R14 protocol drafted** (2026-12-17): implicit Artin-Schreier relation learning, both query
+  polarities, single-branch recovery and generative branch sampling. Backlog row and
+  `research/finite_learning/r14_protocol.md` only; no implementation or experiment run.
 - **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
   See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
   all 220 setup A targets. Structured depth two gave 22/110 exact, rising to 106/110 with
@@ -441,7 +445,7 @@ syndrome regulariser does not help). **R10 is done. R12 is next** (the two notes
 `research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
 `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames pending a naming decision.
 
-Not approved (need the maintainer's go): **J16b** (`FieldPoly` products through `MulBy` at large
+Not approved (need the maintainer's go): **R14** (implicit relation learning and branch sampling; protocol drafted); **J16b** (`FieldPoly` products through `MulBy` at large
 degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
