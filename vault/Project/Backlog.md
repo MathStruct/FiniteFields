@@ -50,7 +50,7 @@ comes first in every section.
 - **T1 — Snippet sync tool.** Takes a declaration name, asks Lean (against the pinned mathlib)
   for signature, docstring and module, and writes a `> [!mathlib]` callout between markers
   (`%% mathlib: Name %%` … `%% /mathlib %%`) with a link to the mathlib docs and an attribution line
-  (mathlib is Apache-2.0). Plain Markdown, so Obsidian and Quartz both render it; a re-run refreshes
+  (mathlib is Apache-2.0). Plain Markdown, so Obsidian and the site both render it; a re-run refreshes
   it; a renamed declaration fails loudly. The same tool syncs our own Lean and Julia snippets from
   anchors in the sources. Caveat: the hosted mathlib docs follow `master`, not our pin. A Quartz
   plugin would not render in Obsidian, hence the generator.
@@ -319,7 +319,7 @@ No `sorry` exists yet. Each row: file, declaration, note, date added.
 
 ## Done
 
-- Quartz publishes the package README and implementation notes under `/julia/`. Julia Markdown
+- The site publishes the package README and implementation notes under `/julia/`. Julia Markdown
   edits trigger the Pages workflow on `main`.
 
 - **J16 — Univariate polynomials over a binary field** (approved and done 2026-12-17): exported

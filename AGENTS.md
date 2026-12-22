@@ -27,12 +27,12 @@ conjecture or an expectation. When you find something wrong, fix it or record it
 
 | where | what |
 |---|---|
-| `vault/` | the Obsidian vault, published with Quartz: concept notes, specifications, project records |
+| `vault/` | the Obsidian vault, published as the site: concept notes, specifications, project records |
 | `vault/Project/` | `Status.md` (handoff), `Backlog.md`, `Problems.md`, `Decisions/` (ADRs) |
 | `vault/templates/` | note templates; start every new note from one |
 | `lean/` | Lean 4 + mathlib + CombinatorialGames (`lean-toolchain`, the mathlib tag and the other pins in `lakefile.lean` move together; `vault/Project/Lean and mathlib.md`) |
 | `julia/` | Julia packages, one directory each; `julia/FiniteFieldArithmetic.jl/` (`src/`, `test/`, `bench/`, a note `x.md` beside each `src/x.jl`) |
-| `site/` | the Quartz build: `build.sh`, `quartz.config.ts`, `quartz.layout.ts` |
+| `site/` | the site's build: `build.sh`, `site.config.ts` |
 | `flake.nix`, `flake.lock` | dev shells; see the README |
 | `.github/workflows/` | CI, see below |
 
@@ -66,11 +66,11 @@ conjecture or an expectation. When you find something wrong, fix it or record it
   (mathlib's or ours) in a ` ```lean ` block, and links the mathlib docs page
   (`https://leanprover-community.github.io/mathlib4_docs/<Module/Path>.html#<Decl.Name>`).
   Lean and Julia versions of the same thing may sit side by side in a ` ```tabs ` block
-  (MathStruct Quartz plugin).
+  (an engine feature).
 - Math in LaTeX; display `$$` fences on their own lines. Diagrams in ` ```tikz ` blocks.
   Wikilinks by note name.
-- Quartz: use [MathStruct/quartz](https://github.com/MathStruct/quartz), pinned in
-  `site/build.sh`. A missing Quartz feature is a pull request there (ask the maintainer first),
+- The site's engine is [icosahedrite](https://github.com/MathStruct/Icosahedrite), pinned in
+  `site/build.sh`. A missing feature is a pull request there (ask the maintainer first),
   not a local patch.
 
 ## Lean conventions
@@ -119,7 +119,7 @@ Julia in the cloud container: prefix `nix develop .#julia -c`). Benchmarks:
 
 `lean.yml` and `julia.yml` run on pushes to `main` and on pull requests, each **only when its own
 paths change**, so a vault or Julia change does not rebuild against mathlib. To run everything
-(Lean, every Julia package, a Quartz build) push to the `full-ci` branch
+(Lean, every Julia package, a site build) push to the `full-ci` branch
 (`git push origin HEAD:full-ci --force`) or start "Full CI" from the Actions tab; do that before
 merging a change that spans components. `pages.yml` deploys the vault on pushes to `main`.
 

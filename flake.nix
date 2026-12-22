@@ -1,5 +1,5 @@
 {
-  description = "FiniteFields: Julia, Lean 4, and Quartz development environment";
+  description = "FiniteFields: Julia, Lean 4, and site development environment";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/55bfb4d7437bd4e09ab7cba58a43bd68eb310044";
 
@@ -49,12 +49,12 @@
           shellHook = lean system;
         };
 
-        # Vault and site work: Node.js 22 for Quartz.
+        # Vault and site work: Node.js 22 for the engine.
         quartz = pkgs.mkShell {
           packages = [ pkgs.git pkgs.nodejs_22 ];
         };
 
-        # Default: Julia plus the Quartz tools. Lean stays opt-in (`nix develop .#lean`).
+        # Default: Julia plus the site's tools. Lean stays opt-in (`nix develop .#lean`).
         default = pkgs.mkShell {
           packages = [ pkgs.git pkgs.nodejs_22 ];
           shellHook = julia system;
