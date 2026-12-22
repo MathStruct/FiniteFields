@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>FiniteFields</title>
+<link>https://mathstruct.org/FiniteFields/</link>
+<description>Last 10 notes on FiniteFields</description>
+<generator>icosahedrite</generator>
+<item>
+<title>Backlog</title>
+<link>https://mathstruct.org/FiniteFields/Project/Backlog</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Backlog</guid>
+<description>overview Planned work, by section, and the ledger of open sorrys. A row moves to Done with the commit that completes it.</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>Decisions</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions</guid>
+<description>ADR-0001 Use MathStruct Quartz (superseded by ADR-0008) ADR-0002 Reuse mathlib ADR-0003 Keep Julia and Lean in one repository ADR-0004 Nimbers as the default representation of GF(2^n) (partly superseded by ADR-0005) ADR-0005 Rank encoding of GF(2^n) in Conway’s On2 ADR-0006 Pseudo-Conway polynomial...</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0001 Use MathStruct Quartz</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0001-Use-MathStruct-Quartz</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0001-Use-MathStruct-Quartz</guid>
+<description>ADR-0001: Use MathStruct Quartz Status: superseded by ADR-0008 Build the site with icosahedrite Context The project needs a browsable Obsidian vault with mathematical documentation and TikZ diagrams.</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0002 Reuse mathlib</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0002-Reuse-mathlib</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0002-Reuse-mathlib</guid>
+<description>ADR-0002: Reuse mathlib Status: accepted Context Lean is intended to state and prove the project’s mathematics, but finite-field constructions and theorems may already exist in mathlib.</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0003 Keep Julia and Lean in one repository</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0003-Keep-Julia-and-Lean-in-one-repository</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0003-Keep-Julia-and-Lean-in-one-repository</guid>
+<description>ADR-0003: Keep Julia and Lean in one repository Status: accepted Context Julia is the executable library and Lean is its formal specification/proof environment.</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0004 Nimbers as the default representation of GF(2^n)</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0004-Nimbers-as-the-default-representation-of-GF(2%5En)</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0004-Nimbers-as-the-default-representation-of-GF(2%5En)</guid>
+<description>design characteristic-2 Status: accepted (2026-11-19, maintainer); the part “Conway polynomials … the default for every other n” is superseded by ADR-0005 Rank encoding of GF(2^n) in Conway’s On2 (2026-11-21).</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0005 Rank encoding of GF(2^n) in Conway&#039;s On2</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0005-Rank-encoding-of-GF(2%5En)-in-Conway&#039;s-On2</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0005-Rank-encoding-of-GF(2%5En)-in-Conway&#039;s-On2</guid>
+<description>design characteristic-2 categorical Status: accepted (2026-11-21, maintainer: “Approve ADR-0005 and R1”).</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0006 Pseudo-Conway polynomials from On2</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0006-Pseudo-Conway-polynomials-from-On2</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0006-Pseudo-Conway-polynomials-from-On2</guid>
+<description>design characteristic-2 construction Status: accepted (2026-11-21, maintainer: “Go with option B.</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0007 A dynamic-degree element type for On2</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0007-A-dynamic-degree-element-type-for-On2</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0007-A-dynamic-degree-element-type-for-On2</guid>
+<description>design characteristic-2 implementation Status: accepted (2026-12-15, maintainer: “Accept ADR-0006”; renumbered 0007 when main was merged into dev-danielb, which already had an ADR-0006); implemented the same day (J11 approved: “Build all of these!”), see julia/FiniteFieldArithmetic.jl/src/dynnim.md,...</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+<item>
+<title>ADR-0008 Build the site with icosahedrite</title>
+<link>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0008-Build-the-site-with-icosahedrite</link>
+<guid>https://mathstruct.org/FiniteFields/Project/Decisions/ADR-0008-Build-the-site-with-icosahedrite</guid>
+<description>ADR-0008: Build the site with icosahedrite Status: accepted (maintainer, 2026-12-22: “Can you also make use icosahedrite?”).</description>
+<pubDate>Tue, 22 Dec 2026 14:20:46 GMT</pubDate>
+</item>
+</channel>
+</rss>
