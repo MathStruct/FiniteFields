@@ -127,9 +127,11 @@ itself be a table lookup) by `@generated` functions that embed them as constants
 call; the Itoh–Tsujii tables are built the same way (`src/inversion.jl`).
 
 **Defaults** (`default_strategy`, `default_inv_strategy`, by degree): `MulTable()` up to 8,
-`LogTable()` 9 … 16, `CLMul()` / `ItohTsujii()` above. Chosen by throughput, as for the nimbers
-(J2b), from the measurements below. Since the rank-encoded fields `nim_field(n)` multiply and
-invert in their internal polynomial basis, they use these tables too for $n \le 16$.
+`LogTable()` 9 … 16, `CLMul()` / `Euclid()` above (`ItohTsujii()` before the faster Euclid of
+`src/inversion.md`). Chosen by throughput, as for the nimbers
+(J2b), from the measurements below and in `src/inversion.md`. Since the rank-encoded fields
+`nim_field(n)` multiply and invert in their internal polynomial basis, they use these tables too
+for $n \le 16$.
 
 `bench/polytables.jl`, one run, Julia 1.13.1, x86_64-linux (CPU reported as `emeraldrapids`),
 2026-11-22. Throughput over 4096 random elements (`c .= mul.(s, a, b)`, `c .= inverse.(s, b)`);
@@ -164,9 +166,12 @@ Itoh–Tsujii is almost free: the chain is empty or one squaring.) Reading:
 
 ## Inverses
 
-Since J3 (`src/inversion.md`): `inv` uses `default_inv_strategy`, `ItohTsujii()` for every
-polynomial-basis field of degree above 16, the tables below (Table strategies); `Euclid()` and `Fermat()` are available through `inverse`. (In the first
-version of J1a, `inv` was Euclid in the next wider type, and Fermat at $N = 128$.)
+Since J3 (`src/inversion.md`): `inv` uses `default_inv_strategy`, `Euclid()` for every
+polynomial-basis field of degree above 16, the tables below (Table strategies); `ItohTsujii()`
+and `Fermat()` are available through `inverse`, and bulk inversion (`batch_inv`, `batch_inv!`,
+`inv.(a)`) uses Montgomery's trick above degree 16. (In the first version of J1a, `inv` was
+Euclid in the next wider type, and Fermat at $N = 128$; the first J3 pass used `ItohTsujii()`
+before the branch-free MSB Euclid.)
 
 ## Pseudo-Conway fields
 

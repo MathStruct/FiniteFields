@@ -29,11 +29,6 @@
   and computed variants where possible (maintainer, 2026-11-19), small fields probably tables
   only: shift-and-add, log/antilog tables (small $n$), carry-less multiplication (x86 `PCLMULQDQ`, ARM `PMULL` via LLVM
   intrinsics), reduction for sparse polynomials; profiled.
-- **J3 — Inversion and division, remaining** (approved 2026-11-21; strategies done, see
-  *Done*): division without a separate inverse (Euclid started at $s_1 = x$ gives $x/y$
-  directly; `/` is still `x * inv(y)`); a faster Euclid (branch-free, or several quotient bits
-  per step); bulk inversion (Montgomery's trick: $3(k-1)$ products and one inverse for $k$
-  elements).
 - **J4 — $\mathbb{F}_p$** in the smallest fitting `UInt`; Barrett/Montgomery as options.
 - **J5 — $\mathbb{F}_{p^n}$ generic.**
 - **J6 — Constant time:** not a goal. Document which strategies happen to be constant-time; do not

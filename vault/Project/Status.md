@@ -4,11 +4,12 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-23, on **`dev-danielb`**. Implemented **J1a bulk operations for
-`PolyElement`** (`MulBy`, `ConstMulStrategy` in `c .* a`, `matmul!`/`mul!`/`*` with direct
-`CLMulMatMul` and Boothby–Bradshaw `BitslicedMatMul` across degrees 1–128, plus fixed mixed-type
-right-constant lazy broadcast ordering for both `Nimber` and `PolyElement`). R13, R14, and
-R15–R22 in [[Backlog - Research]] await maintainer approval.
+**Last updated:** 2026-12-23, on **`dev-danielb`**. Completed **J3 remaining** (faster
+single-loop branch-free MSB Euclid with 3-phase `UInt128` splitting — now the `default_inv_strategy`
+for `PolyElement` above degree 16; direct division `divide(s, x, y)` and `/` without a separate
+inverse; and bulk inversion via 4-lane cache-blocked Montgomery's trick in `batch_inv`,
+`batch_inv!`, and `inv.(a)` across `Nimber`, `PolyElement`, and `Nim`). R13, R14, and R15–R22
+in [[Backlog - Research]] await maintainer approval.
 
 ## Stage
 
@@ -40,6 +41,47 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **J3 — faster Euclid, direct division, and bulk inversion (Montgomery's trick)** (2026-12-23,
+  on `dev-danielb`; maintainer: "Implement the next item!", item 1 of the approved "Next" list).
+  `src/inversion.jl`, `Nim` specializations in `src/nimfield.jl`, exported `batch_inv`/`batch_inv!`
+  in `src/FiniteFieldArithmetic.jl`, updated notes `src/inversion.md` and `src/polyfield.md`,
+  tests `test/inversion.jl` and `test/jet.jl`, benchmark `bench/inversion.jl`.
+  - **Faster Euclid (`euclid_msb64`, `euclid_msb128`).** Replaced the nested-loop MSB Euclid
+    with a single-loop branch-free conditional-swap (`ifelse` on `leading_zeros`, masked shifts,
+    irreducibility check outside the loop), running in `UInt64` for $N \le 64$ and 3-phase split
+    (`s` in `UInt64` while `min(deg u, deg v) ≥ N - 63`, full `UInt128`, then `u, v` in `UInt64`
+    once `< 2^64`) for $65 \le N \le 128$. Speedup 1.6–2.7× over the previous Euclid; on `znver4`
+    (Julia 1.13.1), beats `ItohTsujii()` on 11/12 measured `PolyElement` degrees above 16 by
+    1.13–2.06× in throughput and 1.15–2.24× in latency (ties within 2.1 % at degree 64 while
+    winning latency 96.4 vs 107.4 ns, with zero table memory). **`Euclid()` is now
+    `default_inv_strategy` for `PolyElement` above degree 16** (tables remain default $\le 16$,
+    nimber defaults unchanged). Also added `inverse(::Euclid, a::Nim)` and replaced
+    `Base.power_by_squaring` in `inverse(::Fermat, a)` with a direct loop for JET cleanliness.
+  - **Direct division (`divide(s, x, y)` and `/`).** `divide(LogTable(), a, b)` computes
+    $a/b$ in one antilog lookup (`Conway 16`: 1.1 vs 2.1 ns). `divide(Euclid(), x, y)` starts
+    Euclid at $s_1 = x$ without a separate inverse: unreduced MSB Euclid in `UInt64` ($N \le 32$)
+    or `UInt128` ($33 \le N \le 64$) + single Barrett/shift-XOR reduction, and branch-free LSB
+    Bernstein–Yang `divsteps` in `UInt128` for $65 \le N \le 128$ (plus sparse-modulus `Nimber`
+    and internal-basis `Nim` methods). `Base.:/` uses direct `LogTable` ($9 \le N \le 16$),
+    direct `Euclid` ($17 \le N \le 32$, 6–9 % faster than `x * inv(y)`), and `x * inv(y)` above
+    32; `Nim` divides directly in its internal polynomial basis, saving two basis conversions.
+  - **Bulk inversion (`batch_inv`, `batch_inv!`, `BulkInvStrategy`, `inv.(a)`).** 4-lane
+    interleaved Montgomery's trick in L1-resident blocks of 256 elements (0 temp allocations for
+    out-of-place `PolyElement`; polynomial-basis 4-lane Montgomery for `GF2_64`, `GF2_128` with
+    `PCLMULQDQ`, and `Nim`), hooked into standalone `inv.(a)` / `dst .= inv.(a)` via
+    `BulkInvStyle` while keeping fused broadcasts (`a .+ inv.(b)`, `c .* a .+ inv.(b)`) fused
+    with 0 allocations. Measured speedups at $L = 4096$: 4.45× (`GF2_64`, 9.8 ns), 3.55×
+    (`GF2_128`, 31.0 ns), 2.04–12.44× (`PolyElement` degrees 17–128, down to 9.2 ns at `Conway 64`
+    and 23.4 ns at `GHASH 128`), 2.04–6.14× (`Nim` degrees 17–127); never loses at $k \ge 2$.
+    Safely handles aliasing (`dst === src`, overlapping views, repeated-index views), non-concrete
+    element types, 0-dimensional arrays, and non-`IndexLinear` / offset-indexed arrays.
+  - Verified: full `Pkg.test()` passes locally on Julia 1.13.1 (`znver4`), Aqua + JET clean,
+    `site/build.sh` clean, and independent read-only Codex (`gpt-6.3-astra`) review approved
+    after fixing all findings (overlapping views under `ScalarInv`/below-threshold, abstract/union
+    and 0D broadcasts, repeated-index in-place views, doc wording). **Not checked:** CI
+    (`julia.yml` / `full-ci`); Julia 1.11; CPUs without `PCLMULQDQ` beyond the software-fallback
+    unit tests; non-`znver4` microarchitectures for the `Euclid` vs `ItohTsujii` crossover at
+    degree 64.
 - **J1a — bulk operations for `PolyElement`** (2026-12-23, on `dev-danielb`; maintainer:
   "Implement the next item!", item 1 of the approved "Next" list). `src/polybulk.jl`, note
   `src/polybulk.md`, tests `test/polybulk.jl`, benchmark `bench/polybulk.jl`, plus shared
@@ -481,9 +523,6 @@ MathStruct. Details in git and [[Backlog - Done|Done]].
 
 ## Next
 
-Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directly, a faster
-Euclid, bulk inversion (Montgomery's trick).
-
 Within the approved J10 (Backlog, "J10 — Rank-encoded fields, remaining"): faster
 `minimal_degree`/`hash` (Frobenius-power byte tables per maximal divisor; now 1.7 µs at
 $n = 126$) and bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`.
@@ -493,7 +532,8 @@ Within the approved J1a (Backlog, "J1a — Representations, remaining"): bulk op
 strategies for small degrees are all done. Remaining at low priority: option (c), all $n$
 isomorphisms between any `poly_field` (AES, GHASH) and the compatible system, with `embed`
 using the one of least rank. Within J8b only ARM `PMULL` and GPU kernels remain (not doable in
-this container).
+this container). **J3 is complete** (inversion strategies, faster Euclid, direct division, and
+bulk inversion via Montgomery's trick are all done).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
 "The round J12–J16 and R7–R12 is approved, start with J12"), is **complete** (J12–J16 and R7–R12
@@ -501,8 +541,7 @@ all done). No new Python. `research/finite_learning/checks.py` stays untouched a
 Julia test in `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames
 pending a naming decision.
 
-The next approved items in the backlog are the remaining sub-items of **J3** (direct Euclid
-division, faster Euclid, bulk inversion via Montgomery's trick), **J10** (faster
+The next approved items in the backlog are the remaining sub-items of **J10** (faster
 `minimal_degree`/`hash`, bulk operations for `Nim`), and low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
@@ -558,9 +597,9 @@ every element.
 
 ## Open questions for the maintainer
 
-00. **Next:** within the approved J3, direct Euclid division, faster Euclid and bulk inversion
-   (Montgomery's trick) remain (Backlog). Within J10: faster `minimal_degree`/`hash` and bulk
+00. **Next:** within the approved J10: faster `minimal_degree`/`hash` and bulk
    operations for `Nim`. Within J1a: only the low-priority AES/GHASH isomorphisms, option (c).
+   (J3 is complete.)
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
    J9b for Conway fields. Julia 1.10 support dropped (floor 1.11) because the tests stall there
    (FF-P5, open); say if 1.10 matters and it should be investigated.

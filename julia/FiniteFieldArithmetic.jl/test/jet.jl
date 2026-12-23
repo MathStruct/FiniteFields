@@ -156,15 +156,31 @@ using JET, Test
         @test_opt p^3
     end
     @test_opt FieldPoly(GF16[1, 2])(GF256(3))                # evaluation in an extension
-    # inversion strategies (J3)
-    for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(64)),
-              conway_field(Val(127)), GF2_128_GHASH)
-        x = F(5)
+    # inversion strategies, direct division, and bulk inversion (J3)
+    for F in (GF256, GF2_16, GF2_64, GF2_128, conway_field(Val(8)), conway_field(Val(16)),
+              conway_field(Val(32)), conway_field(Val(64)), conway_field(Val(127)),
+              GF2_128_GHASH, nim_field(Val(12)), nim_field(Val(60)), nim_field(Val(127)))
+        x, y = F(5), F(3)
         for s in (FiniteFieldArithmetic.Fermat(), FiniteFieldArithmetic.ItohTsujii(),
                   FiniteFieldArithmetic.Euclid())
             @test_opt inverse(s, x)
+            @test_opt FiniteFieldArithmetic.divide(s, x, y)
+        end
+        if F <: PolyElement && degree(F) <= 16
+            @test_opt FiniteFieldArithmetic.divide(LogTable(), x, y)
         end
         @test_opt inv(x)
+        @test_opt x / y
+        a, dst = fill(x, 20), fill(x, 20)
+        @test_opt batch_inv(a)
+        @test_opt batch_inv!(dst, a)
+        @test_opt batch_inv!(a)
+        @test_opt batch_inv!(FiniteFieldArithmetic.MontgomeryInv(), dst, a)
+        @test_opt batch_inv!(FiniteFieldArithmetic.ScalarInv(), dst, a)
+        @test_opt Base.Broadcast.materialize(Base.Broadcast.broadcasted(inv, a))
+        @test_opt Base.Broadcast.materialize!(dst, Base.Broadcast.broadcasted(inv, a))
+        @test_opt Base.Broadcast.materialize!(dst, Base.Broadcast.broadcasted(+, a, Base.Broadcast.broadcasted(inv, a)))
+        @test_opt Base.Broadcast.materialize!(dst, Base.Broadcast.broadcasted(*, x, Base.Broadcast.broadcasted(inv, a)))
     end
     # bulk operations (J8)
     for F in (GF256, GF2_16, GF2_32, GF2_64, GF2_128)

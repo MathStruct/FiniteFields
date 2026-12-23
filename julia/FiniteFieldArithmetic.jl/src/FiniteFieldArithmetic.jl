@@ -10,8 +10,9 @@ Multiplication strategies ([`MulStrategy`](@ref): [`Recursive`](@ref), [`MulTabl
 [`LogTable`](@ref), [`LogTable16`](@ref), [`CLMul`](@ref)) are reached through [`mul`](@ref) and
 [`inverse`](@ref); `*` uses [`default_strategy`](@ref), `inv` (and `/`)
 [`default_inv_strategy`](@ref). Inversion strategies for every representation
-([`InvStrategy`](@ref): [`Fermat`](@ref), [`ItohTsujii`](@ref), [`Euclid`](@ref);
-`src/inversion.md`).
+([`InvStrategy`](@ref): [`Fermat`](@ref), [`ItohTsujii`](@ref), [`Euclid`](@ref)), direct
+division (`divide`), and bulk inversion by Montgomery's trick ([`batch_inv`](@ref),
+[`batch_inv!`](@ref), also behind `inv.(a)`): `src/inversion.md`.
 
 Bulk operations (`src/bulk.md`): fast `rand!` for arrays, [`MulBy`](@ref) (multiplication by a
 constant), matrix products ([`matmul!`](@ref) with a [`MatMulStrategy`](@ref), among them
@@ -63,7 +64,7 @@ using Random: Random
 export BinaryFieldElement, Nimber, GF2, GF4, GF16, GF256, GF2_16, GF2_32, GF2_64, GF2_128
 export characteristic, degree, elements
 export minimal_level, minimal_degree, reduce_field
-export MulBy, BitslicedVector
+export MulBy, BitslicedVector, batch_inv, batch_inv!
 export PolyElement, poly_field, conway_field, conway_degrees, conway_generator, is_conway
 export pseudo_conway_field, pseudo_conway_degrees, is_pseudo_conway
 export GF256_AES, GF2_128_GHASH, embed

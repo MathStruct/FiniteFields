@@ -4,6 +4,20 @@
 
 ## Done
 
+- **J3 — Faster Euclid, direct division, and bulk inversion (Montgomery's trick)** (approved
+  2026-11-21 with J3; done 2026-12-23): single-loop branch-free MSB Euclid (`euclid_msb64`,
+  3-phase `euclid_msb128`, 1.6–2.7× faster; now `default_inv_strategy` for `PolyElement` above
+  degree 16, beating `ItohTsujii` on 11/12 measured degrees with zero table memory), direct
+  division `divide(s, x, y)` without a separate inverse (`LogTable` antilog subtraction for
+  $N \le 16$, unreduced MSB Euclid + single reduction for $N \le 64$, branch-free LSB
+  Bernstein–Yang `divsteps` for $65 \le N \le 128$, plus `Nimber` and `Nim` methods; `/` selects
+  the fastest path per degree), and exported `batch_inv`/`batch_inv!` + `BulkInvStrategy`
+  (`ScalarInv`, 4-lane cache-blocked `MontgomeryInv`, polynomial-basis Montgomery for `GF2_64`,
+  `GF2_128`, and `Nim`) hooked into standalone `inv.(a)` / `dst .= inv.(a)` via `BulkInvStyle`
+  (2.0–12.4× speedup at $L = 4096$, zero allocations for fused broadcasts and out-of-place
+  `PolyElement`). Code `src/inversion.jl` and `src/nimfield.jl`, note `src/inversion.md`, tests
+  `test/inversion.jl` and `test/jet.jl`, benchmark `bench/inversion.jl`.
+
 - **J1a — Bulk operations for `PolyElement`** (approved 2026-11-21 with J1a; done 2026-12-23):
   `MulBy(c::PolyElement)` with $256 \times \lceil N/8 \rceil$ byte tables (table copy for
   $N \le 8$, shift-XOR stepping + in-place doubling above), `ConstMulStrategy` broadcast hooks

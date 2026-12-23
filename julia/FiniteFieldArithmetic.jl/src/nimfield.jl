@@ -137,9 +137,114 @@ end
         iszero(a) && throw(DivideError())
         return from_nimpoly(a, inv(to_nimpoly(a)))
     end
+
+    function Base.:/(a::P, b::P) where {P <: Nim}
+        iszero(b) && throw(DivideError())
+        return from_nimpoly(a, to_nimpoly(a) / to_nimpoly(b))
+    end
+
+    function inverse(::Euclid, a::Nim)
+        iszero(a) && throw(DivideError())
+        return from_nimpoly(a, inverse(Euclid(), to_nimpoly(a)))
+    end
+
+    function divide(::Euclid, a::P, b::P) where {P <: Nim}
+        iszero(b) && throw(DivideError())
+        return from_nimpoly(a, divide(Euclid(), to_nimpoly(a), to_nimpoly(b)))
+    end
 end
 
 default_strategy(::Type{<:Nim}) = CLMul()
+default_bulkinv_strategy(::Type{P}) where {N, T, P <: Nim{N, T}} =
+    N <= POLY_LOGTABLE_MAX_DEGREE ? ScalarInv() : MontgomeryInv(P)
+bulkinv_threshold(::Type{<:Nim}) = 4
+
+# Polynomial-basis 4-lane Montgomery for Nim: converts each element once via to_nimpoly/from_nimpoly
+# and runs all 3*(k-1) products and the block inverse in the internal polynomial basis.
+function mont_nim_poly_linear!(dst::AbstractArray{P}, src::AbstractArray{P}) where {N, T, P <: Nim{N, T}}
+    n = length(src)
+    z0 = @inbounds src[1]
+    Q = typeof(to_nimpoly(z0))
+    buf = Vector{Q}(undef, min(n, MONT_BLOCK))
+    i0 = 1
+    while i0 <= n
+        i1 = min(i0 + MONT_BLOCK - 1, n)
+        len = i1 - i0 + 1
+        @inbounds for k in 1:len
+            buf[k] = to_nimpoly(src[i0 + k - 1])
+        end
+        if len < 8
+            @inbounds p = buf[1]
+            @inbounds dst[i0] = unsafe_frombits(P, bits(p))
+            @inbounds for k in 2:len
+                p = p * buf[k]
+                dst[i0 + k - 1] = unsafe_frombits(P, bits(p))
+            end
+            u = inv(p)
+            @inbounds for k in len:-1:2
+                prev = unsafe_frombits(Q, bits(dst[i0 + k - 2]))
+                dst[i0 + k - 1] = from_nimpoly(z0, prev * u)
+                u = u * buf[k]
+            end
+            @inbounds dst[i0] = from_nimpoly(z0, u)
+        else
+            @inbounds begin
+                p0 = buf[1]; dst[i0]     = unsafe_frombits(P, bits(p0))
+                p1 = buf[2]; dst[i0 + 1] = unsafe_frombits(P, bits(p1))
+                p2 = buf[3]; dst[i0 + 2] = unsafe_frombits(P, bits(p2))
+                p3 = buf[4]; dst[i0 + 3] = unsafe_frombits(P, bits(p3))
+            end
+            end4 = 4 * (len >> 2)
+            @inbounds for k in 5:4:end4
+                p0 = p0 * buf[k];     dst[i0 + k - 1] = unsafe_frombits(P, bits(p0))
+                p1 = p1 * buf[k + 1]; dst[i0 + k]     = unsafe_frombits(P, bits(p1))
+                p2 = p2 * buf[k + 2]; dst[i0 + k + 1] = unsafe_frombits(P, bits(p2))
+                p3 = p3 * buf[k + 3]; dst[i0 + k + 2] = unsafe_frombits(P, bits(p3))
+            end
+            @inbounds for k in (end4 + 1):len
+                p0 = p0 * buf[k]
+                dst[i0 + k - 1] = unsafe_frombits(P, bits(p0))
+            end
+            p01 = p0 * p1
+            p23 = p2 * p3
+            u_all = inv(p01 * p23)
+            u01 = u_all * p23
+            u23 = u_all * p01
+            u0 = u01 * p1
+            u1 = u01 * p0
+            u2 = u23 * p3
+            u3 = u23 * p2
+            @inbounds for k in len:-1:(end4 + 1)
+                prev = unsafe_frombits(Q, bits(dst[i0 + (k == end4 + 1 ? end4 - 4 : k - 2)]))
+                dst[i0 + k - 1] = from_nimpoly(z0, prev * u0)
+                u0 = u0 * buf[k]
+            end
+            @inbounds for k in end4:-4:5
+                dst[i0 + k - 4] = from_nimpoly(z0, unsafe_frombits(Q, bits(dst[i0 + k - 8])) * u0)
+                u0 = u0 * buf[k - 3]
+                dst[i0 + k - 3] = from_nimpoly(z0, unsafe_frombits(Q, bits(dst[i0 + k - 7])) * u1)
+                u1 = u1 * buf[k - 2]
+                dst[i0 + k - 2] = from_nimpoly(z0, unsafe_frombits(Q, bits(dst[i0 + k - 6])) * u2)
+                u2 = u2 * buf[k - 1]
+                dst[i0 + k - 1] = from_nimpoly(z0, unsafe_frombits(Q, bits(dst[i0 + k - 5])) * u3)
+                u3 = u3 * buf[k]
+            end
+            @inbounds begin
+                dst[i0]     = from_nimpoly(z0, u0)
+                dst[i0 + 1] = from_nimpoly(z0, u1)
+                dst[i0 + 2] = from_nimpoly(z0, u2)
+                dst[i0 + 3] = from_nimpoly(z0, u3)
+            end
+        end
+        i0 = i1 + 1
+    end
+    return dst
+end
+
+mont_linear_outofplace!(dst::AbstractArray{P}, src::AbstractArray{P}) where {P <: Nim} =
+    mont_nim_poly_linear!(dst, src)
+mont_linear_inplace!(a::AbstractArray{P}) where {P <: Nim} =
+    mont_nim_poly_linear!(a, a)
 
 # --- Inclusions, equality, promotion ------------------------------------------------------------
 
