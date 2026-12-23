@@ -6,8 +6,9 @@
 
 **Last updated:** 2026-12-23, on **`dev-danielb`**. Reconciled `origin/main` (icosahedrite site
 engine and R3 ancestry merge) and `origin/dev-danielb` (R14 protocol and R15–R22 learning plan)
-with the split backlog on `dev-danielb`. R15–R22 in [[Backlog - Research]] are proposals (start
-with R15–R18 if approved); R14 remains a separate protocol.
+with the split backlog on `dev-danielb`, and completed **R12** (finishing the approved
+subfield-geometry round J12–J16, R7–R12). R13, R14, and R15–R22 in [[Backlog - Research]] await
+maintainer approval.
 
 ## Stage
 
@@ -39,6 +40,24 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R12 — the two research notes after R7–R11** (2026-12-23, on `dev-danielb`; completes the
+  approved round J12–J16, R7–R12). In [[Subfield-guided learning]]: replaced the Galois-orbit
+  conjecture with the multiplicative-metric obstruction theorem ($x^{2^n - 1} = 1 \implies |x| = 1$,
+  citing `FiniteField.pow_card_sub_one_eq_one`, plus why Frobenius orbits leave $\sim 2^n/n$
+  orbits) and added "Alternatives to inversion and their measured outcomes (R12)" covering
+  piecewise subfield-identity ($2^{-n/2}$ sparsity), transverse gates (odd vs. even $n/d$ split,
+  R8/R11 measurements), and linear extensions with the $N_{F/E}$ readout (R8). In
+  [[Learning as decoding]]: added "Results of R10" (all 11 $(n, d)$ thresholds vs. R9 bounds,
+  pole-clearing and structured depth-2 inner-zero discontinuity, generic depth-2 0/110 wall,
+  runtimes from `r6_summary.md`/`r6_rates.csv`) and answered Open Question 3 with the three-regime
+  boundary (polynomials $\to$ Reed–Muller/Reed–Solomon; unmixed one-layer rational maps $\to$
+  cleared-denominator linear algebra; depth $\ge 2$ mixed SPN $\to$ denominator blowup and
+  key-recovery hardness).
+- **Branches reconciled on `dev-danielb`** (2026-12-23): fast-forwarded local `main` to
+  `origin/main` (`6215c09`), merged `origin/main` (icosahedrite engine, ADR-0008, R3 ancestry)
+  and `origin/dev-danielb` (R14 protocol, R15–R22 plan) into `dev-danielb` while keeping the split
+  `vault/Project/Backlog/` layout. Every remote branch except `origin/gh-pages` is now an ancestor
+  of `dev-danielb`.
 - The site is built with icosahedrite instead of Quartz ([[ADR-0008 Build the site with icosahedrite]];
   maintainer, 2026-12-22).
 - **R15–R22 learning plan drafted** (2026-12-22, PR #12): learning from finite changes vs. matched
@@ -445,16 +464,19 @@ Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directl
 Euclid, bulk inversion (Montgomery's trick).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
-"The round J12–J16 and R7–R12 is approved, start with J12"). **J12–J16 are done** (trace and norm; the public Frobenius,
-`frobenius_syndrome`, `syndrome_weight`, `level_distance`; `SubfieldSplitting` and
-`transverse_gate`; `anf!` and `algebraic_degree`; `FieldPoly` with `divrem`/`gcd`); **R7 is done** (refutes the slope claim for generic layers); **R8 is done** (gate and norm-readout claims hold; degree controlled); **R9 is done**
-(`RationalDecoding.jl`, certified rational decoding with three pole modes); **R11 is done**
-(`EvolutionSearch.jl`: the ES learns nothing above $n = 6$, the degree fitness nothing at all, the
-syndrome regulariser does not help). **R10 is done. R12 is next** (the two notes). No new Python.
-`research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
-`research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames pending a naming decision.
+"The round J12–J16 and R7–R12 is approved, start with J12"), is **complete** (J12–J16 and R7–R12
+all done). No new Python. `research/finite_learning/checks.py` stays untouched and every check is a
+Julia test in `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames
+pending a naming decision.
 
-Not approved (need the maintainer's go): **R15–R22** (learning from finite changes), **R14** (implicit relation learning and branch sampling; protocol drafted); **J16b** (`FieldPoly` products through `MulBy` at large
+The next approved items in the backlog are the remaining sub-items of **J1a** (bulk operations for
+`PolyElement`; low-priority AES/GHASH isomorphisms), **J3** (direct Euclid division, faster Euclid,
+bulk inversion via Montgomery's trick), and **J10** (faster `minimal_degree`/`hash`, bulk
+operations for `Nim`).
+
+Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
+**R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
+**R15–R22** (learning from finite changes, pilot R15–R18); **J16b** (`FieldPoly` products through `MulBy` at large
 degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;

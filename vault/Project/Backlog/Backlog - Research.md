@@ -125,6 +125,9 @@ files and the note section become `r7_*` / "Results of R7" instead.
   $\lceil d(r_1 + r_2 + 1)/n \rceil$ non-pole samples; depth $\ge 2$ mixed → multiplicative
   denominator blowup and key-recovery hardness), and add a "Results" section with the measured
   thresholds, pole-handling notes and runtimes. Needs R7–R11.
+  **Done 2026-12-23** ([[Subfield-guided learning]], "The sharper obstruction" and "Alternatives to
+  inversion and their measured outcomes (R12)"; [[Learning as decoding]], "Results of R10" and
+  updated Open Question 3). Completes the subfield-geometry round R7–R12.
 
 - **R13 — Active learning over the subfield lattice** (added 2026-12-17, implementation
   pending approval). Can a learner choose inputs that reduce the number of labels needed

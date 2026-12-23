@@ -1,14 +1,19 @@
 #open-problem #characteristic-2
 
-> **Research note (2026-12-15, revised the same day), asked by the maintainer.** Can a network
+> **Research note (2026-12-15; updated after R7–R11, 2026-12-23), asked by the maintainer.** Can a network
 > $f(x) = \sigma(Ax + b)$ over the canonical fields $\mathbb{F}_{2^n} \subset \mathbf{On}_2$ be
-> *trained* without gradients, by a rule that prefers smaller subfields? The revision fixes three
-> errors of the first draft: $\sigma$ is plain field inversion; "reach a subfield" is not a
-> learning task (constant networks solve it); and the Frobenius span rank is not a graded form of
-> the subfield degree. What survives: the needle-in-plateau obstruction, and the subfield lattice
-> as an **ordering of hypothesis classes** (an Occam prior) rather than a fitness signal; the
-> latter is developed in [[Learning as decoding]].
+> *trained* without gradients, by a rule that prefers smaller subfields? The first revision fixed
+> three errors ($\sigma$ is plain inversion; "reach a subfield" is solved by constant networks;
+> Frobenius span rank is not subfield degree). The R7–R11 round settles the search-signal question:
+> $\mathbb{F}_{2^n}$ admits no nontrivial multiplicatively compatible metric, basis-dependent
+> syndrome weights lose their slope under generic layers (R7) and fail to help local search (R11),
+> and lower-degree activations (transverse gates, norm readouts; R8) smooth the landscape without
+> overcoming local search at $n \ge 8$ (R11). What survives is the subfield lattice as an
+> **ordering of algebraic hypothesis classes** (an Occam prior), developed in
+> [[Learning as decoding]].
 
+> mathlib: [`FiniteField.pow_card_sub_one_eq_one`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Finite/Basic.html#FiniteField.pow_card_sub_one_eq_one),
+> [`Algebra.trace_algebraMap`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Trace/Defs.html#Algebra.trace_algebraMap).
 > Sources: G. S. H. Cruttwell, B. Gavranović, N. Ghani, P. Wilson, F. Zanasi, *Categorical
 > Foundations of Gradient-Based Learning*
 > ([arXiv:2103.01931](https://arxiv.org/abs/2103.01931)): the gradient-based paradigm,
@@ -23,7 +28,8 @@
 > (`algebraic_degree`).
 > Checks: `research/finite_learning/checks.py` (items 1, 1b, 2); R7: `research/finite_learning/test_r6.jl`,
 > `GradedDistance.jl`, `r7_experiment.jl`; R8: `test_r6.jl`, `ControlledDegree.jl`,
-> `r8_experiment.jl`; R11: `test_r6.jl`, `EvolutionSearch.jl`, `r11_experiment.jl`.
+> `r8_experiment.jl`; R10: `R10.jl`, `r6_experiment.jl`; R11: `test_r6.jl`, `EvolutionSearch.jl`,
+> `r11_experiment.jl`.
 
 ## The model
 
@@ -85,10 +91,45 @@ random search on this fitness samples needles on a flat plateau.
    projections defined on all of $F$. They are useful as *output maps* (a network that must
    answer in $E$ can end with a trace), not as distances.
 
-So the subfield lattice gives no slope on the values of a network. Conjecture: no
-field-theoretic invariant of a single element does, because the automorphisms of
-$\mathbb{F}_{2^n}$ (Frobenius powers) preserve every such invariant and act transitively on the
-elements of a given minimal polynomial; a slope would have to come from the data.
+**The sharper obstruction (replacing the earlier Galois-orbit conjecture).** An earlier version of
+this note conjectured that no single-element field invariant can grade because Frobenius
+automorphisms preserve every such invariant and act transitively on the roots of a minimal
+polynomial. That argument is too weak on its own: Frobenius powers $\sigma^k(x) = x^{2^k}$ act
+transitively only *within* one minimal polynomial (orbits of size
+$d = [\mathbb{F}_2(x) : \mathbb{F}_2] \le n$), so partitioning the $2^n$ elements of
+$\mathbb{F}_{2^n}$ by minimal degree gives $\sum_{d \mid n} d\,I(d) = 2^n$, where $I(d)$ is the
+number of orbits of degree $d$. Every orbit has size at most $n$, so $\mathbb{F}_{2^n}$ has at
+least $2^n/n$ orbits in total, and Möbius inversion gives
+$I(n) = \frac{1}{n}\sum_{d \mid n} \mu(n/d)\,2^d \sim 2^n/n$ orbits of degree $n$ alone. Except
+at $n = 2$ (where $I(2) = (2^2 - 2)/2 = 1$, so both degree-2 elements of $\mathbb{F}_4$ lie in
+one orbit), there are multiple degree-$n$ orbits ($I(1) = 2$, $I(3) = 2$, $I(4) = 3$, and for
+$n \ge 5$, $n\,I(n) \ge 2^n - \sum_{d \le n/2} 2^d > 2^n - 2^{n/2 + 1} > n$, hence $I(n) \ge 2$).
+Thus for $n \ne 2$, automorphism invariance does not force all degree-$n$ elements to share one
+value.
+
+The actual obstruction is multiplicative, not Galois-theoretic:
+
+**Theorem (no nontrivial field-compatible metric on $\mathbb{F}_{2^n}$).** Let
+$|\cdot| : \mathbb{F}_{2^n} \to \mathbb{R}_{\ge 0}$ satisfy $|x| = 0 \iff x = 0$ and
+$|xy| = |x|\,|y|$ (in particular, any absolute value on $\mathbb{F}_{2^n}$). Then $|x| = 1$ for
+every $x \in \mathbb{F}_{2^n}^\times$, so the induced metric $d(x, y) = |x - y|$ is the discrete
+metric ($0$ if $x = y$, $1$ otherwise).
+
+*Proof.* Every $x \in \mathbb{F}_{2^n}^\times$ satisfies $x^{2^n - 1} = 1$ (mathlib:
+[`FiniteField.pow_card_sub_one_eq_one`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Finite/Basic.html#FiniteField.pow_card_sub_one_eq_one)).
+By multiplicativity, $|x|^{2^n - 1} = |x^{2^n - 1}| = |1| = 1$ (since $|1|^2 = |1|$ and
+$|1| > 0$). Because $|x| \in \mathbb{R}_{> 0}$ and $2^n - 1 \ge 1$, the unique positive real root
+is $|x| = 1$. $\square$
+
+The same torsion argument rules out any nontrivial valuation $v : \mathbb{F}_{2^n}^\times \to G$
+into a torsion-free ordered group ($(2^n - 1)\,v(x) = v(1) = 0 \implies v(x) = 0$), and
+$1 + 1 = 0$ rules out any field ordering compatible with addition. Consequently, any non-constant
+distance or graded measure on $\mathbb{F}_{2^n}$ **must abandon multiplicative compatibility**—it
+either relies on a coarse canonical filtration (such as the subfield lattice itself, which is a
+step function) or depends on a choice of additive $\mathbb{F}_2$-basis (an encoding, such as the
+syndrome weight $w_d$ or level distance $\ell_j$ tested in R7 below). For basis-dependent
+measures like $w_d$, R7 finds that grading depends on the encoding and loses its neighbour slope
+under multiplication by $a \in F^\times$ as well as under generic $\mathbb{F}_2$-affine layers.
 
 ## Results of R7 (2026-12-17): the syndrome weight as a graded distance
 
@@ -242,7 +283,10 @@ rather than discover anything about learning. What R8 adds for the learners: wit
 degree of a depth-$t$ network is controlled ($\le 2^t$, measured lower), while one inversion
 already reaches degree $n - 1$; so every output bit of a depth-$t$ gate network lies in the
 Reed–Muller code of order $2^t$, the kind of class [[Learning as decoding]] can decode, at the
-price of the gate being far from injective. (Whether that helps a learner is R10's question.) The
+price of the gate being far from injective. (R11 tests this for local search below—lifting
+successes at $n \le 6$ from 20/96 to 32/96 on mismatch and from 9/96 to 34/96 on Hamming while
+still giving 0/40 at $n \ge 8$—and R10 in [[Learning as decoding]] measures rational decoding
+against local search.) The
 contraction is a property of the coordinates $c$ alone, so like R7's slope it is only visible to a
 learner through the splitting, i.e. after a layer that respects it. Not measured: other $g$ than
 `c & (c >> 1)`; $n > 12$; `DynNim`; whether the gate networks can express the targets of R10.
@@ -330,6 +374,69 @@ swaps), restarts, population-based or crossover variants, $(1 + \lambda)$ with a
 reverse derivative ascent on this parametrisation (the note's item 2 still lists it), depth
 $\ge 2$, and $\alpha$ between 0.1 and 1.
 
+## Alternatives to inversion and their measured outcomes (R12)
+
+Plain field inversion $\sigma(x) = x^{-1}$ ($\sigma(0) = 0$) is bijective and commutes with every
+subfield inclusion, but reaches maximum Boolean algebraic degree $n - 1$ in a single layer (R8),
+scrambles bit correlation (R7), and flattens the local-search landscape (a single wrong parameter
+bit already costs 54 % of the random-layer loss at $n = 12$; R11 solves 9–20/96 runs at
+$n \le 6$—9–20/136 overall—and 0/40 at $n \ge 8$). At depth 1 it is still algebraically decodable
+by clearing denominators (R9/R10), whereas at depth $\ge 2$ with generic $\mathbb{F}_2$-affine
+layers every learner tested in R10 scores 0/110 ([[Learning as decoding]], "Results of R10").
+
+Three alternatives to plain inversion were considered in this round:
+
+| activation / readout | preserves $E$? | algebraic degree (depth 1) | measured outcome (R8, R11) | main limitation |
+|---|---|---|---|---|
+| **Plain inversion** $x^{-1}$ | yes (as set; commutes with inclusions) | $n - 1$ | R11: 9–20/96 at $n \le 6$ (0/40 at $n \ge 8$); R10: 110/110 at depth 1 (rational SRM), 0/110 generic depth 2 | degree cliff in 1 layer; depth-2 generic wall |
+| **Piecewise subfield-identity** ($x$ on $E$, $x^{-1}$ off $E$) | fixes $E$ pointwise | not measured (agrees with $x^{-1}$, of full-field degree $n - 1$, on a $1 - 2^{d-n}$ fraction of inputs) | exact count: $|E|/|F| = 2^{d-n} \le 2^{-n/2}$ | $2^{-n/2}$ sparsity: almost all inputs miss $E$ |
+| **Transverse gate** $\sigma_{\text{trans}}(x) = x_E + \tilde\sigma(x_\perp)$ | fixes $E$ pointwise | 2 ($\deg \sigma_{\text{trans}}^t = t + 1$ for $1 \le t < m$, then $1$ at $t = m$) | R8: contracts $w$ by $\ge 1$ every step; R11: 32–34/96 at $n \le 6$ (11 % 1-bit loss at $n = 12$), 0/40 at $n \ge 8$ | non-injective; odd vs. even $n/d$ splitting split; still fails local search at $n \ge 8$ |
+| **Linear extension + norm readout** $N_{F/E}(Ax + b)$, $F = \mathbb{F}_{2^{kd}}$ | surjective onto $E$ | exactly $k = n/d$ for every full-rank $A$ | R8: exact degree $k$ on all 6 fields and all full-rank layers; $\le \min(k, r)$ at rank $r$ | expressivity capped at $\mathrm{RM}(k, \cdot)$; learning not separately run in R10/R11 |
+
+1. **Piecewise subfield-identity.** Defining $\sigma(x) = x$ for $x \in E$ and $\sigma(x) = x^{-1}$
+   for $x \notin E$ fixes $E$ pointwise, so pre-activations inside $E$ pass linearly. Because
+   $|E|/|F| = 2^{d - n}$, even at the largest proper subfield $d = n/2$ the linear region has
+   density only $2^{-n/2}$ ($1/16$ in $\mathbb{F}_{256}$, $1/64$ in $\mathbb{F}_{2^{12}}$,
+   $2^{-64}$ in $\mathbb{F}_{2^{128}}$). On the remaining $1 - 2^{d-n}$ fraction of inputs, the
+   map is still inversion. This is an exact counting obstruction rather than an empirical one
+   (the piecewise map was not separately benchmarked in R8 or R11).
+2. **Transverse gates and the odd vs. even $n/d$ split (J14, R8, R11).** Splitting
+   $F = E \oplus E^\perp$ and acting nonlinearly only on $x_\perp$ fixes $E$ pointwise while
+   contracting every $x \notin E$ toward $E$, avoiding the $2^{-n/2}$ sparsity of a pointwise
+   patch. The choice of complement splits sharply by the parity of $k = n/d$ (`src/splitting.md`):
+   - **$n/d$ odd:** $\operatorname{Tr}_{F/E}(1) = k \bmod 2 = 1$ (mathlib:
+     [`Algebra.trace_algebraMap`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Trace/Defs.html#Algebra.trace_algebraMap)),
+     so $E \cap \ker\operatorname{Tr}_{F/E} = \{0\}$ and $F = E \oplus \ker\operatorname{Tr}_{F/E}$
+     (`kind = :trace`) is canonical, $E$-linear, and Galois-invariant, with $x_E = \operatorname{Tr}_{F/E}(x)$.
+   - **$n/d$ even:** $\operatorname{Tr}_{F/E}(1) = 0$, so $E \subseteq \ker\operatorname{Tr}_{F/E}$
+     and no trace complement exists. J14 falls back to the non-pivot unit vectors of $E$'s reduced
+     echelon form (`kind = :coordinate`; the upper bits in the nimber rank encoding), which is
+     basis-dependent and not Galois-invariant in general (pinned example
+     $\mathbb{F}_8 \subset \text{nim\_field}(6)$ in `src/splitting.md`).
+   - **Measured outcomes:** with $\tilde\sigma(c) = c \,\&\, (c \gg 1)$, one step lowers
+     transverse weight by $\#\text{runs}(c) \ge 1$ everywhere off $E$
+     ($\mathbb{E}[w' \mid w] = w(w - 1)/m$, identical across all ten configurations in R8), and
+     depth-$t$ networks on $\mathbb{F}_{256}$ reach degree 2, 3–4, 4–6, 6–8 against 7 for
+     inversion. In R11 the smoother landscape improved ES successes at $n \le 6$ by 1.6× on
+     mismatch loss (32/96 vs. 20/96) and 3.8× on Hamming loss (34/96 vs. 9/96; 2.3× combined,
+     66 vs. 29) and cut the 1-bit flip loss at $n = 12$ from 54 % to 11 %, **yet still gave 0/40
+     successes at $n \ge 8$** within the R11 evaluation budgets ($2 \cdot 10^5$ at $n = 8$,
+     $10^5$ at $n = 12$). The price is loss of injectivity (image size 28/64 at $n = 6, d = 2$;
+     112/256 at $n = 8, d = 4$).
+3. **Linear extensions in $\mathbb{F}_{2^{kn}}$ with the norm readout $N_{F/E}$ (J12, R8).**
+   Instead of a pointwise nonlinearity inside a base field $E$, map inputs through an
+   $\mathbb{F}_2$-affine layer $Ax + b$ in a degree-$k$ extension $F = \mathbb{F}_{2^{kd}}$
+   (for $E = \mathbb{F}_{2^d}$, or $\mathbb{F}_{2^{kn}}$ over $\mathbb{F}_{2^n}$) and project back
+   to $E$ via the relative norm $f(x) = N_{F/E}(Ax + b)$. In R8, $N_{F/E}$ is onto $E$ with zero
+   fibre $\{0\}$ and nonzero fibres of uniform size $(2^{kd} - 1)/(2^d - 1)$; its Boolean
+   algebraic degree is **exactly $k$** on all six tested fields and for **every** full-rank
+   $\mathbb{F}_2$-affine layer $Ax + b$ (affine invariance of Boolean degree), and
+   $\le \min(k, r)$ at rank $r$. Composed after a depth-$t$ gate network on $\mathbb{F}_{256}$
+   ($k = 2$), total degree stays controlled (3–4, 5–6, 6–8, 7–8 for $t = 1, \dots, 4$). Every
+   output bit of a single extension-plus-norm layer therefore lies in the Reed–Muller class
+   $\mathrm{RM}(k, \cdot)$, keeping it algebraically decodable without the degree-$n - 1$ cliff.
+   Learning norm-readout targets directly was not run in R10 or R11.
+
 ## What remains to test
 
 At $n = 3, 6, 12$ (exhaustive ground truth), with a supervised task, the protocol of the first
@@ -348,8 +455,14 @@ draft still applies, re-aimed:
 
 ## Open questions
 
-- Is there any data-independent signal in the subfield lattice at all, or is the conjecture
-  above provable?
-- Expressivity: which maps are compositions of $\mathbb{F}_2$-affine maps and inversion with $k$
-  layers of width $w$? (For width 1 and invertible $A$ these maps generate a permutation group of $\mathbb{F}_{2^n}$; which one
-  is a literature question about SPN round functions, not checked here.)
+- **Beyond basis-dependent search signals:** the theorem above rules out any nontrivial
+  field-compatible metric on $\mathbb{F}_{2^n}$, and R7/R11 show that basis-dependent syndrome
+  weights fail to guide local search through generic layers. Whether a structured backward-cost
+  or probabilistic method over finite circuits can beat coordinate search and algebraic baselines
+  is a separate question (see the proposed R15–R22 program in [[Backlog - Research]]).
+- **Expressivity:** which maps are compositions of $\mathbb{F}_2$-affine maps and inversion with $k$
+  layers of width $w$? (For width 1 and invertible $A$ these maps generate a permutation group of
+  $\mathbb{F}_{2^n}$; which one is a literature question about SPN round functions, not checked
+  here.) For width 1 and depth 2, R10 in [[Learning as decoding]] finds that none of the 110
+  sampled generic targets is recovered by any tested degree-$(2, 2)$ rational or polynomial
+  learner (0/110).

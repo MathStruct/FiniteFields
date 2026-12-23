@@ -7,6 +7,14 @@
 - The site publishes the package README and implementation notes under `/julia/`. Julia Markdown
   edits trigger the Pages workflow on `main`.
 
+- **R12 — The two research notes after R7–R11** (approved 2026-12-17 with R7–R12; done
+  2026-12-23): updated [[Subfield-guided learning]] (replaced the Galois-orbit conjecture with the
+  multiplicative-metric obstruction theorem via `FiniteField.pow_card_sub_one_eq_one`, and
+  documented the $\sigma$ alternatives with their measured outcomes from R8/R11) and
+  [[Learning as decoding]] (added "Results of R10" with thresholds, pole/inner-zero notes and
+  runtimes from `r6_summary.md`/`r6_rates.csv`, and answered Open Question 3 with the
+  three-regime boundary). Completes the subfield-geometry round J12–J16, R7–R12.
+
 - **J16 — Univariate polynomials over a binary field** (approved and done 2026-12-17): exported
   `FieldPoly{F}` (dense, trimmed coefficients lowest first, over any `BinaryFieldElement`),
   `coefficients`, `leading_coefficient`, `monic`, with methods of `degree` (`-1` for zero), `+`,

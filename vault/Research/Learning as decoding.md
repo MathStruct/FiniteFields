@@ -21,7 +21,10 @@
 > with noise in time $2^{O(k/\log k)}$).
 > Internal: [[Backprop over finite fields]], [[Subfield-guided learning]],
 > [[Canonical extension of the nimbers]].
-> Checks: `research/finite_learning/checks.py` (items 6, 7).
+> Checks: `research/finite_learning/checks.py` (items 6, 7); R4: `FiniteLearning.jl`, `test_r4.jl`,
+> `r4_experiment.jl`; R5: `SubfieldLattice.jl`, `test_r5.jl`, `r5_experiment.jl`; R9/R10:
+> `RationalDecoding.jl`, `R10.jl`, `test_r6.jl`, `r6_experiment.jl`, `results/r6_summary.md`,
+> `results/r6_rates.csv`.
 
 ## Setting
 
@@ -362,9 +365,128 @@ pole sampled (Möbius, and degree $(2,2)$ with all roots of $Q$ in $F$ sampled):
 `:clear` and `:ransac` return the target. SRM returns the smallest class and predicts held-out
 points; $x^3 + 1$ is in no class $(1, 1)$.
 
-**Not checked:** sample sizes between the counting bound and these sufficient conditions (R10);
-noise other than poles; `DynNim` and Conway fields (`subfield_basis` and `random_over` are rank
-encoded); depth $\ge 2$ (R10, setup B).
+**Not checked in R9:** sample sizes between the counting bound and these sufficient conditions
+(measured on powers of two in R10 below); noise other than poles; `DynNim` and Conway fields
+(`subfield_basis` and `random_over` are rank encoded); depth $\ge 2$ (measured in R10 below).
+
+## Results of R10 (2026-12-17)
+
+> Code: `research/finite_learning/R10.jl`, `RationalDecoding.jl`, `EvolutionSearch.jl`, driver
+> `r6_experiment.jl` (`julia -t 8 --project=research/finite_learning research/finite_learning/r6_experiment.jl`,
+> Julia 1.13.1), protocol `r6_protocol.md`, regression tests in `test_r6.jl`; raw data
+> `results/r6_rates.csv` (14 960 rows) and table `results/r6_summary.md`. (The `r6_*` filenames
+> follow the round's task list pending the open naming decision in [[Backlog - Research]].)
+
+**Setup.** Fields `nim_field(12)` ($d \in \{1, 2, 3, 4, 6, 12\}$) and `GF2_16`
+($d \in \{1, 2, 4, 8, 16\}$): 11 $(n, d)$ pairs $\times$ 10 seeded targets = 110 trials per target
+family. Nested uniform samples without replacement at $m \in \{2, 4, 8, 16, 32, 64, 128, 256\}$,
+shared across learners. Every learned map is checked **exhaustively** over all $2^n$ elements of
+$F$, including poles (`exact`), alongside training agreement (`fit`). Four target families:
+
+- **Setup A — one-layer rational targets over $\mathbb{F}_{2^d}$:** `mobius`
+  ($c_2(c_1 x + b_1)^{-1} + b_2$ with $c_1, c_2 \ne 0$, returning $b_2$ at the pole; class
+  $(1, 1)$) and `quadratic` (reduced $P(x)/Q(x)$ with monic $Q$, $\deg P, \deg Q \le 2$,
+  returning $0$ at poles; class $(2, 2)$).
+- **Setup B — depth-2 SPN targets** $f(x) = \sigma(A_2 \sigma(A_1 x + b_1) + b_2)$ with
+  $\sigma(0) = 0$: `structured` ($A_i(x) = c_i x + b_i$ over $\mathbb{F}_{2^d}$, $c_1, c_2 \ne 0$)
+  and `generic` (two invertible $\mathbb{F}_2$-affine layers with arbitrary shifts; $d$ indexes
+  only the fixed solver and trial block).
+
+Learners: `poly` (unique polynomial SRM of degree 1 for `mobius`, 2 otherwise), `fixed`
+(`rational_solve` at $d$ with `poles = :clear`, accepting uncertified fits), `lattice` (certified
+`rational_srm_solve` with `poles = :clear`), `es` (R11 $(1 + \lambda)$ ES, $\lambda = 16$,
+Hamming loss, neutral acceptance, up to 1024 offspring/fit), and on `structured` also `corrected`
+(the same `lattice` fit with the inner-zero prediction rule below).
+
+**Exhaustive recovery at $m = 256$** (`results/r6_summary.md` and `r6_rates.csv`):
+
+| target family | `poly` | `fixed` | `lattice` | `es` | `corrected` |
+|---|---:|---:|---:|---:|---:|
+| `mobius` (Setup A) | 0 / 110 | 110 / 110 | 110 / 110 | 0 / 110 | — |
+| `quadratic` (Setup A) | 0 / 110 | 110 / 110 | 110 / 110 | 0 / 110 | — |
+| `structured` (Setup B) | 22 / 110 | 22 / 110 | 22 / 110 | 0 / 110 | 106 / 110 |
+| `generic` (Setup B) | 0 / 110 | 0 / 110 | 0 / 110 | 0 / 110 | — |
+
+**Thresholds against the R9 counting bounds.** Let
+$m_{\text{strict}} = \lceil d(r_1 + r_2 + 1)/n \rceil$ and
+$m_{\text{poles}} = \lfloor d(r_1 + 2r_2)/n \rfloor + 1$ be the R9 orbit-mass bounds for full
+orbits. Across all 11 $(n, d)$ cells of Setup A (`mobius` $(1, 1)$ and `quadratic` $(2, 2)$),
+`fixed` and `lattice` reach the **same** $m_{50} = m_{90}$ in every cell, equal in every single
+case to the first power-of-two grid point $\ge m_{\text{poles}}$. On `structured`, `corrected`
+matches the `quadratic` $m_{50} = m_{90}$ thresholds in every cell, whereas uncorrected `fixed`
+and `lattice` fail $m_{90}$ in every cell (missing the inner zero whenever $b_2 \ne 0$):
+
+| $n$ | $d$ | `mobius` $m_{\text{strict}} / m_{\text{poles}}$ | `mobius` $m_{50} = m_{90}$ | `mobius` med. µs ($m = 256$, fixed / lattice) | `quadratic` $m_{\text{strict}} / m_{\text{poles}}$ | `quadratic` $m_{50} = m_{90}$ | `quadratic` med. µs ($m = 256$, fixed / lattice) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 1 | 1 / 1 | 2 | 624 / 588 | 1 / 1 | 2 | 766 / 737 |
+| 12 | 2 | 1 / 1 | 2 | 611 / 881 | 1 / 2 | 2 | 854 / 1 729 |
+| 12 | 3 | 1 / 1 | 2 | 716 / 1 568 | 2 / 2 | 2 | 1 040 / 3 714 |
+| 12 | 4 | 1 / 2 | 2 | 781 / 2 532 | 2 / 3 | 4 | 1 228 / 6 856 |
+| 12 | 6 | 2 / 2 | 2 | 872 / 3 828 | 3 / 4 | 4 | 1 496 / 11 683 |
+| 12 | 12 | 3 / 4 | 4 | 1 489 / 6 189 | 5 / 7 | 8 | 2 928 / 17 579 |
+| 16 | 1 | 1 / 1 | 2 | 237 / 205 | 1 / 1 | 2 | 381 / 349 |
+| 16 | 2 | 1 / 1 | 2 | 320 / 658 | 1 / 1 | 2 | 662 / 1 829 |
+| 16 | 4 | 1 / 1 | 2 | 655 / 1 742 | 2 / 2 | 2 | 1 235 / 4 826 |
+| 16 | 8 | 2 / 2 | 2 | 1 216 / 3 944 | 3 / 4 | 4 | 2 452 / 10 924 |
+| 16 | 16 | 3 / 4 | 4 | 2 584 / 8 300 | 5 / 7 | 8 | 4 900 / 23 555 |
+
+Observations (`results/r6_summary.md` and `r6_rates.csv`):
+
+1. **Setup A matches the R9 bounds with zero lattice penalty.** Both `fixed` and `lattice` solve
+   89/110 `mobius` trials already at $m = 2$ (all 20 misses at $d = n$, where $m_{\text{strict}} = 3$,
+   plus 1 trial at $(12, 6)$) and **110/110** by $m = 4$. On `quadratic` both solve 60/110 at
+   $m = 2$, 90/110 at $m = 4$, and **110/110** by $m = 8$. Unknown $d$ costs no extra samples on
+   the power-of-two grid; at $m = 256$, `lattice` returns $h \le d$ in all 220/220 Setup A trials
+   ($h = d$ in 108/110 `mobius` and 110/110 `quadratic`, the 2 smaller values being targets whose
+   random draw landed in a proper subfield of $\mathbb{F}_{2^d}$). Both `poly` and `es` score
+   **0/110** on both targets at every sample size.
+2. **Pole handling and the depth-2 inner-zero exception (`structured`).** Writing
+   $u = c_1 x + b_1$, a structured depth-2 target satisfies
+   $$f(x) = \sigma\!\bigl(c_2 \sigma(u) + b_2\bigr) = \frac{u}{c_2 + b_2 u} \qquad (u \ne 0),$$
+   which is a degree-$(1, 1)$ rational function over $\mathbb{F}_{2^d}$.
+   - When $b_2 = 0$, $f(x) = c_2^{-1} u$ is affine everywhere including $u = 0$; this matches the
+     exact **22/110** trials recovered by `poly`, `fixed`, and `lattice` alike at $m = 256$ (5, 3,
+     2, 1 at $n = 12$, $d = 1, 2, 3, 4$, and 6, 5 at $n = 16$, $d = 1, 2$; `r6_rates.csv` records
+     recovery rather than $b_2$ directly).
+   - When $b_2 \ne 0$ (the remaining **88/110** trials), the inner zero $u = 0$ ($x_0 = b_1/c_1$)
+     evaluates to $\sigma(b_2) = b_2^{-1}$, whereas the reduced fraction $u/(c_2 + b_2 u)$
+     evaluates to $0$—a single-point discontinuity at a root of the *numerator*, not a pole of the
+     denominator. Thus `fixed` and `lattice` fit 106/110 samples at $m = 256$ yet fail exhaustive
+     exactness on all 88 trials with $b_2 \ne 0$.
+   - The `corrected` predictor returns the leading-coefficient ratio
+     $\operatorname{lc}(P)/\operatorname{lc}(Q) = b_2^{-1}$ when $P(x) = 0$ (for
+     $\deg P = \deg Q = 1$). It reaches **110/110 exact** at $m = 8, 16, 32, 64$ (same
+     $m_{50} = m_{90}$ thresholds as `quadratic`), then **falls** to **108/110** at $m = 128$ and
+     **106/110** at $m = 256$. In **4 of 4** failures at $m = 256$ (and 2 of 2 at $m = 128$, all
+     on `nim_field(12)` where $256/4096 = 6.25\%$), the training sample contained $x_0$: because
+     `poles = :clear` solves for $(PQ, Q^2)$, it absorbs zeroes of $Q$ (poles) but *not* a
+     nonzero value at a root of $P$, causing `lattice` to abstain (`h = 0`).
+3. **The depth-2 generic wall.** On `generic` depth-2 targets, `poly`, `fixed`, `lattice`, and
+   `es` all score **0/110 exact** at every $m \in \{2, \dots, 256\}$ (and 0/110 fit for `fixed`,
+   `lattice`, and `es` at every $m$; `poly` fits 1 underdetermined trial at $m = 2$ and 0/110 for
+   $m \ge 4$). Writing $u = A_1(x)$, an $\mathbb{F}_2$-linear second layer
+   $A_2(z) = \sum_{j=0}^{n-1} \alpha_j z^{2^j}$ combines distinct Frobenius powers of $u^{-1}$.
+   Because every denominator $u^{2^j}$ is a power of the same $u$, their least common denominator
+   is $u^{2^J}$ (where $J$ is the highest index with $\alpha_J \ne 0$, up to $J = n - 1$), giving
+   $$f(x) = \sigma\!\bigl(A_2(\sigma(u)) + b_2\bigr) = \frac{u^{2^J}}{b_2 u^{2^J} + \sum_{j=0}^{J} \alpha_j u^{2^J - 2^j}}$$
+   off zeros of $u$ and the denominator—already formal degree $2^J$ (up to $2^{n-1}$) in $u$
+   alone, where $u = A_1(x) = \sum_{i=0}^{n-1} \beta_i x^{2^i} + b_1$ is itself a linearized
+   polynomial of degree up to $2^{n-1}$ in $x$. Consistent with that formal degree growth (no
+   general degree lower bound is proved here), none of the 110 sampled generic targets was fit by
+   any tested degree-$(2, 2)$ rational or polynomial solver for $m \ge 4$.
+4. **Runtimes** (from `r6_rates.csv`, measured after warmup under 8-thread concurrent load).
+   Near the recovery threshold ($m = 8$), pooled trial medians across Setup A and `structured` are
+   26–35 µs for `fixed`, 51–126 µs for `lattice`, 53–78 µs for `poly`, and 170–249 µs for `es`.
+   At $m = 256$, per-cell medians are 0.24–2.58 ms (`mobius`) and 0.38–4.90 ms (`quadratic`) for
+   `fixed`, and 0.20–8.30 ms (`mobius`) and 0.35–23.55 ms (`quadratic`) for `lattice`, growing with
+   $d$ as SRM tests smaller divisors before certifying at $d$. On `generic` at $m = 256$—where no
+   divisor succeeds and SRM exhausts the whole divisor lattice—`lattice` takes 26.5–48.6 ms per
+   cell median (pooled median 38.2 ms) against 1.9–2.8 ms for `poly` and 9.0–13.5 ms for `es`.
+
+**Not checked in R10:** `poles = :ransac` on the R10 grid (in particular, whether sample-level
+RANSAC recovers the 4 `structured` trials whose training sample hit the inner zero); sample sizes
+between consecutive powers of two; noise beyond poles and inner zeros; ES budgets above 1024
+offspring; depth $\ge 3$; Conway fields and `DynNim`.
 
 ## What is new and what is not
 
@@ -379,10 +501,32 @@ restated for this repository. Open, and worth an R-item each:
 2. **The lattice prior** (R5, done: see *Results of R5* above). Does SRM over the divisor
    lattice beat a fixed class when the target is defined over an unknown subfield, and is the
    gain the $d/n$ of the counting bound?
-3. **Beyond polynomial classes.** Networks of $\mathbb{F}_2$-affine layers and inversion express
-   functions of very high degree (inversion has degree $2^n - 2$). Is there a parametrized
-   class with that expressivity whose learning still reduces to decoding? If not, that is the
-   precise point where a finite learning theory stops being linear algebra. Partial answer
-   (R9, *Rational decoding* above): one-layer rational maps over a subfield, inversion included,
-   are learned by linear algebra after clearing denominators, from about
-   $\lceil d(r_1 + r_2 + 1)/n \rceil$ samples; depth $\ge 2$ is R10.
+3. **Beyond polynomial classes (answered by R7–R11).** Networks of $\mathbb{F}_2$-affine layers
+   and inversion express functions of very high degree (inversion has reduced polynomial degree
+   $2^n - 2$). Is there a parametrized class with that expressivity whose learning still reduces
+   to decoding? This round establishes a three-regime boundary:
+   - **Polynomial classes (R4, R5) $\to$ Reed–Muller / Reed–Solomon codes.** Low-degree polynomial
+     maps over $\mathbb{F}_{2^d} \subseteq \mathbb{F}_{2^n}$ are learned by Gaussian elimination
+     with divisor-lattice SRM in $\lceil dN/n \rceil$ clean samples (R5), and by algebraic
+     decoding under noise (R4). Controlled-degree activations—transverse gates and norm readouts
+     (R8, [[Subfield-guided learning]])—keep depth-$t$ networks inside low-order Reed–Muller
+     classes, trading away bijectivity and SPN expressivity to remain decodable.
+   - **Unmixed one-layer rational maps (R9, R10) $\to$ linear algebra after clearing
+     denominators.** Rational maps $P(x)/Q(x)$ over $\mathbb{F}_{2^d}$—including one inversion
+     layer (Möbius, reduced polynomial degree $2^n - 2$) and even depth-2 $\mathbb{F}_{2^d}$-structured
+     layers (which collapse to $u/(c_2 + b_2 u)$ off the single inner zero $u = 0$)—still reduce
+     to linear algebra via $y\,Q(x) + P(x) = 0$. Over the divisor lattice, certified rational SRM
+     recovers exact functions near $\lceil d(r_1 + r_2 + 1)/n \rceil$ non-pole samples
+     ($\lfloor d(r_1 + 2r_2)/n \rfloor + 1$ with deterministic pole clearing; R10: 220/220 exact on
+     Setup A by $m = 8$). High polynomial degree alone is therefore not the barrier.
+   - **Depth $\ge 2$ mixed SPN maps (R10, R11) $\to$ exponential denominator blowup and
+     key-recovery hardness.** Inserting a generic $\mathbb{F}_2$-affine layer $A_2$ between two
+     inversions mixes Frobenius powers $u^{-2^j}$ of $u = A_1(x)$; clearing by their least common
+     denominator $u^{2^J}$ already produces degree $2^J$ (up to $2^{n-1}$) in $u$—where $u$ itself
+     is a linearized polynomial of degree up to $2^{n-1}$ in $x$—breaking every low-degree
+     algebraic reduction (R10 `generic`: 0/110 exact for `poly`, `fixed`, `lattice`, and `es`;
+     R11: local search already fails on one-layer inversion at $n \ge 8$). Recovering a
+     depth-$\ge 2$ mixed SPN from input–output pairs is key recovery on a reduced-round AES-like
+     cipher—the precise boundary where finite learning stops being linear algebra / decoding and
+     meets symmetric-cryptanalysis hardness (an expectation connecting the measured wall to
+     cryptanalysis, not a complexity-theoretic proof here).
