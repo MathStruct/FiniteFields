@@ -140,3 +140,138 @@ files and the note section become `r7_*` / "Results of R7" instead.
   - Report queries to exact recovery, success rates by budget, smallest-subfield recovery,
     regular orbit mass, certification and runtime. Check predictions exhaustively over
     the field, reporting errors at poles separately from errors elsewhere.
+
+- **R14 — Implicit relation learning and branch sampling** (added 2026-12-17, protocol drafted,
+  implementation pending approval). Can a learner recover a relation rather than a directed
+  function, answer both polarities, and sample every branch? Use the normalized Artin-Schreier
+  relation
+  $$r_{b,c}(x,y)=y^2+y+bx+c=0,\qquad b\ne0,$$
+  over $F=\mathbb F_{2^n}$, with $b,c\in\mathbb F_{2^d}$ and $d\mid n$ hidden from the learner.
+  For fixed $x$, there are two roots $y$ when $\operatorname{Tr}_{F/\mathbb F_2}(bx+c)=0$ and no
+  root otherwise; the two roots differ by $1$. For fixed $y$, $x=(y^2+y+c)/b$ is unique. Every
+  observed pair gives the linear equation $b x_i+c=y_i^2+y_i$, so `SubfieldLattice.subfield_solve`
+  and `srm` apply directly.
+  - Fields `nim_field(4)`, `nim_field(6)` and `GF256`, every $d\mid n$, with exhaustive ground
+    truth over $F^2$; ten seeded targets per cell and a field-dependent grid
+    $m\in\{1,2,4,8,16,32\}$ truncated to the available pool.
+  - Data regimes: uniform relation points, and single-branch points with one root per distinct
+    sampled $x$, using both first-root and random-root selection. Compare relation SRM with
+    directed polynomial SRM of degrees $1,2,4$ and a same-coefficients single-root ablation;
+    R11's ES is a secondary control, not a prerequisite.
+  - Report exact zero-set recovery, recovered $d$ against
+    $\operatorname{lcm}(\texttt{minimal\_degree}(b),\texttt{minimal\_degree}(c))$, forward
+    root-set equality, inverse accuracy, branch recall on two-root inputs, generated support and
+    total variation against the exact uniform relation distribution, and runtime. Distinguish
+    exact model metrics from Monte Carlo sampler diagnostics.
+  - Primary expectation, to be tested rather than assumed: once the linear system has full rank,
+    single-branch data determine $(b,c)$ and hence the unobserved branch. The fixed full-field
+    solver should succeed from two distinct $x$ values; a directed predictor returns at most one
+    of the two forward roots. Protocol: `research/finite_learning/r14_protocol.md`. Latent
+    coordinates, label noise and intractable normalisation are separate follow-ups.
+
+### Learning from finite changes (proposed 2026-12-22)
+
+Can a backward pass find useful parameter changes more cheaply than trying them one at
+a time, and do the resulting models generalize? Implementation awaits approval. Start with
+**R15 → R16 → R17 → R18** for a pilot. The Lean work in R19 can proceed independently
+after R15. R13 and R14 address different questions and are not prerequisites.
+
+- **R15 — Specify the learning problem and the exact reference calculation.** Start from
+  R6 and [[Functions over a finite field form a Cartesian difference category]]. Write a
+  protocol under `research/finite_learning/` with types, examples and a list of claims to test.
+  Separate a model $f:P\times X\to Y$, admissible parameter changes, and evaluation in an
+  ordered additive monoid $V$. Start with natural-number error counts. Specify how to
+  aggregate examples, break ties and handle incomparable costs before extending $V$.
+  - For a map $g:A\to B$ and a cost $c:B\to V$ on output changes, define
+    $B_g(a,c)(h)=c(g(a+h)-g(a))$. Seed example $(x,y)$ with
+    $c(d)=L(f(p,x)+d,y)$. Restrict the input change to $(u,0)$ and sum over the batch.
+    Require equality with the loss recomputed at $p+u$, including $u=0$.
+  - Work through composition, pairing, copying and shared parameters by hand. For a copied
+    input, evaluate the joint cost at $(h,h)$. Include the case $z+z$ in characteristic
+    two, where changing both copies together must leave the output unchanged.
+    Distinguish a function that recomputes the model on demand from a cached table.
+    Account for both evaluation time and the $q^k$ entries of a full table on $k$ wires.
+
+- **R16 — Reproducible teacher–student harness (needs R15).** Audit the Julia environment,
+  field constructors, R4 drivers and R11 scoring in `research/finite_learning/`. Record the
+  project, versions, seeds and commands. Write tests and a benchmark before the driver.
+  - Start with $q=2,4,16$, four inputs and a scalar output. Use a binary tree with gates
+    $g_w(a,b)=ab+w$ and one independent trainable bias per gate. Add a variant with a
+    shared bias and a circuit with branches that rejoin. Include a linear sanity check.
+    Enumerate small input spaces, reject constant teachers by a declared rule and log
+    rejections. Hide teacher parameters. Score functions, since parameters can be nonunique.
+  - Split distinct inputs before training. Reserve validation for tuning and test for final
+    scoring. Pair targets, splits and initializations where applicable. Fix sample sizes,
+    evaluation and time budgets, stopping rules and seed count before the comparison.
+    Check direct enumeration of all parameter assignments on tiny cases. Include an
+    unlearnable control with independently random labels.
+
+- **R17 — Baselines and formal differentiation (needs R16).** Implement uniform random
+  search and exhaustive single-coordinate descent with equal budgets. Reuse R4's real MLP
+  and Boolean reverse derivative ascent where compatible. Document input encoding, output
+  decoding, tuning budget and any changes. Include R11 only if its search space matches.
+  - For a separate formal-gradient baseline, retain the polynomial circuit syntax. Test
+    $x^q$ and $x$ for equal values and different formal derivatives. Specify the rule that
+    converts field derivatives to proposed updates and scores them with the same loss.
+    Verify gate rules against symbolic expansion. Report Boolean and extension-field
+    variants separately. Consult [Wilson and Zanasi](https://arxiv.org/abs/2101.10488)
+    and [Golbert](https://arxiv.org/abs/2505.03791) before choosing the Boolean baseline.
+
+- **R18 — Exact and compressed backward costs (needs R16, compare against R17).**
+  On a tree, cache forward values and propagate a table of $q$ costs per wire by varying
+  one child at a time with its sibling fixed. Aggregate each bias's alternatives across
+  examples. Compare every entry with direct reevaluation, then apply one best improving
+  move and refresh caches. Match the coordinate baseline's schedule and tie rule.
+  - For shared changes, keep joint tables on small groups of wires. Compare independent
+    tables, pairwise tables and exact enumeration. Measure memory, cost error, agreement
+    on the best move and actual loss after the move. Include the R15 copying regression.
+    Try sparse or low-rank representations only after measuring the table bottleneck.
+  - Pilot decision: require identical scores and updates in the exact tree case. Report
+    time to the same loss against cached coordinate descent, including cache maintenance.
+    For approximations, report how often the selected move increases loss. Record a
+    negative result if recomputation wins or dependencies erase the savings.
+
+- **R19 — Lean and the scope of the reverse construction (needs R15 and R6).**
+  Coordinate with R6b. Search mathlib and other Lean libraries, review
+  [Cartesian Difference Categories](https://arxiv.org/abs/2011.12600), Proposition 5.3,
+  and [Reverse Derivative Categories](https://arxiv.org/abs/1910.07065). Separate published
+  axioms from proposed ones. Reuse `lean/FiniteFields/DifferenceCategory.lean`.
+  - Prove identity, $B_{g\circ f}(x,c)=B_f(x,B_g(f(x),c))$, the diagonal rule and the
+    R15 batch identity. State minimal hypotheses. Test failure of additivity in the
+    change argument with $f(a,b)=ab$ at zero on the two basis vectors.
+  - For additive maps and field-valued linear observables, prove compatibility with
+    `TracePairing.adjoint`. Keep ordered losses separate. Determine which extra axioms
+    would recover a reverse difference category and prove them or exhibit counterexamples.
+    As a separate comparison over the reals, derive the transpose-Jacobian rule by
+    differentiating a smooth pulled-back scalar cost at zero. Track any `sorry` in the ledger.
+
+- **R20 — Probabilistic learning and Lenticulum (needs R16 and R17).** Specify a prior
+  on each weight and a normalized observation model with an explicit label-noise rate.
+  Build addition, multiplication and observation factors. Share each parameter across
+  examples. Compare exact posterior marginals and predictions by enumeration on tiny
+  models with sum-product on trees. Test normalization and impossible observations.
+  - On graphs with cycles, log schedule, damping, residuals, iteration caps and failures.
+    Compare predictive accuracy, calibration, runtime and memory against R17 and, when
+    available, R18. Score a frozen point estimate separately from posterior prediction.
+    Before integration, pin a compatible Lenticulum version, check its belief and factor
+    interfaces and test an optional adapter against the standalone reference.
+
+- **R21 — Progressive subfield training (needs R16, R17 and tested field embeddings).**
+  Reuse R5's subfield controls. Fix the data and evaluation field at $\mathbb F_{16}$.
+  Restrict weights successively to $\mathbb F_2\subset\mathbb F_4\subset\mathbb F_{16}$.
+  Test that embedding weights preserves predictions before any new update. Check that
+  gates and constants commute with embeddings if the computation field also changes.
+  - Compare against training directly in the largest field, fixed smaller subfields and
+    random subsets of equal size. Match total budgets and fix promotion rules in advance.
+    Vary the teacher's coefficient subfield. Report generalization, cost and actual storage.
+    Test adaptive promotion and compression only if the fixed schedule shows a benefit.
+
+- **R22 — Decide what scales (needs R18 for the pilot, R20 and R21 for the full comparison).**
+  Publish scripts, raw per-seed rows, paired uncertainty intervals and a summary. Vary depth,
+  width, sample count and parameter sharing. Report train/test error, exact function recovery
+  where enumerable, convergence rate, evaluations, wall time, peak memory and frozen inference
+  throughput. Separate compilation and tuning from timed runs. Include failed runs.
+  - Predeclare a useful speed or accuracy gain and acceptable trade-offs. Advance methods
+    that beat the strongest matched baseline on held-out trials. Otherwise identify the
+    limiting resource or counterexample. For a successful method, test transfer to a local
+    cellular automaton rule with held-out trajectories and compare against a lookup table.

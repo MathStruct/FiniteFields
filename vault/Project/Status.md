@@ -5,7 +5,9 @@
 > rather than appending; history belongs in git.
 
 **Last updated:** 2026-12-23, on **`dev-danielb`**. Reconciled `origin/main` (icosahedrite site
-engine and R3 ancestry merge) with the split backlog on `dev-danielb`.
+engine and R3 ancestry merge) and `origin/dev-danielb` (R14 protocol and R15–R22 learning plan)
+with the split backlog on `dev-danielb`. R15–R22 in [[Backlog - Research]] are proposals (start
+with R15–R18 if approved); R14 remains a separate protocol.
 
 ## Stage
 
@@ -39,6 +41,11 @@ starting a backlog section the maintainer has not approved.
 ## Done last
 - The site is built with icosahedrite instead of Quartz ([[ADR-0008 Build the site with icosahedrite]];
   maintainer, 2026-12-22).
+- **R15–R22 learning plan drafted** (2026-12-22, PR #12): learning from finite changes vs. matched
+  baselines, in [[Backlog - Research]]. Proposals only; implementation awaits approval.
+- **R14 protocol drafted** (2026-12-17): implicit Artin-Schreier relation learning, both query
+  polarities, single-branch recovery and generative branch sampling. Backlog row and
+  `research/finite_learning/r14_protocol.md` only; no implementation or experiment run.
 - [[Backlog]] is the index for the section notes in `vault/Project/Backlog/`.
 - Site builds include the Julia Markdown files under `/julia/`, linked from the home page.
   The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
@@ -447,7 +454,7 @@ syndrome regulariser does not help). **R10 is done. R12 is next** (the two notes
 `research/finite_learning/checks.py` stays untouched and every check becomes a Julia test in
 `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames pending a naming decision.
 
-Not approved (need the maintainer's go): **J16b** (`FieldPoly` products through `MulBy` at large
+Not approved (need the maintainer's go): **R15–R22** (learning from finite changes), **R14** (implicit relation learning and branch sampling; protocol drafted); **J16b** (`FieldPoly` products through `MulBy` at large
 degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
