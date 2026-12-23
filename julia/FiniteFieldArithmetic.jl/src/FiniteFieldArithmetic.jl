@@ -19,9 +19,10 @@ constant), matrix products ([`matmul!`](@ref) with a [`MatMulStrategy`](@ref), a
 `LinearAlgebra.mul!` use [`default_matmul_strategy`](@ref)), [`BitslicedVector`](@ref), and the
 strategies of `c .* a` ([`ConstMulStrategy`](@ref), chosen by [`default_constmul_strategy`](@ref)).
 
-Polynomial-basis fields ``\\mathbb{F}_2[x]/(f)`` (`src/polyfield.md`): [`PolyElement`](@ref),
-the Conway fields ([`conway_field`](@ref)), [`GF256_AES`](@ref), [`GF2_128_GHASH`](@ref), and
-[`embed`](@ref) between Conway fields and between Conway and nimber fields.
+Polynomial-basis fields ``\\mathbb{F}_2[x]/(f)`` (`src/polyfield.md`, bulk operations in
+`src/polybulk.md`): [`PolyElement`](@ref), the Conway fields ([`conway_field`](@ref)),
+[`GF256_AES`](@ref), [`GF2_128_GHASH`](@ref), and [`embed`](@ref) between Conway fields and
+between Conway and nimber fields.
 
 The canonical fields ``\\mathbb{F}_{2^n} \\subset \\mathbf{On}_2`` for every ``n \\le 128``
 (ADR-0005, `src/nimfield.md`): [`nim_field`](@ref), [`Nim`](@ref), with `Nimber` for ``n = 2^k``.
@@ -82,6 +83,7 @@ include("bulk.jl")
 include("bitsliced_matmul.jl")
 include("subfield.jl")
 include("polyfield.jl")
+include("polybulk.jl")
 include("inversion.jl")
 include("nimfield.jl")
 include("dynnim.jl")

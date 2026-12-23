@@ -4,6 +4,19 @@
 
 ## Done
 
+- **J1a — Bulk operations for `PolyElement`** (approved 2026-11-21 with J1a; done 2026-12-23):
+  `MulBy(c::PolyElement)` with $256 \times \lceil N/8 \rceil$ byte tables (table copy for
+  $N \le 8$, shift-XOR stepping + in-place doubling above), `ConstMulStrategy` broadcast hooks
+  (`ScalarConstMul` for $N \le 8$ and $N > 96$, `LazyMulBy` for $9 \le N \le 96$), and matrix
+  products (`matmul!`, `LinearAlgebra.mul!`, `*`) with `ScalarMatMul`, `TableMatMul`, direct
+  conversion-free `CLMulMatMul` (column path + exact Barrett reduction), and arbitrary-degree
+  Boothby–Bradshaw `BitslicedMatMul` (Karatsuba over $\mathbb{F}_2[x]$ + linear reduction mod
+  $f$; default by size via `BySizeMatMul`). Also fixed mixed-type right-constant lazy broadcast
+  operand ordering (`ConstTimes{F, Left}` / `RightMulBy`) for both `Nimber` and `PolyElement`.
+  Code `src/polybulk.jl` (with shared hooks in `src/nimber_fast.jl`, `src/bulk.jl`,
+  `src/bitsliced_matmul.jl`), note `src/polybulk.md`, tests `test/polybulk.jl`, benchmark
+  `bench/polybulk.jl`.
+
 - The site publishes the package README and implementation notes under `/julia/`. Julia Markdown
   edits trigger the Pages workflow on `main`.
 

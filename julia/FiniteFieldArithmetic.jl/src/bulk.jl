@@ -43,23 +43,26 @@ storage_layout(::Type{F}) where {F <: BinaryFieldElement} =
 # --- Multiplication by a constant -------------------------------------------------------------
 
 """
-    MulBy(c::Nimber)
+    MulBy(c::BinaryFieldElement)
 
 Multiplication by the constant `c`, prepared for many operands: `m = MulBy(c)`, then `m(x)`
-equals `c * x`, and `m.(a)` multiplies an array. ``x \\mapsto c \\otimes x`` is linear over
+equals `c * x`, and `m.(a)` multiplies an array. ``x \\mapsto c \\cdot x`` is linear over
 ``\\mathbb{F}_2``, so it is stored as byte tables: `m(x)` is one lookup per byte of `x` and XORs
-(``n/8`` lookups in ``\\mathbb{F}_{2^n}``, one for ``n \\le 8``). Setting up costs ``n``
-products and ``32 n`` XORs and ``32 n`` storage words (64 KiB at ``\\mathbb{F}_{2^{128}}``), so
-it pays for long arrays only; the measurements are in `src/bulk.md`.
+(``\\lceil n/8 \\rceil`` lookups in ``\\mathbb{F}_{2^n}``, one for ``n \\le 8``). For ``n \\le 8``
+set-up copies a column/row from the compile-time product table; above, it costs ``n`` products
+(or ``n`` shifts in a polynomial basis) and ``255 \\lceil n/8 \\rceil`` XORs and
+``256 \\lceil n/8 \\rceil`` storage words (up to 64 KiB at ``\\mathbb{F}_{2^{128}}``), so it pays
+for long arrays only; the measurements are in `src/bulk.md` and `src/polybulk.md`.
 """
-struct MulBy{N <: Nimber, T <: Unsigned} <: Function
-    c::N
+struct MulBy{F <: BinaryFieldElement, T <: Unsigned} <: Function
+    c::F
     tab::Matrix{T}
     # The only constructor: the table is built here from `c`, never passed in, so it always has
-    # 256 × sizeof(T) entries (`apply_bytes` reads it unchecked) and holds the products by `c`.
-    function MulBy(c::N) where {K, T, N <: Nimber{K, T}}
-        tab = Matrix{T}(undef, 256, sizeof(T))
-        return new{N, T}(c, mulby_tables!(tab, c))
+    # 256 × ⌈n/8⌉ entries (`apply_bytes` reads it unchecked) and holds the products by `c`.
+    function MulBy(c::F) where {F <: BinaryFieldElement}
+        T = storagetype(F)
+        tab = Matrix{T}(undef, 256, cld(degree(F), 8))
+        return new{F, T}(c, mulby_tables!(tab, c))
     end
 end
 
@@ -95,6 +98,15 @@ Base.@propagate_inbounds Base.getindex(s::StaticImages, i::Int) = s.v[i]
 
 # Operands of another type (elements of a lazy argument in a broadcast) get the scalar product.
 @inline (m::MulBy)(x) = m.c * x
+
+# Right-multiplication wrapper for `a .* c` when `a` is a lazy broadcast: identical to `MulBy`
+# on elements of `F` (field multiplication is commutative), and computes `x * c` for any other
+# operand type so non-commutative `*` preserves operand order.
+struct RightMulBy{M <: MulBy} <: Function
+    m::M
+end
+@inline (r::RightMulBy{MulBy{F, T}})(x::F) where {F <: BinaryFieldElement, T <: Unsigned} = r.m(x)
+@inline (r::RightMulBy)(x) = x * r.m.c
 
 """
     ConstMulStrategy
@@ -133,14 +145,15 @@ default for every field, with the measured break-even [`mulby_threshold`](@ref).
 struct LazyMulBy <: ConstMulStrategy
     threshold::Int
 end
-LazyMulBy(::Type{N}) where {N <: Nimber} = LazyMulBy(mulby_threshold(N))
+LazyMulBy(::Type{F}) where {F <: BinaryFieldElement} = LazyMulBy(mulby_threshold(F))
 
 """
     default_constmul_strategy(F)
 
 The [`ConstMulStrategy`](@ref) behind `c .* a` and `a .* c` for a constant `c::F` and an array
-(or lazy broadcast) `a`: [`LazyMulBy`](@ref)`(F)` for every field (`src/bulk.md`). To change it,
-redefine it for a field, e.g.
+(or lazy broadcast) `a`: [`LazyMulBy`](@ref)`(F)` for every nimber field (`src/bulk.md`), and
+for [`PolyElement`](@ref) of degree ``9 \\le N \\le 96`` (`ScalarConstMul()` for ``N \\le 8``
+and ``N > 96``, `src/polybulk.md`). To change it, redefine it for a field, e.g.
 `FiniteFieldArithmetic.default_constmul_strategy(::Type{GF2_64}) = ScalarConstMul()`.
 """
 default_constmul_strategy(::Type{N}) where {N <: Nimber} = LazyMulBy(N)
@@ -148,10 +161,12 @@ default_constmul_strategy(::Type{N}) where {N <: Nimber} = LazyMulBy(N)
 """
     mulby_threshold(F)
 
-The array length from which [`LazyMulBy`](@ref) builds tables: the smallest measured length from
-which it beat the scalar `*` in `c .* a`, `out .= c .* a` and `out .= c .* a .+ b`
-(`bench/constmul.jl`; `src/bulk.md`, "Constant times array"): 96 at GF(2) … GF(256), 768 at
-GF(2^16), 192 at GF(2^32), 256 at GF(2^64), 512 at GF(2^128).
+The array length from which [`LazyMulBy`](@ref) builds tables:
+- nimbers (measured on every level in `bench/constmul.jl`; `src/bulk.md`): 96 at GF(2) … GF(256),
+  768 at GF(2^16), 192 at GF(2^32), 256 at GF(2^64), 512 at GF(2^128);
+- polynomial-basis fields (interpolated across degree ranges from the degrees measured in
+  `bench/polybulk.jl`; `src/polybulk.md`): 512 for degrees 9–13, 256 for 14–16, 64 for 17–32,
+  128 for 33–48, 256 for 49–56, 384 for 57–64, 256 for 65–80, 512 for 81–96.
 """
 mulby_threshold(::Type{<:Nimber}) = 96
 mulby_threshold(::Type{GF2_16}) = 768
@@ -164,20 +179,26 @@ const ArrayOrLazy = Union{AbstractArray, Broadcast.Broadcasted}
 """
     const_mul_broadcasted(strategy::ConstMulStrategy, c, a)
 
-What `Broadcast.broadcasted(*, c, a)` returns for a constant `c::Nimber` and an array or lazy
-broadcast `a` under `strategy`: a lazy `Broadcasted`.
+What `Broadcast.broadcasted(*, c, a)` returns for a constant `c::BinaryFieldElement` and an array
+or lazy broadcast `a` under `strategy`: a lazy `Broadcasted`.
 """
-const_mul_broadcasted(s::ConstMulStrategy, c::Nimber, a::ArrayOrLazy) =
-    const_mul_broadcasted(s, c, a, (c, a))
-const_mul_broadcasted(s::ConstMulStrategy, a::ArrayOrLazy, c::Nimber, args::Tuple) =
-    const_mul_broadcasted(s, c, a, args)
+const_mul_broadcasted(s::ConstMulStrategy, c::BinaryFieldElement, a::ArrayOrLazy) =
+    const_mul_broadcasted(s, c, a, (c, a), Val(true))
+const_mul_broadcasted(s::ConstMulStrategy, a::ArrayOrLazy, c::BinaryFieldElement) =
+    const_mul_broadcasted(s, c, a, (a, c), Val(false))
+const_mul_broadcasted(s::ConstMulStrategy, a::ArrayOrLazy, c::BinaryFieldElement, args::Tuple) =
+    const_mul_broadcasted(s, c, a, args, Val(false))
+const_mul_broadcasted(s::ConstMulStrategy, c::BinaryFieldElement, a::ArrayOrLazy, args::Tuple) =
+    const_mul_broadcasted(s, c, a, args, Val(true))
 
-# `args` is the argument tuple as written, (c, a) or (a, c); Base's broadcast keeps its order.
-const_mul_broadcasted(::ScalarConstMul, ::Nimber, ::ArrayOrLazy, args::Tuple) =
+# `args` is the argument tuple as written, (c, a) or (a, c); `Val(Left)` records whether `c` is
+# on the left so both rewrite paths preserve operand order for mixed-type lazy broadcasts.
+const_mul_broadcasted(::ScalarConstMul, ::BinaryFieldElement, ::ArrayOrLazy, args::Tuple, ::Val) =
     Broadcast.broadcasted(Broadcast.combine_styles(args...), *, args...)
-const_mul_broadcasted(s::LazyMulBy, c::Nimber, a::ArrayOrLazy, args::Tuple) =
+const_mul_broadcasted(s::LazyMulBy, c::F, a::ArrayOrLazy, args::Tuple, ::Val{L}) where {
+        F <: BinaryFieldElement, L} =
     Broadcast.Broadcasted{ConstMulStyle{typeof(Broadcast.combine_styles(args...))}}(
-        ConstTimes(c, s.threshold), (a,))
+        ConstTimes{F, L}(c, s.threshold), (a,))
 
 # --- LazyMulBy as a broadcast style ---
 #
@@ -188,14 +209,17 @@ const_mul_broadcasted(s::LazyMulBy, c::Nimber, a::ArrayOrLazy, args::Tuple) =
 # `ConstTimes`, in the style ConstMulStyle{S} (S: the style the arguments would have had). The
 # style propagates to every enclosing node of the fused expression; `copyto!` and `copy` then
 # compare the length of the result with the thresholds once and rewrite the tree to style S, with
-# each marker replaced by Base's `*` broadcast or by a broadcast of MulBy(c).
+# each marker replaced by Base's `*` broadcast or by a broadcast of MulBy(c) (or RightMulBy).
 
-# c ⊗ x, and the threshold of LazyMulBy. Callable, so an unrewritten tree is still correct.
-struct ConstTimes{N <: Nimber} <: Function
-    c::N
+# c ⋅ x (Left = true) or x ⋅ c (Left = false), and the threshold of LazyMulBy. Callable, so an
+# unrewritten tree is still correct.
+struct ConstTimes{F <: BinaryFieldElement, Left} <: Function
+    c::F
     threshold::Int
 end
-@inline (t::ConstTimes)(x) = t.c * x
+ConstTimes(c::F, threshold::Int) where {F <: BinaryFieldElement} = ConstTimes{F, true}(c, threshold)
+@inline (t::ConstTimes{F, true})(x) where {F} = t.c * x
+@inline (t::ConstTimes{F, false})(x) where {F} = x * t.c
 
 struct ConstMulStyle{S <: Broadcast.BroadcastStyle} <: Broadcast.BroadcastStyle end
 
@@ -217,8 +241,11 @@ unwrap_constmul(bc::Broadcast.Broadcasted{ConstMulStyle{S}}, v::Val) where {S} =
 unwrap_args(args::Tuple, v::Val) = map(x -> unwrap_constmul(x, v), args)
 # (function, arguments) of a rewritten node
 unwrap_node(f, args::Tuple, ::Val) = (f, args)
-unwrap_node(t::ConstTimes, args::Tuple, ::Val{true}) = (MulBy(t.c), args)
-unwrap_node(t::ConstTimes, args::Tuple, ::Val{false}) = (*, (t.c, args...))
+unwrap_node(t::ConstTimes{F, true}, args::Tuple, ::Val{true}) where {F} = (MulBy(t.c), args)
+unwrap_node(t::ConstTimes{F, false}, args::Tuple, ::Val{true}) where {F} =
+    (RightMulBy(MulBy(t.c)), args)
+unwrap_node(t::ConstTimes{F, true}, args::Tuple, ::Val{false}) where {F} = (*, (t.c, args...))
+unwrap_node(t::ConstTimes{F, false}, args::Tuple, ::Val{false}) where {F} = (*, (args..., t.c))
 
 # The largest threshold of the markers in a tree (tables are used only if the result reaches it).
 max_threshold(_) = 0
@@ -244,30 +271,31 @@ Base.copy(bc::Broadcast.Broadcasted{<:ConstMulStyle}) =
     length(bc) >= max_threshold(bc) ? unwrapped_copy(bc, Val(true)) : unwrapped_copy(bc, Val(false))
 
 # The hooks. Only arrays whose element type is that of the constant, and lazy arguments (whose
-# element type is not known here; MulBy falls back to `*` for other operands).
+# element type is not known here; MulBy / RightMulBy fall back to `*` for other operands).
 Broadcast.broadcasted(::typeof(*), c::N, a::AbstractArray{N}) where {N <: Nimber} =
-    const_mul_broadcasted(default_constmul_strategy(N), c, a, (c, a))
+    const_mul_broadcasted(default_constmul_strategy(N), c, a, (c, a), Val(true))
 Broadcast.broadcasted(::typeof(*), a::AbstractArray{N}, c::N) where {N <: Nimber} =
-    const_mul_broadcasted(default_constmul_strategy(N), c, a, (a, c))
+    const_mul_broadcasted(default_constmul_strategy(N), c, a, (a, c), Val(false))
 Broadcast.broadcasted(::typeof(*), c::N, a::Broadcast.Broadcasted) where {N <: Nimber} =
-    const_mul_broadcasted(default_constmul_strategy(N), c, a, (c, a))
+    const_mul_broadcasted(default_constmul_strategy(N), c, a, (c, a), Val(true))
 Broadcast.broadcasted(::typeof(*), a::Broadcast.Broadcasted, c::N) where {N <: Nimber} =
-    const_mul_broadcasted(default_constmul_strategy(N), c, a, (a, c))
+    const_mul_broadcasted(default_constmul_strategy(N), c, a, (a, c), Val(false))
 
 # --- Matrix products --------------------------------------------------------------------------
 
 """
     MatMulStrategy
 
-How a matrix product over a nimber field is computed by [`matmul!`](@ref) (and hence by `*` and
-`LinearAlgebra.mul!`, through [`default_matmul_strategy`](@ref)). All strategies give the same
-result:
+How a matrix product over a binary field (`Nimber` or `PolyElement`) is computed by
+[`matmul!`](@ref) (and hence by `*` and `LinearAlgebra.mul!`, through
+[`default_matmul_strategy`](@ref)). All strategies give the same result:
 
 - [`ScalarMatMul`](@ref): the textbook loops with a scalar [`MulStrategy`](@ref).
 - [`TableMatMul`](@ref): multiplication-by-constant tables ([`MulBy`](@ref)) per entry of `B`.
 - [`CLMulMatMul`](@ref): carry-less products in the polynomial basis with one reduction per
-  entry of the result.
-- [`BitslicedMatMul`](@ref): ``n`` bit matrices and ``3^K`` products over ``\\mathbb{F}_2``.
+  entry of the result (direct, without basis conversions, for [`PolyElement`](@ref)).
+- [`BitslicedMatMul`](@ref): ``n`` bit matrices and Karatsuba / nimber-recursion products over
+  ``\\mathbb{F}_2``.
 - [`BySizeMatMul`](@ref): one of two strategies, chosen by the size of the product (the
   defaults).
 """
@@ -297,14 +325,17 @@ struct TableMatMul <: MatMulStrategy end
 """
     CLMulMatMul()
 
-The product in the polynomial basis of [`CLMul`](@ref) (``\\mathbb{F}_{2^n}``, ``n \\ge 16``): both
-matrices are converted once, every entry of the result is a sum of carry-less products, which is
-reduced modulo ``f`` and converted back once (reduction is linear, so it commutes with the sum).
-For a vector or two columns and a large `A` ([`clmul_by_columns`](@ref)) `A` is not converted
-as a whole: it is read column by column in storage order and each entry converted on the fly,
-with the unreduced sums kept per row of the result (FF-P2, `src/bulk.md`).
-Needs `PCLMULQDQ` ([`has_pclmul`](@ref)); without it it computes as
-`ScalarMatMul(MulTable())`, and up to ``\\mathbb{F}_{256}`` as [`TableMatMul`](@ref).
+The product in the polynomial basis of [`CLMul`](@ref): unreduced carry-less products are summed
+(XOR) per entry of the result and reduced modulo ``f`` once (reduction is linear, so it commutes
+with the sum).
+
+- For nimbers (``\\mathbb{F}_{2^n}``, ``n \\ge 16``): both matrices are converted once (or `A` on
+  the fly in [`clmul_by_columns`](@ref) for 1–2 columns and large `A`, `src/bulk.md`). Up to
+  ``\\mathbb{F}_{256}`` computes as [`TableMatMul`](@ref); without `PCLMULQDQ` as
+  `ScalarMatMul(MulTable())`.
+- For [`PolyElement`](@ref) (every degree ``1 \\le N \\le 128``): no basis conversions; sums
+  column by column and applies one exact Barrett reduction per entry (`src/polybulk.md`). Without
+  `PCLMULQDQ` computes as `ScalarMatMul(default_strategy(P))`.
 """
 struct CLMulMatMul <: MatMulStrategy end
 
@@ -316,10 +347,10 @@ struct CLMulMatMul <: MatMulStrategy end
 Store the matrix product `A * B` in `C` (overwriting it), computed with `strategy`. `B` and `C`
 may be vectors. `C` must not share memory with `A` or `B`.
 """
-function matmul!(s::MatMulStrategy, C::StridedVecOrMat{N}, A::StridedMatrix{N},
-                 B::StridedVecOrMat{N}) where {N <: Nimber}
+function matmul!(s::MatMulStrategy, C::StridedVecOrMat{F}, A::StridedMatrix{F},
+                 B::StridedVecOrMat{F}) where {F <: BinaryFieldElement}
     check_matmul(C, A, B)
-    fill!(C, zero(N))
+    fill!(C, zero(F))
     return matmul_add!(s, C, A, B)
 end
 
@@ -334,8 +365,8 @@ end
 
 @stable default_mode = "error" begin
     # C += A B, ScalarMatMul.
-    function matmul_add!(sm::ScalarMatMul, C::StridedVecOrMat{N}, A::StridedMatrix{N},
-                         B::StridedVecOrMat{N}) where {N <: Nimber}
+    function matmul_add!(sm::ScalarMatMul, C::StridedVecOrMat{F}, A::StridedMatrix{F},
+                         B::StridedVecOrMat{F}) where {F <: BinaryFieldElement}
         s = sm.strategy
         @inbounds for j in axes(B, 2), k in axes(A, 2)
             b = B[k, j]
@@ -435,15 +466,15 @@ end
 
 # Unreduced sums of carry-less products, for clmul_columns_add!: the accumulator type of an
 # n-bit field, its zero, a multiply-accumulate, and the reduction to n bits.
-poly_acc_type(::Type{<:Union{UInt16, UInt32}}) = UInt64     # products of degree < 2n - 1 ≤ 63
+poly_acc_type(::Type{<:Union{UInt8, UInt16, UInt32}}) = UInt64     # products of degree < 2n - 1 ≤ 63
 poly_acc_type(::Type{UInt64}) = UInt128
-poly_acc_type(::Type{UInt128}) = NTuple{3, UInt128}         # Karatsuba's three partial products
-poly_acc_zero(::Type{<:Union{UInt16, UInt32}}) = zero(UInt64)
+poly_acc_type(::Type{UInt128}) = NTuple{3, UInt128}                 # Karatsuba's three partial products
+poly_acc_zero(::Type{<:Union{UInt8, UInt16, UInt32}}) = zero(UInt64)
 poly_acc_zero(::Type{UInt64}) = zero(UInt128)
 poly_acc_zero(::Type{UInt128}) = (zero(UInt128), zero(UInt128), zero(UInt128))
 
 @stable default_mode = "error" begin
-    @inline poly_mac(acc::UInt64, a::T, b::T) where {T <: Union{UInt16, UInt32}} =
+    @inline poly_mac(acc::UInt64, a::T, b::T) where {T <: Union{UInt8, UInt16, UInt32}} =
         acc ⊻ (clmul64_unchecked(a % UInt64, b % UInt64) % UInt64)
     @inline poly_mac(acc::UInt128, a::UInt64, b::UInt64) = acc ⊻ clmul64_unchecked(a, b)
     @inline function poly_mac(acc::NTuple{3, UInt128}, a::UInt128, b::UInt128)
@@ -525,11 +556,11 @@ function LinearAlgebra.mul!(C::StridedVector{N}, A::StridedMatrix{N}, B::Strided
     return mul_add_scaled!(C, A, B, α, β)
 end
 
-function mul_add_scaled!(C::StridedVecOrMat{N}, A, B, α, β) where {N <: Nimber}
+function mul_add_scaled!(C::StridedVecOrMat{F}, A, B, α, β) where {F <: BinaryFieldElement}
     check_matmul(C, A, B)
-    s = default_matmul_strategy(N)
+    s = default_matmul_strategy(F)
     if iszero(β)
-        fill!(C, zero(N))
+        fill!(C, zero(F))
     elseif !isone(β)
         C .*= β
     end
@@ -863,18 +894,24 @@ function pack!(P::Matrix{UInt64}, a::AbstractVector{N}, ::Val{n}) where {N <: Ni
     return P
 end
 
-# y[1:n] = the n planes of the 64 elements a[first], …, a[first + 63]. GF(2^128): the two 64-bit
-# halves of the elements are two 64 × 64 bit matrices, transposed separately (a tuple of 128
-# words would leave registers and, past 32 elements, Base's tuple code allocates).
+# Compile-time power-of-two padding widths for arbitrary degrees 1 ≤ n ≤ 128.
+@generated pow2_pad(::Val{n}) where {n} = :(Val($(nextpow(2, n))))
+@generated high_plane_vals(::Val{n}) where {n} = :((Val($(n - 64)), Val($(nextpow(2, n - 64)))))
+
+# y[1:n] = the n planes of the 64 elements a[first], …, a[first + 63]. For n ≤ 64 we pad to
+# nextpow(2, n) (higher bits of valid elements are zero) and keep the first n planes. Above 64
+# the low 64 bits and the high n - 64 bits are transposed separately (a tuple of 128 words would
+# leave registers and, past 32 elements, Base's tuple code allocates).
 @inline function block_planes!(y::AbstractVector{UInt64}, a::AbstractVector, first::Int,
-                               ::Val{n}) where {n}
-    store_tuple!(y, 0, transpose_gathered(gather_block(a, first, Val(n), 0)))
-    return y
-end
-@inline function block_planes!(y::AbstractVector{UInt64}, a::AbstractVector, first::Int,
-                               ::Val{128})
-    store_tuple!(y, 0, transpose_gathered(gather_block(a, first, Val(64), 0)))
-    store_tuple!(y, 64, transpose_gathered(gather_block(a, first, Val(64), 64)))
+                               v::Val{n}) where {n}
+    if n <= 64
+        t = transpose_gathered(gather_block(a, first, pow2_pad(v), 0))
+        store_tuple_prefix!(y, 0, t, v)
+    else
+        vh, vp = high_plane_vals(v)
+        store_tuple!(y, 0, transpose_gathered(gather_block(a, first, Val(64), 0)))
+        store_tuple_prefix!(y, 64, transpose_gathered(gather_block(a, first, vp, 64)), vh)
+    end
     return y
 end
 @inline function store_tuple!(y::AbstractVector{UInt64}, o::Int, x::NTuple{n, UInt64}) where {n}
@@ -883,8 +920,17 @@ end
     end
     return y
 end
+@inline function store_tuple_prefix!(y::AbstractVector{UInt64}, o::Int, x::NTuple{P2, UInt64},
+                                     ::Val{n}) where {P2, n}
+    for j in 1:n
+        @inbounds y[firstindex(y) + o + j - 1] = x[j]
+    end
+    return y
+end
 @inline load_tuple(y::AbstractVector{UInt64}, o::Int, ::Val{n}) where {n} =
     ntuple(j -> @inbounds(y[firstindex(y) + o + j - 1]), Val(n))
+@inline load_padded_tuple(y::AbstractVector{UInt64}, o::Int, ::Val{n}, ::Val{P2}) where {n, P2} =
+    ntuple(j -> j <= n ? @inbounds(y[firstindex(y) + o + j - 1]) : zero(UInt64), Val(P2))
 
 # Row k + 1 = Σ_i element (n i + k) << (n i), of the element's bits from `shift` on: the stages
 # j ≥ n of the transpose.
@@ -916,16 +962,28 @@ function unpack!(a::AbstractVector{N}, P::Matrix{UInt64}, ::Val{n}) where {N <: 
 end
 
 # The inverse of block_planes!: a[first], …, a[first + 63] from their n planes y[1:n].
-@inline block_from_planes!(a::AbstractVector, first::Int, y::AbstractVector{UInt64},
-                           ::Val{n}) where {n} =
-    scatter_block!(a, transpose_gathered(load_tuple(y, 0, Val(n))), first)   # an involution
-@inline function block_from_planes!(a::AbstractVector{N}, first::Int, y::AbstractVector{UInt64},
-                                    ::Val{128}) where {N}
-    lo = transpose_gathered(load_tuple(y, 0, Val(64)))
-    hi = transpose_gathered(load_tuple(y, 64, Val(64)))
-    for k in 0:63
-        x = (UInt128(hi[k + 1]) << 64) | UInt128(lo[k + 1])
-        @inbounds a[first + k] = unsafe_frombits(N, x % storagetype(N))
+@inline function block_from_planes!(a::AbstractVector{F}, first::Int, y::AbstractVector{UInt64},
+                                    v::Val{n}) where {F, n}
+    if n <= 64
+        vp = pow2_pad(v)
+        scatter_block!(a, transpose_gathered(load_padded_tuple(y, 0, v, vp)), first)
+    else
+        vh, vp = high_plane_vals(v)
+        lo = transpose_gathered(load_tuple(y, 0, Val(64)))
+        hi = transpose_gathered(load_padded_tuple(y, 64, vh, vp))
+        scatter_block_wide!(a, lo, hi, first)
+    end
+    return a
+end
+@inline function scatter_block_wide!(a::AbstractVector{F}, lo::NTuple{64, UInt64},
+                                     hi::NTuple{P2, UInt64}, first::Int) where {F, P2}
+    T = storagetype(F)
+    m = P2 == 64 ? ~zero(UInt64) : (one(UInt64) << P2) - one(UInt64)
+    for i in 0:(64 ÷ P2 - 1), r in 0:(P2 - 1)
+        k = P2 * i + r
+        hb = (hi[r + 1] >> (P2 * i)) & m
+        x = (UInt128(hb) << 64) | UInt128(lo[k + 1])
+        @inbounds a[first + k] = unsafe_frombits(F, x % T)
     end
     return a
 end

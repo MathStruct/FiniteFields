@@ -7,11 +7,16 @@
     BitslicedMatMul()
 
 The matrix product on bitsliced matrices: both factors are split into ``n`` bit matrices (plane
-``j`` holds bit ``j`` of every entry), and the product is the recursion of [`Recursive`](@ref)
-evaluated on whole matrices, since every step of it is bilinear or linear: ``3^K`` matrix
-products over ``\\mathbb{F}_2`` at ``\\mathbb{F}_{2^{2^K}}``, each by the method of the Four
-Russians (byte tables of sums of rows). Converts once per product. Fast for large matrices over
-small fields; measurements in `src/bitsliced_matmul.md`.
+``j`` holds bit ``j`` of every entry), multiplied over ``\\mathbb{F}_2`` by the method of the
+Four Russians (byte tables of sums of rows):
+
+- for nimbers (``\\mathbb{F}_{2^{2^K}}``): the recursion of [`Recursive`](@ref) on whole bit
+  matrices, ``3^K`` products over ``\\mathbb{F}_2`` (`src/bitsliced_matmul.md`);
+- for [`PolyElement`](@ref) (any ``1 \\le N \\le 128``): Karatsuba polynomial multiplication over
+  ``\\mathbb{F}_2[x]`` followed by linear reduction modulo ``f`` (`src/polybulk.md`).
+
+Converts once per product. Fast for large matrices; measurements in `src/bitsliced_matmul.md`
+and `src/polybulk.md`.
 """
 struct BitslicedMatMul <: MatMulStrategy end
 
@@ -42,8 +47,8 @@ The strategy `s` uses for an ``m \\times p`` times ``p \\times q`` product: `s.l
 choose_matmul(s::BySizeMatMul, m::Integer, p::Integer, q::Integer) =
     min(m, p, q) >= s.threshold ? s.large : s.small
 
-function matmul_add!(s::BySizeMatMul, C::StridedVecOrMat{N}, A::StridedMatrix{N},
-                     B::StridedVecOrMat{N}) where {N <: Nimber}
+function matmul_add!(s::BySizeMatMul, C::StridedVecOrMat{F}, A::StridedMatrix{F},
+                     B::StridedVecOrMat{F}) where {F <: BinaryFieldElement}
     if min(size(A, 1), size(A, 2), size(B, 2)) >= s.threshold   # two concrete calls, no Union
         return matmul_add!(s.large, C, A, B)
     else
@@ -71,8 +76,9 @@ bitsliced_threshold(::Type{GF2_128}) = 384
 
 The [`MatMulStrategy`](@ref) behind `*` and `LinearAlgebra.mul!` for matrices over `F`: a
 [`BySizeMatMul`](@ref) with [`BitslicedMatMul`](@ref) from [`bitsliced_threshold`](@ref)`(F)`
-on, and below it [`TableMatMul`](@ref) up to ``\\mathbb{F}_{256}``, [`CLMulMatMul`](@ref) above.
-Chosen by the benchmarks in `bench/` (`src/bulk.md`, `src/bitsliced_matmul.md`).
+on, and below it [`TableMatMul`](@ref) up to ``\\mathbb{F}_{256}`` / [`CLMulMatMul`](@ref) above
+for nimbers, or [`CLMulMatMul`](@ref) at every degree for [`PolyElement`](@ref). Chosen by the
+benchmarks in `bench/` (`src/bulk.md`, `src/bitsliced_matmul.md`, `src/polybulk.md`).
 """
 default_matmul_strategy(::Type{F}) where {F <: Nimber} =
     BySizeMatMul(small_matmul_strategy(F), BitslicedMatMul(), bitsliced_threshold(F))
@@ -105,11 +111,11 @@ const ZERO4 = Word4(ntuple(_ -> VecElement(zero(UInt64)), Val(LANES)))
     end
 
     # The planes of a matrix, rows packed: left layout.
-    function left_planes(A::AbstractVecOrMat{N}, ::Val{n}) where {N <: Nimber, n}
+    function left_planes(A::AbstractVecOrMat{F}, ::Val{n}) where {F <: BinaryFieldElement, n}
         m, p = size(A, 1), size(A, 2)
         nw = cld(p, 64)
         L = Array{UInt64, 3}(undef, nw, m, n)
-        buf = zeros(N, 64)
+        buf = zeros(F, 64)
         for w in 1:nw, i in 1:m
             row_block!(buf, A, i, 64 * (w - 1))
             block_planes!(view(L, w, i, :), buf, 1, Val(n))
@@ -118,11 +124,11 @@ const ZERO4 = Word4(ntuple(_ -> VecElement(zero(UInt64)), Val(LANES)))
     end
 
     # The planes of a matrix in the right layout, with `rows` ≥ size(B, 1) rows (zeros below).
-    function right_planes(B::AbstractVecOrMat{N}, rows::Int, ::Val{n}) where {N <: Nimber, n}
+    function right_planes(B::AbstractVecOrMat{F}, rows::Int, ::Val{n}) where {F <: BinaryFieldElement, n}
         p, q = size(B, 1), size(B, 2)
         nc = cld(q, 64 * LANES)
         U = zeros(UInt64, LANES * nc, rows, n)
-        buf = zeros(N, 64)
+        buf = zeros(F, 64)
         for w in 1:cld(q, 64), k in 1:p
             row_block!(buf, B, k, 64 * (w - 1))
             block_planes!(view(U, w, k, :), buf, 1, Val(n))

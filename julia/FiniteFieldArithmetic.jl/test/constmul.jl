@@ -126,6 +126,23 @@ end
     @test MulBy(c)(GF2(1)) == c
 end
 
+struct NimNonCommTag end
+Base.:*(::NimNonCommTag, ::Nimber) = 1
+Base.:*(::Nimber, ::NimNonCommTag) = 2
+
+@testset "lazy mixed-type broadcasts preserve operand order (Nimber)" begin
+    for F in (GF256, GF2_16, GF2_64)
+        c = one(F)
+        for n in (1, 10, 1000)
+            xs = fill(NimNonCommTag(), n)
+            @test all(==(1), xs .* c)
+            @test all(==(1), identity.(xs) .* c)
+            @test all(==(2), c .* xs)
+            @test all(==(2), c .* identity.(xs))
+        end
+    end
+end
+
 # Allocations: the scalar strategy and the lazy one below the threshold allocate nothing in fused
 # expressions; above the threshold the lazy one allocates its tables only (256 B at GF(256) …
 # 64 KiB at GF(2^128)).

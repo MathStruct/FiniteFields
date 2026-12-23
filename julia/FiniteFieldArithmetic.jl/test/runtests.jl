@@ -12,6 +12,7 @@ const SUITES = [
         ("polynomial-basis and Conway fields (J1a)", "conway.jl"),
         ("pseudo-Conway fields from On_2 (J1a)", "pseudo_conway.jl"),
         ("table strategies for small polynomial-basis fields (J1a)", "polytables.jl"),
+        ("bulk and array operations for polynomial-basis fields (J1a)", "polybulk.jl"),
         ("inversion strategies (J3)", "inversion.jl"),
         ("rank-encoded fields GF(2^n) in On_2 (J10)", "nimfield.jl"),
         ("dynamic degrees DynNim (J11)", "dynnim.jl"),

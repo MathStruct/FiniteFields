@@ -4,11 +4,11 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-23, on **`dev-danielb`**. Reconciled `origin/main` (icosahedrite site
-engine and R3 ancestry merge) and `origin/dev-danielb` (R14 protocol and R15–R22 learning plan)
-with the split backlog on `dev-danielb`, and completed **R12** (finishing the approved
-subfield-geometry round J12–J16, R7–R12). R13, R14, and R15–R22 in [[Backlog - Research]] await
-maintainer approval.
+**Last updated:** 2026-12-23, on **`dev-danielb`**. Implemented **J1a bulk operations for
+`PolyElement`** (`MulBy`, `ConstMulStrategy` in `c .* a`, `matmul!`/`mul!`/`*` with direct
+`CLMulMatMul` and Boothby–Bradshaw `BitslicedMatMul` across degrees 1–128, plus fixed mixed-type
+right-constant lazy broadcast ordering for both `Nimber` and `PolyElement`). R13, R14, and
+R15–R22 in [[Backlog - Research]] await maintainer approval.
 
 ## Stage
 
@@ -40,6 +40,34 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **J1a — bulk operations for `PolyElement`** (2026-12-23, on `dev-danielb`; maintainer:
+  "Implement the next item!", item 1 of the approved "Next" list). `src/polybulk.jl`, note
+  `src/polybulk.md`, tests `test/polybulk.jl`, benchmark `bench/polybulk.jl`, plus shared
+  generalizations in `src/nimber_fast.jl`, `src/bulk.jl`, `src/bitsliced_matmul.jl` and
+  `@test_opt` checks in `test/jet.jl`.
+  - `MulBy(c::PolyElement)` with $256 \times \lceil N/8 \rceil$ byte tables (for $N \le 8$, copies
+    from `poly_mul_table`; for $N > 8$, steps $c \cdot x^k \bmod f$ by shifts and conditional XORs
+    and fills columns by doubling with zero temporaries). `ConstMulStrategy` hooks for `c .* a`
+    / `a .* c` / `c * a`: `ScalarConstMul()` for $N \le 8$ and $N > 96$, `LazyMulBy(P)` for
+    $9 \le N \le 96$ with thresholds interpolated from `bench/polybulk.jl` (`64`–`512`). Also
+    fixed a mixed-type operand-order bug in `ConstTimes` / `RightMulBy` for right-constant lazy
+    broadcasts (`identity.(a) .* c`) across both `Nimber` and `PolyElement` (caught by Codex
+    review; regression tests in `test/polybulk.jl` and `test/constmul.jl`).
+  - Matrix products (`matmul!`, `LinearAlgebra.mul!`, `*`) for every `PolyElement{N, T, F}`
+    ($1 \le N \le 128$): `ScalarMatMul`, `TableMatMul`, direct `CLMulMatMul` (no basis
+    conversions, single exact Barrett reduction per entry; column path beat transposed on all 200
+    measured `matvec` shapes by up to 14.3× and 135/143 square shapes, so `clmul_by_columns` is
+    always `true`), and Boothby–Bradshaw `BitslicedMatMul` (arbitrary-$N$ padded delta-swap
+    packing + Karatsuba polynomial multiplication over $\mathbb{F}_2[x]$ on Four-Russians bit
+    matrices + in-place linear reduction mod $f$, up to 92× faster than `CLMulMatMul` at $N=1$
+    and 30× at $N=8$, $n=512$). `default_matmul_strategy` is `BySizeMatMul(CLMulMatMul(),
+    BitslicedMatMul(), bitsliced_threshold(P))` (`32`–`384`, dropping from `384` at $N=64$ to
+    `192` at $N=65$ where `CLMul` switches to Karatsuba).
+  - Verified: full `Pkg.test()` passes locally on Julia 1.13.1 (`znver4`), Aqua + JET clean,
+    `site/build.sh` clean, and two independent read-only Codex (`gpt-6.3-astra`) review passes
+    completed. **Not checked:** CI (`julia.yml` / `full-ci`); Julia 1.11; CPUs without
+    `PCLMULQDQ` beyond the software-fallback unit tests; rectangular `BitslicedMatMul`
+    thresholds; `BitslicedVector` (stays nimber-only).
 - **R12 — the two research notes after R7–R11** (2026-12-23, on `dev-danielb`; completes the
   approved round J12–J16, R7–R12). In [[Subfield-guided learning]]: replaced the Galois-orbit
   conjecture with the multiplicative-metric obstruction theorem ($x^{2^n - 1} = 1 \implies |x| = 1$,
@@ -453,15 +481,19 @@ MathStruct. Details in git and [[Backlog - Done|Done]].
 
 ## Next
 
-Within the approved J1a (Backlog, "J1a — Representations, remaining"): bulk operations for
-`PolyElement` can go ahead (Conway → Conway embeddings by byte tables, pseudo-Conway fields and
-table strategies for small degrees: done). Approved at low priority: option (c), all $n$
-isomorphisms between any `poly_field` (AES, GHASH) and the compatible system, with `embed`
-using the one of least rank. Within J8b only ARM `PMULL` and GPU kernels remain
-(not doable in this container).
-
 Within the approved J3 (Backlog, "J3 — remaining"): division by Euclid directly, a faster
 Euclid, bulk inversion (Montgomery's trick).
+
+Within the approved J10 (Backlog, "J10 — Rank-encoded fields, remaining"): faster
+`minimal_degree`/`hash` (Frobenius-power byte tables per maximal divisor; now 1.7 µs at
+$n = 126$) and bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`.
+
+Within the approved J1a (Backlog, "J1a — Representations, remaining"): bulk operations for
+`PolyElement`, Conway → Conway embeddings by byte tables, pseudo-Conway fields and table
+strategies for small degrees are all done. Remaining at low priority: option (c), all $n$
+isomorphisms between any `poly_field` (AES, GHASH) and the compatible system, with `embed`
+using the one of least rank. Within J8b only ARM `PMULL` and GPU kernels remain (not doable in
+this container).
 
 **The subfield-geometry round (Backlog R7–R12 and J12–J16), approved 2026-12-17** (maintainer:
 "The round J12–J16 and R7–R12 is approved, start with J12"), is **complete** (J12–J16 and R7–R12
@@ -469,10 +501,10 @@ all done). No new Python. `research/finite_learning/checks.py` stays untouched a
 Julia test in `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames
 pending a naming decision.
 
-The next approved items in the backlog are the remaining sub-items of **J1a** (bulk operations for
-`PolyElement`; low-priority AES/GHASH isomorphisms), **J3** (direct Euclid division, faster Euclid,
-bulk inversion via Montgomery's trick), and **J10** (faster `minimal_degree`/`hash`, bulk
-operations for `Nim`).
+The next approved items in the backlog are the remaining sub-items of **J3** (direct Euclid
+division, faster Euclid, bulk inversion via Montgomery's trick), **J10** (faster
+`minimal_degree`/`hash`, bulk operations for `Nim`), and low-priority **J1a** option (c)
+(AES/GHASH isomorphisms).
 
 Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
 **R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
@@ -526,8 +558,9 @@ every element.
 
 ## Open questions for the maintainer
 
-00. **Next:** within the approved J10, faster `minimal_degree`/`hash` and bulk operations for
-   `Nim` remain (Backlog). Within J1a: bulk operations for `PolyElement`, and (low priority) the AES/GHASH isomorphisms, option (c).
+00. **Next:** within the approved J3, direct Euclid division, faster Euclid and bulk inversion
+   (Montgomery's trick) remain (Backlog). Within J10: faster `minimal_degree`/`hash` and bulk
+   operations for `Nim`. Within J1a: only the low-priority AES/GHASH isomorphisms, option (c).
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
    J9b for Conway fields. Julia 1.10 support dropped (floor 1.11) because the tests stall there
    (FF-P5, open); say if 1.10 matters and it should be investigated.

@@ -256,7 +256,7 @@ end
 byte_tables(img::AbstractVector{T}) where {T <: Unsigned} =
     byte_tables!(Matrix{T}(undef, 256, sizeof(T)), img)
 function byte_tables!(tab::Matrix{T}, img::AbstractVector{T}) where {T <: Unsigned}
-    @inbounds for j in 0:(sizeof(T) - 1)
+    @inbounds for j in 0:(size(tab, 2) - 1)
         tab[1, j + 1] = zero(T)
         for b in 1:255
             tab[b + 1, j + 1] = tab[(b & (b - 1)) + 1, j + 1] ⊻ img[8j + trailing_zeros(b) + 1]
@@ -341,13 +341,15 @@ const PolyLevel = Union{Val{6}, Val{7}}
 const CLMulTableLevel = Union{TableLevel, Val{4}, Val{5}}
 
 @stable default_mode = "error" begin
-    @inline function apply_bytes(tab::Matrix{T}, x::T) where {T <: Unsigned}
+    @inline function apply_bytes(tab::Matrix{T}, x::T, ::Val{B}) where {T <: Unsigned, B}
         r = zero(T)
-        for j in 1:sizeof(T)
+        for j in 1:B
             r ⊻= @inbounds tab[Int((x >> (8 * (j - 1))) % UInt8) + 1, j]
         end
         return r
     end
+    @inline apply_bytes(tab::Matrix{T}, x::T) where {T <: Unsigned} =
+        apply_bytes(tab, x, Val(sizeof(T)))
 
     # Nimber bits ↦ coordinates in the basis 1, α, …, α^(n-1), and back.
     @inline to_poly(x::T) where {T <: Unsigned} = apply_bytes(to_table(T), x)

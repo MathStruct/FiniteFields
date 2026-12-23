@@ -17,9 +17,10 @@
     of 2026-11-21, approved as low priority ("I'm ok with (c) however … I do not care about
     cryptography that much"): `isomorphisms(G, F)` gives all $n$, ordered by the rank of the
     image of $x$, and `embed` uses the one of least rank;
-  - bulk operations (`MulBy`, matrix products) for `PolyElement`;
   - whether Conway fields of different degrees should promote (and compare equal) through
     `embed`, as nimbers do; that needs `hash` through the smallest subfield (J9b).
+  (Bulk operations for `PolyElement` — `MulBy`, `ConstMulStrategy`, matrix products — done
+  2026-12-23, see *Done*.)
 - **J1b — Arbitrary $n$:** a function (or macro, if a function cannot give type stability) that
   constructs $\mathbb{F}_{2^n}$ for any $n$: picks the smallest fitting `UInt` for $n \le 128$,
   multi-word storage above; finds an irreducible polynomial (low-weight trinomial or pentanomial

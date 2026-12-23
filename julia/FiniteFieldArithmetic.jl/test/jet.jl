@@ -195,4 +195,43 @@ using JET, Test
         v = BitslicedVector(fill(F(3), 70))
         @test_opt mul_elementwise!(v, v, v)
     end
+    # bulk operations for polynomial-basis fields (J1a)
+    for P in (conway_field(Val(1)), conway_field(Val(3)), conway_field(Val(8)), GF256_AES,
+              conway_field(Val(12)), conway_field(Val(17)), conway_field(Val(32)),
+              conway_field(Val(64)), conway_field(Val(65)), conway_field(Val(69)), GF2_128_GHASH)
+        x = one(P)
+        A, B, C = fill(x, 3, 3), fill(x, 3, 3), fill(x, 3, 3)
+        @test_opt MulBy(x)
+        m = MulBy(x)
+        @test_opt m(x)
+        rm = FiniteFieldArithmetic.RightMulBy(m)
+        @test_opt rm(x)
+        @test_opt m(FieldPoly(P[x]))                   # mixed-operand fallback (left & right)
+        @test_opt rm(FieldPoly(P[x]))
+        for s in (ScalarMatMul(FiniteFieldArithmetic.default_strategy(P)), TableMatMul(),
+                  CLMulMatMul(), BitslicedMatMul(), default_matmul_strategy(P),
+                  BySizeMatMul(CLMulMatMul(), BitslicedMatMul(), 2))
+            @test_opt matmul!(s, C, A, B)
+        end
+        @test_opt A * B
+        @test_opt FiniteFieldArithmetic.LinearAlgebra.mul!(C, A, B, true, false)
+        @test_opt FiniteFieldArithmetic.LinearAlgebra.mul!(C, A, B, x, x)
+        @test_opt FiniteFieldArithmetic.LinearAlgebra.mul!(C, A, B, true, x)
+        v, w = fill(x, 3), fill(x, 3)
+        @test_opt matmul!(CLMulMatMul(), w, A, v)
+        @test_opt matmul!(BitslicedMatMul(), w, A, v)
+        @test_opt A * v
+        @test_opt FiniteFieldArithmetic.LinearAlgebra.mul!(w, A, v, x, true)
+        @test_opt matmul!(CLMulMatMul(), view(C, 1:2:3, :), view(A, 1:2:3, :), B)
+        a = fill(x, 70)
+        for s in (ScalarConstMul(), LazyMulBy(0), LazyMulBy(typemax(Int)))
+            @test_opt const_mul_broadcasted(s, x, a)
+            @test_opt const_mul_broadcasted(s, a, x)
+            @test_opt Base.Broadcast.materialize(const_mul_broadcasted(s, x, a))
+            @test_opt Base.Broadcast.materialize(const_mul_broadcasted(s, a, x))
+        end
+        @test_opt Base.Broadcast.materialize!(similar(a),
+            Base.Broadcast.broadcasted(+, const_mul_broadcasted(LazyMulBy(50), x, a), a))
+        @test_opt x * a
+    end
 end

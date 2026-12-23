@@ -19,9 +19,10 @@
 > mathlib: [`AdjoinRoot.instField`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AdjoinRoot.html#AdjoinRoot.instField)
 > (`AdjoinRoot f` is a field for irreducible `f`); mathlib has no Conway polynomials. Not
 > formalized here.
-> code: `src/polyfield.jl`, `src/conway_table.jl` (generated, provenance in its header).
-> tests: `test/conway.jl`, `test/polytables.jl`. benchmarks: `bench/polyfield.jl`,
-> `bench/polytables.jl`.
+> code: `src/polyfield.jl`, `src/polybulk.jl` (bulk operations: `MulBy`, `c .* a`, matrix products,
+> documented in `src/polybulk.md`), `src/conway_table.jl` (generated, provenance in its header).
+> tests: `test/conway.jl`, `test/polytables.jl`, `test/polybulk.jl`. benchmarks: `bench/polyfield.jl`,
+> `bench/polytables.jl`, `bench/polybulk.jl`.
 
 ## The type
 
