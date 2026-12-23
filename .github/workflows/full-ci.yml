@@ -17,7 +17,7 @@ jobs:
   julia:
     uses: ./.github/workflows/julia.yml
   site:
-    name: Quartz build (no deploy)
+    name: Site build (no deploy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

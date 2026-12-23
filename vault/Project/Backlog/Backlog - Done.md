@@ -4,7 +4,7 @@
 
 ## Done
 
-- Quartz publishes the package README and implementation notes under `/julia/`. Julia Markdown
+- The site publishes the package README and implementation notes under `/julia/`. Julia Markdown
   edits trigger the Pages workflow on `main`.
 
 - **J16 — Univariate polynomials over a binary field** (approved and done 2026-12-17): exported
@@ -98,6 +98,8 @@
   the lexicographic tower-digit order, and echelon bases computed with tower digits give an
   order-preserving rank (`elem_lt_of_rank_lt`). Not part of R3 (not approved): proving `IsTower`
   for the concrete generators (DiMuro Thm 3.1, Lenstra's $\alpha_u$, `leastNoRoots_omega0`).
+  The ancestry merge records the independent proof in `6153440`. The active declarations
+  are in `NimberTower.lean`.
 - **J1a — Pseudo-Conway fields from On_2** (maintainer 2026-11-21: "Go with option B";
   [[ADR-0006 Pseudo-Conway polynomials from On2]]; done 2026-11-22): `pseudo_conway_field(n)`
   for the 15 degrees missing from Lübeck's table. $x$ is primitive and its norms are the Conway

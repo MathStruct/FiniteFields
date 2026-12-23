@@ -1,6 +1,6 @@
 # ADR-0001: Use MathStruct Quartz
 
-**Status:** accepted
+**Status:** superseded by [[ADR-0008 Build the site with icosahedrite]]
 
 ## Context
 

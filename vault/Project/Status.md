@@ -4,8 +4,8 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-18, on **`dev-danielb`**. R10 and the Julia documentation were merged
-into `main` at `bc64476` after Full CI passed.
+**Last updated:** 2026-12-23, on **`dev-danielb`**. Reconciled `origin/main` (icosahedrite site
+engine and R3 ancestry merge) with the split backlog on `dev-danielb`.
 
 ## Stage
 
@@ -37,8 +37,10 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- The site is built with icosahedrite instead of Quartz ([[ADR-0008 Build the site with icosahedrite]];
+  maintainer, 2026-12-22).
 - [[Backlog]] is the index for the section notes in `vault/Project/Backlog/`.
-- Quartz builds include the Julia Markdown files under `/julia/`, linked from the home page.
+- Site builds include the Julia Markdown files under `/julia/`, linked from the home page.
   The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
 - **R10** ran the full grid in `research/finite_learning/r6_experiment.jl` on Julia 1.13.1.
   See `results/r6_summary.md` and `results/r6_rates.csv`. At 256 samples rational SRM recovered
@@ -189,10 +191,11 @@ starting a backlog section the maintainer has not approved.
     marked resolved in [[Problems]].
   - `lean/FiniteFields.lean` imports both `NimberTower` (R3) and `DifferenceCategory` (R6);
     `test/jet.jl` keeps both sets of checks (J10/J1a embeddings and pseudo-Conway, J11 `DynNim`).
-  - **Not merged:** a second proof of R3 written on the session branch
-    `claude/compassionate-dijkstra-7tnxo3` (`TowerDigits.lean`, commit `6153440`), made without
-    knowing that `NimberTower.lean` existed. It proves the same statements and has no concrete
-    instance like `isTower_F4`, so it stays out; it remains on that branch.
+  - **R3 branch reconciled on 2026-12-18.** The 11 earlier patches on
+    `claude/compassionate-dijkstra-7tnxo3` have equivalents on `main` (`git cherry`).
+    The ancestry merge records its independent R3 proof (`6153440`). The active proof in
+    `NimberTower.lean` supplies the digit formula, colex order and rank monotonicity,
+    plus the concrete `isTower_F4` example.
   - Verified after the merge: `lake build` (no `sorry`, standard axioms), the full `Pkg.test()`
     (2 649 625 tests), `test_r4.jl`, `test_r5.jl`, `checks.py`, all locally. **Full CI** (run
     49635524409 on `cf14f6a`): Lean, Julia 1, Quartz pass; Julia min failed (1.10.0 did not start,

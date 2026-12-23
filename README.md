@@ -10,8 +10,8 @@ A small, proof-oriented monorepo for finite-field mathematics. It brings togethe
   and growing toward linear algebra and analysis;
 - Lean 4 formalizations, reusing mathlib whenever it already contains the definition or proof.
 
-The vault is published with [MathStruct's Quartz](https://github.com/MathStruct/quartz), pinned
-to a commit that includes its TikZ, Typst/LaTeX, and Obsidian plugins. Project notes follow the
+The vault is published with [icosahedrite](https://github.com/MathStruct/Icosahedrite), the engine of
+all MathStruct sites, pinned to a commit. Project notes follow the
 decision/problem/backlog separation used by
 [Lenticulum.jl](https://github.com/MathStruct/Lenticulum.jl).
 
@@ -53,7 +53,7 @@ redefining it. See [Lean and mathlib](vault/Project/Lean%20and%20mathlib.md) for
 ## Documentation vault
 
 Open [`vault/`](vault/) as an Obsidian vault. Start at
-[`Start Here.md`](vault/Start%20Here.md). To build or preview the Quartz site:
+[`Start Here.md`](vault/Start%20Here.md). To build or preview the site (Node.js 22.18 or newer):
 
 ```sh
 site/build.sh
@@ -63,8 +63,8 @@ site/build.sh --serve
 The site includes the vault and Markdown files under `julia/`. Restart
 `site/build.sh --serve` to pick up source edits from either directory.
 
-The first build checks out the pinned Quartz revision into `site/.quartz/` and installs its
-locked npm dependencies. Generated files and the Quartz checkout are ignored by Git.
+The first build checks out the pinned engine revision into `site/.quartz/` and installs its
+locked npm dependencies. Generated files and the engine checkout are ignored by Git.
 
 On pushes to `main` that touch `vault/`, `site/`, or Markdown files under `julia/`, the
 [publish workflow](.github/workflows/pages.yml) rebuilds the site and deploys it to the
@@ -74,7 +74,7 @@ On pushes to `main` that touch `vault/`, `site/`, or Markdown files under `julia
 
 Lean (`lake build`) and Julia (`Pkg.test()` for every package under `julia/`) run on pushes to
 `main` and pull requests, each only when its own files change. Push to the `full-ci` branch, or
-start "Full CI" from the Actions tab, to run every check including a Quartz build.
+start "Full CI" from the Actions tab, to run every check including a site build.
 
 ## Project workflow
 

@@ -8,7 +8,7 @@
 # Lean
 /lean/.lake/
 
-# Quartz checkout and generated site
+# Engine checkout and generated site
 /site/.quartz/
 /site/public/
 /site/.tikz-cache/
