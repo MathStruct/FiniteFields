@@ -4,6 +4,10 @@
 
 ## Done
 
+- **J10 — Faster `Nim` minimal degree and hashing** (2026-12-26). Byte tables test
+  membership in embedded subfields. Full-degree ranks hash directly. See
+  `src/nimfield.md` and `bench/nim_degree.jl` for measurements.
+
 - **J3 — Faster Euclid, direct division, and bulk inversion (Montgomery's trick)** (approved
   2026-11-21 with J3; done 2026-12-23): single-loop branch-free MSB Euclid (`euclid_msb64`,
   3-phase `euclid_msb128`, 1.6–2.7× faster; now `default_inv_strategy` for `PolyElement` above

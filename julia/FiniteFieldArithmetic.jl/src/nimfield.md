@@ -41,7 +41,7 @@ and converts back. The choice of $g$ is internal: no rank depends on it.
   So `nim_field(3)(1) == nim_field(43)(1) == GF2(1)`, and `Set`/`Dict` work across degrees.
 - Mixed arithmetic promotes to `nim_field(lcm(m, n))` when $\operatorname{lcm}(m, n) \le 128$
   (and fails otherwise): the same rule as for nimber levels, extended to every degree.
-- `minimal_degree(x)` (by squaring in the internal basis until $x^{2^d} = x$ with $d \mid N$) and
+- `minimal_degree(x)` (by testing subfield membership, equivalent to $x^{2^d} = x$ with $d \mid N$) and
   `reduce_field(x)` (type-unstable by design, as for nimbers): J9b for the default
   representation. Conway fields keep their own (unimplemented) J9b.
 
@@ -130,8 +130,8 @@ few percent, e.g. GF(2^126) `hash` 1 839 vs 1 815 ns). Throughput over
 | `embed` Conway 21 → Nim 126, Nim 21 → Conway 126 | 9.7, 21.7 |
 | `embed` GF16 → Conway 12, GF256 → Conway 24 (through `nim_field(n)`) | 1.95, 2.6 |
 | `embed` Conway 21 → Conway 126 (Horner, for comparison) | 2 396 |
-| `minimal_degree` / `hash`, GF(2^12) | 72 / 208 |
-| `minimal_degree` / `hash`, GF(2^126) | 1 656 / 1 815 |
+| Original `minimal_degree` / `hash`, GF(2^12) | 72 / 208 |
+| Original `minimal_degree` / `hash`, GF(2^126) | 1 656 / 1 815 |
 
 Reading:
 
@@ -145,6 +145,34 @@ Reading:
   bits, 10–11 ns at 127. A mixed embedding adds the On_2 inclusion (Nim 21 → Conway 126: two
   16-byte maps, 22 ns). Conway → Conway `embed` now uses these maps too (J1a; timings in
   `polyfield.md`); the Horner row above is `embed_horner`, the test reference.
-- `minimal_degree` squares up to $N$ times and `hash` calls it (and `reduce_field`): fine for
-  small $N$, 1.7–1.8 µs at $N = 126$. A Frobenius-power test per maximal divisor (byte tables of
-  $x \mapsto x^{2^d}$) would bring it to a few table maps: an expectation, not implemented.
+
+## Minimal degree and hashing (J10, 2026-12-26)
+
+For each prime $p \mid N$, test membership in the embedded fields of degrees
+$N/p, N/p^2, \ldots$ until the first failure. If the minimal degree is $m$, membership
+at step $k$ means $m \mid N/p^k$. Each success removes one factor of $p$ from the
+answer, starting at $N$. The tests for different primes are independent.
+
+Each test uses the same fixed space as $x^{2^d}=x$. Eliminate the pivots of the
+degree-$d$ inclusion from the rank vector. The residual is linear over $\mathbb F_2$
+and vanishes exactly on the inclusion's image. `nim_residual_table` computes it on
+basis vectors at specialization time and tabulates each byte. Degree one needs only
+a rank comparison. Degree 126 uses four tables (63, 42, 14, 18), each
+$16 \times 256$ entries of 16 bytes, or 256 KiB total. The degree-14 test runs only
+after success at degree 42.
+
+Run `julia --project=bench bench/nim_degree.jl` from the package directory.
+Julia 1.13.1 on znver4, minimum ns per element for 4096 random ranks from
+`Xoshiro(3)`, before (bc8c11c) and after, excluding compilation.
+
+| Degree | Operation | Before | After | Allocations per scan, before → after |
+|---|---|---:|---:|---:|
+| 12 | `minimal_degree` | 16.95 | 2.25 | 0 → 0 |
+| 12 | `hash` | 148.05 | 13.19 | 19808 → 742 |
+| 126 | `minimal_degree` | 1552.74 | 44.44 | 0 → 0 |
+| 126 | `hash` | 1686.05 | 55.65 | 20480 → 0 |
+
+Full-degree values hash directly from degree and rank. The degree-12 hash profile
+still samples `gf2_pivots` and `nim_reduce` for proper subfields. Those values still
+allocate to recover their rank in the smallest field. The seeded hash tests in
+`test/nimfield.jl` check agreement across embeddings.

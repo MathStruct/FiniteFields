@@ -75,7 +75,7 @@ nim_field(n::Integer) = 1 <= n <= 128 ? nim_field(Val(Int(n))) :
 hexcols(s::String, n::Int) = (w = cld(n, 4); [parse(UInt128, s[(i - 1) * w + 1:i * w]; base = 16) for i in 1:(length(s) ÷ w)])
 
 # The inverse of an invertible n × n matrix over GF(2) given by its columns (UInt128 bit vectors).
-function gf2_inverse(cols::Vector{UInt128}, n::Int)
+function gf2_pivots(cols::Vector{UInt128}, n::Int)
     piv = Tuple{UInt128, UInt128}[]                  # (vector, combination of unit vectors)
     for i in 1:n
         r, c = cols[i], UInt128(1) << (i - 1)
@@ -88,6 +88,10 @@ function gf2_inverse(cols::Vector{UInt128}, n::Int)
         push!(piv, (r, c))
         sort!(piv; by = x -> leading_zeros(x[1]))
     end
+    return piv
+end
+function gf2_inverse(cols::Vector{UInt128}, n::Int)
+    piv = gf2_pivots(cols, n)
     return [gf2_solve(piv, UInt128(1) << (j - 1)) for j in 1:n]
 end
 function gf2_solve(piv, v::UInt128)
@@ -348,18 +352,51 @@ function embed(::Type{Q}, x::Nim{M, S}) where {Q <: PolyElement, M, S}
     return nim_to_conway(Q, x)
 end
 
-# minimal_degree(x::Nim): the smallest d | N with x^(2^d) = x (the smallest subfield of On_2
-# containing x), by squaring in the internal polynomial basis.
-@stable default_mode = "error" begin
-    function minimal_degree(x::Nim{N, T}) where {N, T}
-        p = to_nimpoly(x)
-        y = p
-        for d in 1:N
-            y = y * y
-            N % d == 0 && y == p && return d
+# Elimination is linear. Its residual vanishes exactly on the embedded subfield,
+# equivalently the fixed space of the d-th Frobenius power.
+function nim_residual_table(::Type{T}, n, d) where {T}
+    piv = gf2_pivots(NIM_EMB_COLS[(d, n)], d)
+    cols = [UInt128(1) << i for i in 0:n-1]
+    for (r, _) in piv
+        bit = UInt128(1) << (127 - leading_zeros(r))
+        for i in eachindex(cols)
+            iszero(cols[i] & bit) || (cols[i] ⊻= r)
         end
-        return N
     end
+    return byte_tables(padimg(T, cols))
+end
+
+# For each prime p | N, membership at N/p^k means we can remove at least
+# k copies of p. Test each prime independently in the original coordinates.
+@generated function nim_degree(x::Nim{N, T}) where {N, T}
+    remaining = N
+    body = Expr(:block, :(degree_result = $N))
+    for p in 2:N
+        remaining % p == 0 || continue
+        power = 1
+        while remaining % p == 0
+            remaining ÷= p
+            power *= p
+        end
+        chain = nothing
+        while power > 1
+            d = N ÷ power
+            test = d == 1 ? :(bits(x) <= 1) :
+                :(iszero(apply_bytes($(nim_residual_table(T, N, d)), bits(x))))
+            chain = :(if $test
+                degree_result ÷= $p
+                $chain
+            end)
+            power ÷= p
+        end
+        push!(body.args, chain)
+    end
+    push!(body.args, :degree_result)
+    return body
+end
+
+@stable default_mode = "error" begin
+    minimal_degree(x::Nim) = nim_degree(x)
 end
 
 """
@@ -370,32 +407,29 @@ that degree is a power of two), the same ordinal, `== x`. Type-unstable by desig
 version.
 """
 function reduce_field(x::Nim{N, T}) where {N, T}
-    d = minimal_degree(x)
+    return nim_reduce(x, minimal_degree(x))
+end
+function nim_reduce(x::Nim{N}, d) where {N}
     d == N && return x
-    cols = NIM_EMB_COLS[(d, N)]
-    piv = Tuple{UInt128, UInt128}[]
-    for i in 1:d
-        r, c = cols[i], UInt128(1) << (i - 1)
-        for (pr, pc) in piv
-            !iszero(r & (UInt128(1) << (127 - leading_zeros(pr)))) && (r ⊻= pr; c ⊻= pc)
-        end
-        push!(piv, (r, c))
-        sort!(piv; by = t -> leading_zeros(t[1]))
-    end
+    piv = gf2_pivots(NIM_EMB_COLS[(d, N)], d)
     return nim_field(d)(gf2_solve(piv, UInt128(bits(x))))
 end
 
 # Same field: bits. Across fields: the same ordinal, i.e. the same smallest field and rank there.
 Base.:(==)(x::P, y::P) where {P <: Nim} = bits(x) == bits(y)
-nim_same(x, y) = minimal_degree(x) == minimal_degree(y) && bits(reduce_field(x)) == bits(reduce_field(y))
+function nim_same(x::Union{Nim, Nimber}, y::Union{Nim, Nimber})
+    return minimal_degree(x) == minimal_degree(y) && bits(reduce_field(x)) == bits(reduce_field(y))
+end
 Base.:(==)(x::Nim, y::Nim) = nim_same(x, y)
 Base.:(==)(x::Nim, y::Nimber) = nim_same(x, y)
 Base.:(==)(x::Nimber, y::Nim) = nim_same(x, y)
 
 # Hash the ordinal: through the smallest field, so that it agrees with `Nimber` (hash of the bits)
 # whenever that field is a nimber field.
-function Base.hash(x::Nim, h::UInt)
-    r = reduce_field(x)
+function Base.hash(x::Nim{N}, h::UInt) where {N}
+    d = minimal_degree(x)
+    d == N && return hash(bits(x), hash(N, hash(:Nim, h)))
+    r = nim_reduce(x, d)
     r isa Nimber && return hash(r, h)
     return hash(bits(r), hash(degree(typeof(r)), hash(:Nim, h)))
 end

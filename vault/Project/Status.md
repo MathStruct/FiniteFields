@@ -4,11 +4,9 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-23, on **`dev-danielb`**. Completed **J3 remaining** (faster
-single-loop branch-free MSB Euclid with 3-phase `UInt128` splitting — now the `default_inv_strategy`
-for `PolyElement` above degree 16; direct division `divide(s, x, y)` and `/` without a separate
-inverse; and bulk inversion via 4-lane cache-blocked Montgomery's trick in `batch_inv`,
-`batch_inv!`, and `inv.(a)` across `Nimber`, `PolyElement`, and `Nim`). R13, R14, and R15–R22
+**Last updated:** 2026-12-26, on **`dev-danielb`**. Completed the **J10**
+`Nim` minimal degree and hash optimization. Bulk operations for `Nim` are next.
+R13, R14, and R15–R22
 in [[Backlog - Research]] await maintainer approval.
 
 ## Stage
@@ -41,6 +39,12 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **J10 — Faster `minimal_degree` and `hash` for `Nim`** (2026-12-26). Byte tables
+  test the residual after elimination against subfield embeddings. On random degree-126
+  inputs, 44.44 and 55.65 ns per element respectively (Julia 1.13.1, znver4).
+  See `src/nimfield.md` and `bench/nim_degree.jl`. Proper subfield hashes still allocate.
+  Full Julia suite passed all 6,284,668 checks including Aqua and JET. The comparison
+  helper now accepts only its callers’ static field types.
 - **J3 — faster Euclid, direct division, and bulk inversion (Montgomery's trick)** (2026-12-23,
   on `dev-danielb`; maintainer: "Implement the next item!", item 1 of the approved "Next" list).
   `src/inversion.jl`, `Nim` specializations in `src/nimfield.jl`, exported `batch_inv`/`batch_inv!`
@@ -523,9 +527,7 @@ MathStruct. Details in git and [[Backlog - Done|Done]].
 
 ## Next
 
-Within the approved J10 (Backlog, "J10 — Rank-encoded fields, remaining"): faster
-`minimal_degree`/`hash` (Frobenius-power byte tables per maximal divisor; now 1.7 µs at
-$n = 126$) and bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`.
+Within the approved J10 (Backlog, "J10 — Rank-encoded fields, remaining"): bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`.
 
 Within the approved J1a (Backlog, "J1a — Representations, remaining"): bulk operations for
 `PolyElement`, Conway → Conway embeddings by byte tables, pseudo-Conway fields and table
@@ -541,8 +543,7 @@ all done). No new Python. `research/finite_learning/checks.py` stays untouched a
 Julia test in `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames
 pending a naming decision.
 
-The next approved items in the backlog are the remaining sub-items of **J10** (faster
-`minimal_degree`/`hash`, bulk operations for `Nim`), and low-priority **J1a** option (c)
+The next approved items in the backlog are the remaining sub-items of **J10** (bulk operations for `Nim`), and low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
 Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
@@ -597,7 +598,7 @@ every element.
 
 ## Open questions for the maintainer
 
-00. **Next:** within the approved J10: faster `minimal_degree`/`hash` and bulk
+00. **Next:** within the approved J10: bulk
    operations for `Nim`. Within J1a: only the low-priority AES/GHASH isomorphisms, option (c).
    (J3 is complete.)
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);

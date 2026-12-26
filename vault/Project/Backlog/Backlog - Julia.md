@@ -5,8 +5,7 @@
 ## J — Julia (`FiniteFieldArithmetic.jl`)
 
 - **J10 — Rank-encoded fields, remaining** (approved 2026-11-21; the type is done, see *Done*):
-  faster `minimal_degree`/`hash` (Frobenius-power byte tables per maximal divisor; now 1.7 µs at
-  $n = 126$); bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`, converting
+  bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`, converting
   once at the boundary. (`embed` between `Nim` and the Conway fields: done 2026-11-21, see *Done*.)
 - **J1a — Representations, remaining** (approved 2026-11-21; first part done, see *Done*):
   nimbers for $n = 2^k$, Conway polynomials for every $n$ (pseudo-Conway beyond the tables),

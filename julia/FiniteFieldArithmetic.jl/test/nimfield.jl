@@ -253,3 +253,23 @@ end
         @test (@inferred minimal_degree(x)) isa Int
     end
 end
+
+@testset "J10 repeated prime factors and seeded hash" begin
+    rng = Xoshiro(42)
+    for n in (12, 27, 72, 126), d in 1:n
+        n % d == 0 || continue
+        F = nim_field(d)
+        for x in (zero(F), one(F), rand(rng, F))
+            y = d == n ? x : embed(nim_field(n), x)
+            z = y
+            k = 0
+            while k < n
+                z *= z
+                k += 1
+                z == y && break
+            end
+            @test minimal_degree(y) == k
+            @test hash(y, UInt(17)) == hash(x, UInt(17))
+        end
+    end
+end
