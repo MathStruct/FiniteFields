@@ -15,6 +15,7 @@ const SUITES = [
         ("bulk and array operations for polynomial-basis fields (J1a)", "polybulk.jl"),
         ("inversion strategies (J3)", "inversion.jl"),
         ("rank-encoded fields GF(2^n) in On_2 (J10)", "nimfield.jl"),
+        ("rank-encoded bulk operations", "nimbulk.jl"),
         ("dynamic degrees DynNim (J11)", "dynnim.jl"),
         ("trace and norm (J12)", "trace.jl"),
         ("Frobenius and subfield distances (J13)", "frobenius.jl"),

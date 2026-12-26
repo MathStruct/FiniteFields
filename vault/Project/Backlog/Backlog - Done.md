@@ -4,6 +4,10 @@
 
 ## Done
 
+- **J10 — Bulk operations for rank-encoded fields** (2026-12-26). `MulBy`, constant
+  broadcasts, matrix and vector products, and polynomial-coordinate bitsliced vectors.
+  See `src/nimbulk.md`, `test/nimbulk.jl`, and `bench/nimbulk.jl`.
+
 - **J10 — Faster `Nim` minimal degree and hashing** (2026-12-26). Byte tables test
   membership in embedded subfields. Full-degree ranks hash directly. See
   `src/nimfield.md` and `bench/nim_degree.jl` for measurements.

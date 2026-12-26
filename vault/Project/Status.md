@@ -4,8 +4,8 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-26, on **`dev-danielb`**. Completed the **J10**
-`Nim` minimal degree and hash optimization. Bulk operations for `Nim` are next.
+**Last updated:** 2026-12-26, on **`dev-danielb`**. J10 is complete, including bulk
+operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 R13, R14, and R15–R22
 in [[Backlog - Research]] await maintainer approval.
 
@@ -39,6 +39,10 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **J10 — Bulk operations for `Nim`** (2026-12-26). Rank tables for constant products,
+  polynomial matrix kernels, and bitsliced vectors. See `src/nimbulk.md`.
+  Julia 1.13.1 passed all 6,284,749 checks including Aqua and JET. The 78 focused
+  checks also passed after formatting. CI and other Julia versions were not run.
 - **J10 — Faster `minimal_degree` and `hash` for `Nim`** (2026-12-26). Byte tables
   test the residual after elimination against subfield embeddings. On random degree-126
   inputs, 44.44 and 55.65 ns per element respectively (Julia 1.13.1, znver4).
@@ -527,8 +531,6 @@ MathStruct. Details in git and [[Backlog - Done|Done]].
 
 ## Next
 
-Within the approved J10 (Backlog, "J10 — Rank-encoded fields, remaining"): bulk operations (`MulBy`, matrix products, bitsliced vectors) for `Nim`.
-
 Within the approved J1a (Backlog, "J1a — Representations, remaining"): bulk operations for
 `PolyElement`, Conway → Conway embeddings by byte tables, pseudo-Conway fields and table
 strategies for small degrees are all done. Remaining at low priority: option (c), all $n$
@@ -543,7 +545,7 @@ all done). No new Python. `research/finite_learning/checks.py` stays untouched a
 Julia test in `research/finite_learning/test_r6.jl`. Retained the requested `r6_*` filenames
 pending a naming decision.
 
-The next approved items in the backlog are the remaining sub-items of **J10** (bulk operations for `Nim`), and low-priority **J1a** option (c)
+The remaining approved representation work is low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
 Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
@@ -598,8 +600,7 @@ every element.
 
 ## Open questions for the maintainer
 
-00. **Next:** within the approved J10: bulk
-   operations for `Nim`. Within J1a: only the low-priority AES/GHASH isomorphisms, option (c).
+00. **Next** within J1a is the low-priority AES/GHASH isomorphism work, option (c).
    (J3 is complete.)
    Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
    J9b for Conway fields. Julia 1.10 support dropped (floor 1.11) because the tests stall there

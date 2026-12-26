@@ -151,7 +151,8 @@ LazyMulBy(::Type{F}) where {F <: BinaryFieldElement} = LazyMulBy(mulby_threshold
     default_constmul_strategy(F)
 
 The [`ConstMulStrategy`](@ref) behind `c .* a` and `a .* c` for a constant `c::F` and an array
-(or lazy broadcast) `a`: [`LazyMulBy`](@ref)`(F)` for every nimber field (`src/bulk.md`), and
+(or lazy broadcast) `a`: [`LazyMulBy`](@ref)`(F)` for nimbers (`src/bulk.md`),
+rank-encoded fields (`src/nimbulk.md`), and
 for [`PolyElement`](@ref) of degree ``9 \\le N \\le 96`` (`ScalarConstMul()` for ``N \\le 8``
 and ``N > 96``, `src/polybulk.md`). To change it, redefine it for a field, e.g.
 `FiniteFieldArithmetic.default_constmul_strategy(::Type{GF2_64}) = ScalarConstMul()`.
@@ -286,7 +287,7 @@ Broadcast.broadcasted(::typeof(*), a::Broadcast.Broadcasted, c::N) where {N <: N
 """
     MatMulStrategy
 
-How a matrix product over a binary field (`Nimber` or `PolyElement`) is computed by
+How a matrix product over a binary field (`Nimber`, `Nim` or `PolyElement`) is computed by
 [`matmul!`](@ref) (and hence by `*` and `LinearAlgebra.mul!`, through
 [`default_matmul_strategy`](@ref)). All strategies give the same result:
 
@@ -586,13 +587,19 @@ for (f, op) in ((:⊻, "xor"), (:&, "and"))
         Word4(Base.llvmcall($ir, Vec4, Tuple{Vec4, Vec4}, a.v, b.v))
 end
 
+plane_value(x::Nimber) = x
+plane_element(::Type{N}, x) where {N <: Nimber} = unsafe_frombits(N, x)
+plane_values(a::AbstractVector{<:Nimber}) = a
+
 """
     BitslicedVector{N}(undef, n)
     BitslicedVector(a::AbstractVector{N})
 
-A vector of ``n`` elements of the nimber field `N` stored
-*bitsliced*: plane ``j`` holds bit ``j`` of every element, 64 elements per word. Element-wise
-products are then a fixed circuit of AND and XOR on whole words (the recursion of
+A vector of `Nimber` or `Nim` elements stored
+*bitsliced*: plane ``j`` holds bit ``j`` of every element, 64 elements per word. For `Nim`,
+planes use internal polynomial coordinates and multiplication uses polynomial convolution
+and reduction. For nimbers, element-wise products are a fixed circuit of AND and XOR on
+whole words (the recursion of
 [`Recursive`](@ref), with ``\\mathbb{F}_2`` products as AND), run on four words at a time with
 SIMD, so one circuit evaluation multiplies 256 pairs (at ``\\mathbb{F}_{2^{64}}`` and
 ``\\mathbb{F}_{2^{128}}`` the top one or two levels of the recursion run through memory, the
@@ -601,10 +608,11 @@ rest as at ``\\mathbb{F}_{2^{32}}``). Element-wise `.*` and `.+` of two
 broadcasts) works element by element and is slow. Convert once with `BitslicedVector(a)` and back
 with `Vector(v)`. Measurements in `src/bulk.md`.
 """
-struct BitslicedVector{N <: Nimber} <: AbstractVector{N}
+struct BitslicedVector{N <: BinaryFieldElement} <: AbstractVector{N}
     planes::Matrix{UInt64}     # planes[w, j]: bit j - 1 of elements 64(w - 1) + 1 … 64w
     len::Int
-    function BitslicedVector{N}(::UndefInitializer, n::Integer) where {N <: Nimber}
+    function BitslicedVector{N}(::UndefInitializer, n::Integer) where {N <: BinaryFieldElement}
+        N <: Union{Nimber, Nim} || throw(ArgumentError("expected Nimber or Nim"))
         nw = LANES * cld(cld(n, 64), LANES)    # whole SIMD words; the padding stays zero
         return new{N}(zeros(UInt64, nw, degree(N)), n)
     end
@@ -622,12 +630,12 @@ Base.@propagate_inbounds function Base.getindex(v::BitslicedVector{N}, i::Int) w
     @inbounds for j in 1:degree(N)
         x |= (((v.planes[w, j] >> t) & one(UInt64)) % T) << (j - 1)
     end
-    return unsafe_frombits(N, x)
+    return plane_element(N, x)
 end
 
 Base.@propagate_inbounds function Base.setindex!(v::BitslicedVector{N}, x, i::Int) where {N}
     @boundscheck checkbounds(v, i)
-    b = bits(convert(N, x))
+    b = bits(plane_value(convert(N, x)))
     w, t = ((i - 1) >> 6) + 1, (i - 1) & 63
     @inbounds for j in 1:degree(N)
         bit = UInt64((b >> (j - 1)) & one(b))
@@ -636,13 +644,13 @@ Base.@propagate_inbounds function Base.setindex!(v::BitslicedVector{N}, x, i::In
     return v
 end
 
-function BitslicedVector(a::AbstractVector{N}) where {N <: Nimber}
+function BitslicedVector(a::AbstractVector{N}) where {N <: BinaryFieldElement}
     v = BitslicedVector{N}(undef, length(a))
-    pack!(v.planes, a)
+    pack!(v.planes, plane_values(a))
     return v
 end
 
-function Base.Vector{N}(v::BitslicedVector{N}) where {N}
+function Base.Vector{N}(v::BitslicedVector{N}) where {N <: Nimber}
     a = Vector{N}(undef, length(v))
     unpack!(a, v.planes)
     return a
@@ -691,7 +699,7 @@ mul_elementwise!(c::AbstractArray, a::AbstractArray, b::AbstractArray) = broadca
 
 @stable default_mode = "error" begin
     function mul_elementwise!(c::BitslicedVector{N}, a::BitslicedVector{N},
-                              b::BitslicedVector{N}) where {N}
+                              b::BitslicedVector{N}) where {N <: Nimber}
         length(a) == length(b) == length(c) ||
             throw(DimensionMismatch("lengths $(length(c)), $(length(a)), $(length(b))"))
         bitsliced_mul!(c.planes, a.planes, b.planes, Val(degree(N)))
@@ -877,10 +885,10 @@ function transpose64!(x::AbstractVector{UInt64})
     return x
 end
 
-function pack!(P::Matrix{UInt64}, a::AbstractVector{N}) where {N <: Nimber}
+function pack!(P::Matrix{UInt64}, a::AbstractVector{N}) where {N <: BinaryFieldElement}
     return pack!(P, a, Val(degree(N)))
 end
-function pack!(P::Matrix{UInt64}, a::AbstractVector{N}, ::Val{n}) where {N <: Nimber, n}
+function pack!(P::Matrix{UInt64}, a::AbstractVector{N}, ::Val{n}) where {N <: BinaryFieldElement, n}
     len = length(a)
     nfull = len >> 6
     for w in 1:nfull
@@ -944,10 +952,10 @@ end
     end
 end
 
-function unpack!(a::AbstractVector{N}, P::Matrix{UInt64}) where {N <: Nimber}
+function unpack!(a::AbstractVector{N}, P::Matrix{UInt64}) where {N <: BinaryFieldElement}
     return unpack!(a, P, Val(degree(N)))
 end
-function unpack!(a::AbstractVector{N}, P::Matrix{UInt64}, ::Val{n}) where {N <: Nimber, n}
+function unpack!(a::AbstractVector{N}, P::Matrix{UInt64}, ::Val{n}) where {N <: BinaryFieldElement, n}
     len = length(a)
     nfull = len >> 6
     for w in 1:nfull

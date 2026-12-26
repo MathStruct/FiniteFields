@@ -139,8 +139,7 @@ Reading:
   back): 1–5 ns more below 32 bits, about 15 ns at 33–64 bits and 35–47 ns above 64 bits (16 table
   lookups of 16 bytes per map). Up to degree 64 that is about nimber GF(2^64) (17 ns); above, about
   1.2–1.5 times nimber GF(2^128). Inverses convert only once, so they are 6–36% above Conway.
-- Bulk work could stay in the internal basis and convert at the boundary (as `CLMulMatMul` does for
-  nimbers): an expectation, not implemented; the J8 bulk operations are nimber-only so far.
+- For bulk operations, see `nimbulk.md` for the conversion boundaries and measurements.
 - The Conway ↔ Nim isomorphisms are one byte-table map (one per 8 bits of storage): 0.6 ns at 12
   bits, 10–11 ns at 127. A mixed embedding adds the On_2 inclusion (Nim 21 → Conway 126: two
   16-byte maps, 22 ns). Conway → Conway `embed` now uses these maps too (J1a; timings in
