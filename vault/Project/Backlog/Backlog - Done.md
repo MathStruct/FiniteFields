@@ -4,6 +4,22 @@
 
 ## Done
 
+- **R13 — Active learning over the subfield lattice** (added 2026-12-17, approved 2026-12-26). Can a learner choose inputs that reduce the number of labels needed
+  to identify both the target function and its smallest coefficient subfield?
+  Reuse R10 setup A and R9's rational decoder after resolving the pole cases in the
+  review findings below. See [[Learning as decoding]] and [[Subfield-guided learning]].
+  - Pair trials by target and query budget. Compare uniform random inputs, one representative
+    per fresh full-length Frobenius orbit, adaptive queries where surviving hypotheses
+    disagree most, and a control that queries distinct conjugates within the same orbit.
+  - First supply the coefficient degree $d$ as a baseline. Then hide it and track candidate
+    divisors of $n$. In the hidden setting, score orbit coverage across candidate divisors
+    without using the true $d$. Charge one label per queried input.
+  - Report queries to exact recovery, success rates by budget, smallest-subfield recovery,
+    regular orbit mass, certification and runtime. Check predictions exhaustively over
+    the field, reporting errors at poles separately from errors elsewhere.
+  Completed 2026-12-26 on GF(16). See [[Subfield-guided learning#R13 on GF(16)]]
+  and `research/finite_learning/r13_protocol.md`.
+
 - **J10 — Bulk operations for rank-encoded fields** (2026-12-26). `MulBy`, constant
   broadcasts, matrix and vector products, and polynomial-coordinate bitsliced vectors.
   See `src/nimbulk.md`, `test/nimbulk.jl`, and `bench/nimbulk.jl`.

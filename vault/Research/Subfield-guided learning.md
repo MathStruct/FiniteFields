@@ -466,3 +466,21 @@ draft still applies, re-aimed:
   here.) For width 1 and depth 2, R10 in [[Learning as decoding]] finds that none of the 110
   sampled generic targets is recovered by any tested degree-$(2, 2)$ rational or polynomial
   learner (0/110).
+
+## R13 on GF(16)
+
+In the hidden-degree trials, choosing fresh full Frobenius orbits reduced
+the mean number of labels to R9's first exact prediction from 2.70 to 2.27
+for Möbius targets and from 4.97 to 4.40 for quadratic targets. Maximizing
+pairwise disagreement took 2.27 and 4.43 labels respectively. Querying
+conjugates within an orbit took 2.47 and 6.33.
+
+A correct prediction can precede identification. For hidden quadratic targets,
+fresh orbits left a single hypothesis after 5.57 labels on average, compared
+with 5.53 for random queries and 5.23 for disagreement. The advantage for
+first prediction therefore does not imply earlier identification.
+
+These are descriptive means over 30 paired draws per family, ten per sampling
+degree, with possible repeats. The experiment enumerated every hypothesis
+on this small field. See `research/finite_learning/r13_protocol.md`,
+`results/r13_summary.md` and `results/r13.csv` in the same research directory.

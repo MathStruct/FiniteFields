@@ -4,14 +4,16 @@
 
 ## R — Research
 
-Nothing open. Proposed, not approved: Lean proofs that the concrete towers of R1 satisfy
+On 2026-12-26 the maintainer approved all current research items (“The R items are all approved!”).
+
+**R1 follow-up.** Prove in Lean that the concrete towers of R1 satisfy
 `NimberTower.IsTower` (DiMuro Thm 3.1, Lenstra's $\alpha_u$, CombinatorialGames'
 `proof_wanted leastNoRoots_omega0`).
 
 The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved and done, see
 *Done*; notes [[Learning as decoding]], [[Subfield-guided learning]], [[Backprop over finite fields]],
 [[Functions over a finite field form a Cartesian difference category]]). Follow-ups, proposed
-2026-12-15, **not approved**:
+2026-12-15, **approved 2026-12-26**:
 
 - **R5b — The lattice prior under noise.** R5 was noiseless. Repeat with a fraction of corrupted
   labels (RANSAC or decoding inside each class $H_d$), and with targets *near* a subfield class
@@ -129,23 +131,8 @@ files and the note section become `r7_*` / "Results of R7" instead.
   inversion and their measured outcomes (R12)"; [[Learning as decoding]], "Results of R10" and
   updated Open Question 3). Completes the subfield-geometry round R7–R12.
 
-- **R13 — Active learning over the subfield lattice** (added 2026-12-17, implementation
-  pending approval). Can a learner choose inputs that reduce the number of labels needed
-  to identify both the target function and its smallest coefficient subfield?
-  Reuse R10 setup A and R9's rational decoder after resolving the pole cases in the
-  review findings below. See [[Learning as decoding]] and [[Subfield-guided learning]].
-  - Pair trials by target and query budget. Compare uniform random inputs, one representative
-    per fresh full-length Frobenius orbit, adaptive queries where surviving hypotheses
-    disagree most, and a control that queries distinct conjugates within the same orbit.
-  - First supply the coefficient degree $d$ as a baseline. Then hide it and track candidate
-    divisors of $n$. In the hidden setting, score orbit coverage across candidate divisors
-    without using the true $d$. Charge one label per queried input.
-  - Report queries to exact recovery, success rates by budget, smallest-subfield recovery,
-    regular orbit mass, certification and runtime. Check predictions exhaustively over
-    the field, reporting errors at poles separately from errors elsewhere.
-
 - **R14 — Implicit relation learning and branch sampling** (added 2026-12-17, protocol drafted,
-  implementation pending approval). Can a learner recover a relation rather than a directed
+  approved 2026-12-26). Can a learner recover a relation rather than a directed
   function, answer both polarities, and sample every branch? Use the normalized Artin-Schreier
   relation
   $$r_{b,c}(x,y)=y^2+y+bx+c=0,\qquad b\ne0,$$
@@ -175,7 +162,7 @@ files and the note section become `r7_*` / "Results of R7" instead.
 ### Learning from finite changes (proposed 2026-12-22)
 
 Can a backward pass find useful parameter changes more cheaply than trying them one at
-a time, and do the resulting models generalize? Implementation awaits approval. Start with
+a time, and do the resulting models generalize? Approved 2026-12-26. Start with
 **R15 → R16 → R17 → R18** for a pilot. The Lean work in R19 can proceed independently
 after R15. R13 and R14 address different questions and are not prerequisites.
 
