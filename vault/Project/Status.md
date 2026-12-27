@@ -39,6 +39,12 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R21 — Progressive subfield training** (2026-12-27). Across 30 paired tree trials,
+  progressive training used 29% fewer passes but scored 43.63% versus 47.29%
+  for direct training. The adaptive and compression follow-up criterion failed.
+  See `research/finite_learning/r21_protocol.md`. Julia 1.13.1 passed 396
+  bounds-checked tests including JET. Two runs agreed on models, errors and
+  passes across 210 rows. No full CI.
 - **R20 — Probabilistic learning and Lenticulum** (2026-12-27). Exact enumeration
   and averaged BP beliefs both reached 100% held-out accuracy on the ten GF(4)
   R16 tree teachers. BP hit its cap on 9/20 independent-label controls. See
@@ -575,7 +581,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-Next approved research is **R21**, progressive subfield training.
+Next approved research is **R22**, deciding what scales.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

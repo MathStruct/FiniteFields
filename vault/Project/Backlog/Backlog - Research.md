@@ -176,15 +176,12 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   and pinned optional Mycelium adapter. See `results/r20.csv` in the same directory.
   The pilot covers the R16 tree on GF(2) and GF(4).
 
-- **R21 — Progressive subfield training (needs R16, R17 and tested field embeddings).**
-  Reuse R5's subfield controls. Fix the data and evaluation field at $\mathbb F_{16}$.
-  Restrict weights successively to $\mathbb F_2\subset\mathbb F_4\subset\mathbb F_{16}$.
-  Test that embedding weights preserves predictions before any new update. Check that
-  gates and constants commute with embeddings if the computation field also changes.
-  - Compare against training directly in the largest field, fixed smaller subfields and
-    random subsets of equal size. Match total budgets and fix promotion rules in advance.
-    Vary the teacher's coefficient subfield. Report generalization, cost and actual storage.
-    Test adaptive promotion and compression only if the fixed schedule shows a benefit.
+- **R21 — Progressive subfield training. Done 2026-12-27.**
+  R5 teacher strata and R16 trees in GF(16), seven matched search plans.
+  Progressive training beat nested random subsets but lost 3.65 percentage
+  points against direct search. All frozen models occupied three bytes.
+  Adaptive promotion and compression did not qualify. See
+  `research/finite_learning/r21_protocol.md` and `results/r21.csv`.
 
 - **R22 — Decide what scales (needs R18 for the pilot, R20 and R21 for the full comparison).**
   Publish scripts, raw per-seed rows, paired uncertainty intervals and a summary. Vary depth,
