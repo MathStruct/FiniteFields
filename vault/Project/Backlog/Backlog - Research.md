@@ -189,3 +189,8 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   The paired grid varied depth, width, sample count and sharing. No candidate
   met the accuracy and speed trade-off against all matched baselines.
   Cellular automaton transfer was conditional and did not trigger.
+
+- **R23 — Algebraic recovery of product trees. Done 2026-12-27.**
+  [[What scales in finite-field learning]] gives the rank argument and
+  replay. Linear solving matched enumeration on every fresh prefix and
+  was faster at all five sizes. See `research/finite_learning/r23_protocol.md`.
