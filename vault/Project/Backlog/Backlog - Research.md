@@ -204,3 +204,8 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   At 16 rows one of 100 teachers had three indistinguishable layouts.
   See [[Recovering hidden product tree layouts]] and
   `research/finite_learning/r25_protocol.md`.
+- **R26 — Algebraic sibling discovery. Approved and done 2026-12-27.**
+  With chosen inputs, recover balanced trees by first and mixed differences.
+  All 300 functions matched and 294 layouts matched across three widths.
+  See [[Finding product tree siblings with chosen inputs]] and
+  `research/finite_learning/r26_protocol.md`.
