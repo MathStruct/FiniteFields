@@ -74,3 +74,4 @@ cellular automaton transfer therefore remains untested.
 - R25 · [[Recovering hidden product tree layouts]]
 - R26 · [[Finding product tree siblings with chosen inputs]]
 - R27 · [[Matching product tree derivatives]]
+- R28 · [[Adaptive sampling for product trees]]

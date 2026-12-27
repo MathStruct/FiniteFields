@@ -40,6 +40,10 @@ function learn27(f,n,rng;samples=24)
         end
         (order=[i],raw=x[i,:],d=d,valid=trues(samples))
     end
+    solve27(groups,y,n,samples,calls)
+end
+
+function solve27(groups,y,n,samples,calls)
     offsets = Dict{Vector{Int},GF16}()
     while length(groups)>1
         next = similar(groups,0)

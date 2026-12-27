@@ -213,3 +213,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Match first differences across 24 points. All 300 functions and 275 layouts
   matched at 32, 64 and 128 inputs. See [[Matching product tree derivatives]]
   and `research/finite_learning/r27_protocol.md`.
+- **R28 — Adaptive sampling and candidate verification. Approved and done 2026-12-27.**
+  All 300 functions matched at 128, 256 and 512 inputs. See
+  [[Adaptive sampling for product trees]] and `research/finite_learning/r28_protocol.md`.

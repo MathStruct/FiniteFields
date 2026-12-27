@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R27 were approved on 2026-12-27.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R28 were approved on 2026-12-27.
 
 ## Stage
 
@@ -40,6 +40,7 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 - Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
+- **R28 — Adaptive sampling** (2026-12-27). Recovered all 300 fresh functions through 512 inputs with median sample counts 7, 8 and 10. See [[Adaptive sampling for product trees]].
 - **R27 — First differences at several inputs** (2026-12-27). Recovered 300/300 functions at 32, 64 and 128 inputs using 24 points. R26 exhausted its retries on 70/100 at 128. See [[Matching product tree derivatives]].
 - **R26 — Active sibling discovery** (2026-12-27). Recovered 300/300 functions at 8, 16 and 32 inputs without layout enumeration. Median calls rose from 37 to 628. See [[Finding product tree siblings with chosen inputs]].
 - **R25 — Hidden input grouping** (2026-12-27). At 16 rows, 100/100 functions and 99/100 layouts certified. Seed 2535 has three equivalent layouts. See [[Recovering hidden product tree layouts]]. R25 and R24 passed 57 tests.
@@ -591,7 +592,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R27 are complete. No candidate qualified for cellular automaton transfer.
+R15–R28 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
