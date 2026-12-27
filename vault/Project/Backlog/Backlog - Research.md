@@ -155,16 +155,10 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   `test_r16.jl` checks all assignments over the two smaller fields. See `r16_protocol.md`
   for the audit, benchmark, split sizes, seeds and comparison budgets.
 
-- **R17 — Baselines and formal differentiation (needs R16).** Implement uniform random
-  search and exhaustive single-coordinate descent with equal budgets. Reuse R4's real MLP
-  and Boolean reverse derivative ascent where compatible. Document input encoding, output
-  decoding, tuning budget and any changes. Include R11 only if its search space matches.
-  - For a separate formal-gradient baseline, retain the polynomial circuit syntax. Test
-    $x^q$ and $x$ for equal values and different formal derivatives. Specify the rule that
-    converts field derivatives to proposed updates and scores them with the same loss.
-    Verify gate rules against symbolic expansion. Report Boolean and extension-field
-    variants separately. Consult [Wilson and Zanasi](https://arxiv.org/abs/2101.10488)
-    and [Golbert](https://arxiv.org/abs/2505.03791) before choosing the Boolean baseline.
+- **R17 — Done 2026-12-27.** `research/finite_learning/r17_experiment.jl`
+  compares uniform search, exhaustive coordinate descent, formal proposals, R4 Boolean
+  reverse derivative ascent and the real MLP. See `r17_protocol.md` for budgets, sources
+  and results, and `test_r17.jl` for polynomial and checkpoint checks.
 
 - **R18 — Exact and compressed backward costs (needs R16, compare against R17).**
   On a tree, cache forward values and propagate a table of $q$ costs per wire by varying

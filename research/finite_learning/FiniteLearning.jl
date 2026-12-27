@@ -288,6 +288,17 @@ accuracy. Returns a predictor `Matrix{Bool} -> Matrix{Bool}`.
 function mlp_fit(X::AbstractMatrix{Bool}, Y::AbstractMatrix{Bool}, rng::AbstractRNG;
                  hidden::Int, epochs::Int, layers::Int = 2, lr::Float32 = 1f-3,
                  batch::Int = 64, budget::Float64 = Inf)
+    model, step!, perfect = mlp_state(X,Y,rng,hidden,layers,lr,batch)
+    t0 = time()
+    for _ in 1:epochs
+        step!()
+        (perfect() || time() - t0 > budget) && break
+    end
+    return model
+end
+
+# Expose an epoch boundary so R17 can charge updates and checkpoint the best fit.
+function mlp_state(X,Y,rng,hidden,layers,lr,batch)
     Xf = Float32.(2 .* permutedims(X) .- 1)              # features × samples
     Yf = Float32.(permutedims(Y))
     sizes = [size(Xf, 1); fill(hidden, layers); size(Yf, 1)]
@@ -303,8 +314,9 @@ function mlp_fit(X::AbstractMatrix{Bool}, Y::AbstractMatrix{Bool}, rng::Abstract
         end
         return hs, Ws[L] * hs[end] .+ bs[L]
     end
-    t, t0, m = 0, time(), size(Xf, 2)
-    for _ in 1:epochs
+    m = size(Xf,2)
+    counter = Ref(0)
+    function step!()
         perm = randperm(rng, m)
         for s in 1:batch:m
             idx = perm[s:min(s + batch - 1, m)]
@@ -315,16 +327,17 @@ function mlp_fit(X::AbstractMatrix{Bool}, Y::AbstractMatrix{Bool}, rng::Abstract
                 gW[l] = g * hs[l]'; gb[l] = vec(sum(g; dims = 2))
                 l > 1 && (g = (Ws[l]' * g) .* (hs[l] .> 0))
             end
-            t += 1
+            t = (counter[] += 1)
             for (i, (p, gp)) in enumerate(zip(ps, [gW; gb]))
                 @. ms[i] = 0.9f0 * ms[i] + 0.1f0 * gp
                 @. vs[i] = 0.999f0 * vs[i] + 0.001f0 * gp * gp
                 @. p -= lr * (ms[i] / (1 - 0.9f0^t)) / (sqrt(vs[i] / (1 - 0.999f0^t)) + 1f-8)
             end
         end
-        (all((forward(Xf)[2] .> 0) .== (Yf .> 0.5f0)) || time() - t0 > budget) && break
     end
-    return Xin -> permutedims(forward(Float32.(2 .* permutedims(Xin) .- 1))[2] .> 0)
+    model = Xin -> permutedims(forward(Float32.(2 .* permutedims(Xin) .- 1))[2] .> 0)
+    perfect = () -> all((forward(Xf)[2] .> 0) .== (Yf .> 0.5f0))
+    return model, step!, perfect
 end
 
 end # module
