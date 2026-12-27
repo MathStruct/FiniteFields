@@ -66,6 +66,6 @@ leaf to one preserves distinguishability.
 
 R30's quadratic check starts with a candidate. The lower bound concerns
 learning from scratch. The upper gates here all multiply without offsets,
-so the proof leaves open the case where every offset must be nonzero.
+so the proof does not cover [[Learning product trees with nonzero offsets]].
 The sampled trees in [[Recovering unbalanced product trees]] follow
 different distributions.

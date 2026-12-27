@@ -78,3 +78,4 @@ cellular automaton transfer therefore remains untested.
 - R29 · [[Recovering unbalanced product trees]]
 - R30 · [[Certifying read-once product trees]]
 - R31 · [[Query lower bounds for product trees]]
+- R32 · [[Learning product trees with nonzero offsets]]

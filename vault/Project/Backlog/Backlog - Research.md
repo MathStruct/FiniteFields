@@ -225,3 +225,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R31 — Live-point query complexity. Approved and done 2026-12-27.**
   [[Query lower bounds for product trees]] rules out polynomial worst-case
   query budgets for live-point search and exact recovery with constant success.
+- **R32 — Trees with nonzero offsets. Approved and done 2026-12-27.**
+  [[Learning product trees with nonzero offsets]] proves an expected cubic
+  query bound using [[Random inputs in nonzero-offset trees]].
