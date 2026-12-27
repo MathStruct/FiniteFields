@@ -563,9 +563,9 @@ pending a naming decision.
 The remaining approved representation work is low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
-**R15 complete** (2026-12-27). `research/finite_learning/r15_protocol.md` derives the exact
-batch score and records the GF(2) regression examples. Next approved research is **R16**,
-the reproducible teacher–student harness for the finite-change pilot.
+**R16 complete** (2026-12-27). See `research/finite_learning/r16_protocol.md` for the
+paired four-circuit pilot, frozen budgets and reproduction commands. Next approved research
+is **R17**, the matched baselines and formal differentiation checks.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

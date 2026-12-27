@@ -150,19 +150,10 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   the exact batch score, move selection and table costs. Its hand checks cover composition,
   pairing, copying and a shared bias. R16–R18 carry the implementation checks.
 
-- **R16 — Reproducible teacher–student harness (needs R15).** Audit the Julia environment,
-  field constructors, R4 drivers and R11 scoring in `research/finite_learning/`. Record the
-  project, versions, seeds and commands. Write tests and a benchmark before the driver.
-  - Start with $q=2,4,16$, four inputs and a scalar output. Use a binary tree with gates
-    $g_w(a,b)=ab+w$ and one independent trainable bias per gate. Add a variant with a
-    shared bias and a circuit with branches that rejoin. Include a linear sanity check.
-    Enumerate small input spaces, reject constant teachers by a declared rule and log
-    rejections. Hide teacher parameters. Score functions, since parameters can be nonunique.
-  - Split distinct inputs before training. Reserve validation for tuning and test for final
-    scoring. Pair targets, splits and initializations where applicable. Fix sample sizes,
-    evaluation and time budgets, stopping rules and seed count before the comparison.
-    Check direct enumeration of all parameter assignments on tiny cases. Include an
-    unlearnable control with independently random labels.
+- **R16 — Done 2026-12-27.** `research/finite_learning/r16_experiment.jl` generates paired
+  trials and independent-label controls for four circuits over GF(2), GF(4) and GF(16).
+  `test_r16.jl` checks all assignments over the two smaller fields. See `r16_protocol.md`
+  for the audit, benchmark, split sizes, seeds and comparison budgets.
 
 - **R17 — Baselines and formal differentiation (needs R16).** Implement uniform random
   search and exhaustive single-coordinate descent with equal budgets. Reuse R4's real MLP
