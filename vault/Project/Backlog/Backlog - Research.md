@@ -146,21 +146,9 @@ a time, and do the resulting models generalize? Approved 2026-12-26. Start with
 **R15 → R16 → R17 → R18** for a pilot. The Lean work in R19 can proceed independently
 after R15. R13 and R14 address different questions and are not prerequisites.
 
-- **R15 — Specify the learning problem and the exact reference calculation.** Start from
-  R6 and [[Functions over a finite field form a Cartesian difference category]]. Write a
-  protocol under `research/finite_learning/` with types, examples and a list of claims to test.
-  Separate a model $f:P\times X\to Y$, admissible parameter changes, and evaluation in an
-  ordered additive monoid $V$. Start with natural-number error counts. Specify how to
-  aggregate examples, break ties and handle incomparable costs before extending $V$.
-  - For a map $g:A\to B$ and a cost $c:B\to V$ on output changes, define
-    $B_g(a,c)(h)=c(g(a+h)-g(a))$. Seed example $(x,y)$ with
-    $c(d)=L(f(p,x)+d,y)$. Restrict the input change to $(u,0)$ and sum over the batch.
-    Require equality with the loss recomputed at $p+u$, including $u=0$.
-  - Work through composition, pairing, copying and shared parameters by hand. For a copied
-    input, evaluate the joint cost at $(h,h)$. Include the case $z+z$ in characteristic
-    two, where changing both copies together must leave the output unchanged.
-    Distinguish a function that recomputes the model on demand from a cached table.
-    Account for both evaluation time and the $q^k$ entries of a full table on $k$ wires.
+- **R15 — Done 2026-12-27.** `research/finite_learning/r15_protocol.md` specifies
+  the exact batch score, move selection and table costs. Its hand checks cover composition,
+  pairing, copying and a shared bias. R16–R18 carry the implementation checks.
 
 - **R16 — Reproducible teacher–student harness (needs R15).** Audit the Julia environment,
   field constructors, R4 drivers and R11 scoring in `research/finite_learning/`. Record the
