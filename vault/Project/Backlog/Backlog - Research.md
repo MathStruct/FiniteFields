@@ -209,3 +209,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   All 300 functions matched and 294 layouts matched across three widths.
   See [[Finding product tree siblings with chosen inputs]] and
   `research/finite_learning/r26_protocol.md`.
+- **R27 — Recovery without a global nonvanishing point. Approved and done 2026-12-27.**
+  Match first differences across 24 points. All 300 functions and 275 layouts
+  matched at 32, 64 and 128 inputs. See [[Matching product tree derivatives]]
+  and `research/finite_learning/r27_protocol.md`.

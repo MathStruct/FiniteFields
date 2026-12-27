@@ -73,3 +73,4 @@ cellular automaton transfer therefore remains untested.
 - R24 · [[Counting eight-input product trees]]
 - R25 · [[Recovering hidden product tree layouts]]
 - R26 · [[Finding product tree siblings with chosen inputs]]
+- R27 · [[Matching product tree derivatives]]
