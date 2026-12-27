@@ -140,7 +140,7 @@ end
             a, b = b, a
         end
         tab = fp_workspace(F, length(b))
-        c = zeros(F, length(a) + length(b) - 1)
+        c = fill(zero(F), length(a) + length(b) - 1)
         @inbounds for i in eachindex(a)
             ai = a[i]
             iszero(ai) && continue
@@ -191,7 +191,7 @@ end
     function Base.divrem(a::FieldPoly{F}, b::FieldPoly{F}) where {F}
         iszero(b) && throw(DivideError())
         degree(a) < degree(b) && return zero(FieldPoly{F}), a
-        q = zeros(F, degree(a) - degree(b) + 1)
+        q = fill(zero(F), degree(a) - degree(b) + 1)
         r = fp_rem!(copy(a.coeffs), b.coeffs, inv(b.coeffs[end]), q)
         return fp_own(q), fp_own(r)
     end

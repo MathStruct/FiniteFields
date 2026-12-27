@@ -515,8 +515,9 @@ end
         @inbounds for k in eachindex(a, b)
             acc ⊻= clmul64_unchecked(a[k] % UInt64, b[k] % UInt64) % UInt64
         end
-        n = 8 * sizeof(T)
-        return poly_reduce((acc >> n) % T, acc % T)
+        # Reduce both halves at the same width, including under abstract analysis.
+        T === UInt16 && return poly_reduce((acc >> 16) % UInt16, acc % UInt16)
+        return poly_reduce((acc >> 32) % UInt32, acc % UInt32)
     end
     @inline function poly_dot(a::AbstractVector{UInt64}, b::AbstractVector{UInt64})
         acc = zero(UInt128)

@@ -39,6 +39,7 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
 - [[What scales in finite-field learning]] summarizes R15–R22 and proposes a rank test for the tree failures.
 - **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
   the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but

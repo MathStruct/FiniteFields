@@ -7,7 +7,7 @@ function mulby_tables!(tab::Matrix{T}, c::P) where {N, T <: Unsigned, P <: Nim{N
             k = 8(j - 1) + b
             img = zero(T)
             if k < N
-                basis = unsafe_frombits(P, one(T) << k)
+                basis = unsafe_frombits(P, one(T) << k)::Nim
                 img = bits(from_nimpoly(c, p * to_nimpoly(basis)))
             end
             step = 1 << b
@@ -59,7 +59,7 @@ end
 plane_value(x::Nim) = to_nimpoly(x)
 plane_values(a::AbstractVector{<:Nim}) = map(to_nimpoly, a)
 plane_element(::Type{P}, x) where {P <: Nim} =
-    from_nimpoly(zero(P), unsafe_frombits(nim_poly_type(P), x))
+    from_nimpoly(zero(P), unsafe_frombits(nim_poly_type(P), x)::PolyElement)
 
 function Base.Vector{P}(v::BitslicedVector{P}) where {P <: Nim}
     a = Vector{nim_poly_type(P)}(undef, length(v))

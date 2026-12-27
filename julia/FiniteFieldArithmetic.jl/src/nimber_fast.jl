@@ -391,7 +391,11 @@ const CLMulTableLevel = Union{TableLevel, Val{4}, Val{5}}
     # Other (impossible) pairings fall to the generic recursion instead of a missing to_table.
     @inline function nim_mul_bits(::CLMul, a::T, b::T, v::PolyLevel) where {T <: Union{UInt64, UInt128}}
         has_pclmul() || return mul_without_pclmul(a, b, v)
-        return from_poly(poly_mulmod(to_poly(a), to_poly(b)))
+        # Keep the common width visible to inference across both conversions.
+        if a isa UInt64
+            return from_poly(poly_mulmod(to_poly(a), to_poly(b::UInt64)))
+        end
+        return from_poly(poly_mulmod(to_poly(a), to_poly(b::UInt128)))
     end
     # Kept out of line, so that the fast path stays small.
     @noinline mul_without_pclmul(a::T, b::T, v::PolyLevel) where {T <: Unsigned} =
