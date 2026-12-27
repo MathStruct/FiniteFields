@@ -131,33 +131,13 @@ files and the note section become `r7_*` / "Results of R7" instead.
   inversion and their measured outcomes (R12)"; [[Learning as decoding]], "Results of R10" and
   updated Open Question 3). Completes the subfield-geometry round R7–R12.
 
-- **R14 — Implicit relation learning and branch sampling** (added 2026-12-17, protocol drafted,
-  approved 2026-12-26). Can a learner recover a relation rather than a directed
-  function, answer both polarities, and sample every branch? Use the normalized Artin-Schreier
-  relation
-  $$r_{b,c}(x,y)=y^2+y+bx+c=0,\qquad b\ne0,$$
-  over $F=\mathbb F_{2^n}$, with $b,c\in\mathbb F_{2^d}$ and $d\mid n$ hidden from the learner.
-  For fixed $x$, there are two roots $y$ when $\operatorname{Tr}_{F/\mathbb F_2}(bx+c)=0$ and no
-  root otherwise; the two roots differ by $1$. For fixed $y$, $x=(y^2+y+c)/b$ is unique. Every
-  observed pair gives the linear equation $b x_i+c=y_i^2+y_i$, so `SubfieldLattice.subfield_solve`
-  and `srm` apply directly.
-  - Fields `nim_field(4)`, `nim_field(6)` and `GF256`, every $d\mid n$, with exhaustive ground
-    truth over $F^2$; ten seeded targets per cell and a field-dependent grid
-    $m\in\{1,2,4,8,16,32\}$ truncated to the available pool.
-  - Data regimes: uniform relation points, and single-branch points with one root per distinct
-    sampled $x$, using both first-root and random-root selection. Compare relation SRM with
-    directed polynomial SRM of degrees $1,2,4$ and a same-coefficients single-root ablation;
-    R11's ES is a secondary control, not a prerequisite.
-  - Report exact zero-set recovery, recovered $d$ against
-    $\operatorname{lcm}(\texttt{minimal\_degree}(b),\texttt{minimal\_degree}(c))$, forward
-    root-set equality, inverse accuracy, branch recall on two-root inputs, generated support and
-    total variation against the exact uniform relation distribution, and runtime. Distinguish
-    exact model metrics from Monte Carlo sampler diagnostics.
-  - Primary expectation, to be tested rather than assumed: once the linear system has full rank,
-    single-branch data determine $(b,c)$ and hence the unobserved branch. The fixed full-field
-    solver should succeed from two distinct $x$ values; a directed predictor returns at most one
-    of the two forward roots. Protocol: `research/finite_learning/r14_protocol.md`. Latent
-    coordinates, label noise and intractable normalisation are separate follow-ups.
+R14 is complete. See [[Backlog - Done]]. Follow-ups outside the measured scope
+
+- General unnormalized coefficients.
+- Label noise.
+- Latent coordinates.
+- Scaling to larger fields.
+- Intractable normalization.
 
 ### Learning from finite changes (proposed 2026-12-22)
 

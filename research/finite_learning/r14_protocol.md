@@ -1,8 +1,8 @@
 # R14 • Implicit relation learning and branch sampling
 
-Status: protocol drafted 2026-12-17. No driver, tests or results exist yet. Implementation was approved on 2026-12-26.
+Status: approved 2026-12-26. First run completed 2026-12-27. See [measurements](results/r14_summary.md).
 
-Planned driver command:
+Reproduce with
 
 ```sh
 julia -t 8 --project=research/finite_learning research/finite_learning/r14_experiment.jl
@@ -222,3 +222,24 @@ generative learning theory from this normalized, noiseless, small-field experime
 
 Out of scope for R14: general unnormalized coefficients, label noise, latent coordinates,
 large-field scalability, and intractable normalisation. Each needs a separate follow-up row.
+
+## 10. First run
+
+Run `julia --project=research/finite_learning research/finite_learning/test_r14.jl`
+from the repository root for the exhaustive checks. The experiment uses GF(16),
+GF(64) and GF(256), each divisor of the field degree, and Xoshiro seed
+`1400000 + 10000n + 100d + i` for replicate i from 1 through 10. The fixed
+solver abstains on deficient rank and returns the ambient degree on success.
+Zero slopes from SRM count as abstentions, retaining the attempted degree without retrying larger classes. Degree matches exclude abstentions.
+
+The full-rank expectation held. With two distinct inputs, each of the fixed
+and strict SRM learners recovered both branches in all 220 single-branch trials.
+With uniform pairs, two of 110 prefixes repeated an input. Fixed abstained on
+both, while strict SRM recovered both. At one observation strict SRM recovered
+207 of 330 relations. These trials share targets across regimes.
+
+The directed models fit 954 of 5490 prefixes and abstained on the remaining
+4536. None recovered both branches. With exact coefficients the single-root
+ablation always scored half recall. Across exact samplers, the first root
+accounted for 225752 of 450560 draws (50.10%), close to the expected half.
+See the [rates](results/r14_rates.csv) and [branch counts](results/r14_samples.csv).

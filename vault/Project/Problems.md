@@ -104,3 +104,12 @@ Do not use this log as a substitute for feature planning; planned work belongs i
 - **Actual:** new notes (e.g. `src/traceform.md`, J12) follow the shape of the existing notes
   (tag line, summary, sources block) instead.
 - **Fix:** the maintainer's call: add templates, or drop the reference from `AGENTS.md`.
+
+## FF-P7 — JET runtime dispatch below subfield SRM (open, 2026-12-27)
+
+In `research/finite_learning/test_r14.jl`, remove the `target_modules` argument
+from the SRM optimization test and run with Julia 1.13.1. The check for a
+fully inferred call reports runtime dispatch in `DynNim` conversion through
+`nim_field(::Int)` (`src/dynnim.jl:112` and `src/nimfield.jl:70`) and in
+a bitsliced multiplication simulator. The R5-style solver module check passes.
+No measured slowdown or incorrect result established.

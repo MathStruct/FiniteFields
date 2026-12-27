@@ -39,6 +39,12 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R14 — Implicit relation learning** (2026-12-27). Fixed and strict SRM each recovered
+  both branches in 220/220 single-branch trials at two distinct inputs. See
+  `research/finite_learning/r14_protocol.md`. 524,117 bounds-checked tests passed on Julia 1.13.1.
+  Gemini Neon High and Claude Sonnet reviewed the implementation. Excluded abstentions
+  from degree matches, fixed the sampler closure and extended diagnostic tests.
+  All non-timing outputs reproduced. See [[Problems]] FF-P7 for JET scope. No full CI.
 - **J16b — Large FieldPoly products and reduction** (approved 2026-12-27).
   Reuse one byte table per product, division or gcd at row lengths of 192
   (`GF2_64`) and 384 (`GF2_128`). Degree-1024 products measured 5.1× and 2.1×
@@ -153,9 +159,6 @@ starting a backlog section the maintainer has not approved.
   maintainer, 2026-12-22).
 - **R15–R22 learning plan drafted** (2026-12-22, PR #12): learning from finite changes vs. matched
   baselines, in [[Backlog - Research]]. Approved 2026-12-26.
-- **R14 protocol drafted** (2026-12-17): implicit Artin-Schreier relation learning, both query
-  polarities, single-branch recovery and generative branch sampling. Backlog row and
-  `research/finite_learning/r14_protocol.md` only; no implementation or experiment run.
 - [[Backlog]] is the index for the section notes in `vault/Project/Backlog/`.
 - Site builds include the Julia Markdown files under `/julia/`, linked from the home page.
   The local build rendered all 16 Julia pages. The serve command stages a snapshot at startup.
@@ -560,8 +563,7 @@ pending a naming decision.
 The remaining approved representation work is low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
-Approved research includes **R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
-**R15–R22** (learning from finite changes, pilot R15–R18).
+Next approved research is **R15**, the first step of the R15–R18 pilot on learning from finite changes.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
@@ -651,5 +653,5 @@ every element.
 
 ## Planned follow-up
 
-R14 has a drafted protocol in `research/finite_learning/r14_protocol.md`.
+R14 results are in `research/finite_learning/results/r14_summary.md`.
 The larger R10 fields would require a scalable alternative to R13's exhaustive table.
