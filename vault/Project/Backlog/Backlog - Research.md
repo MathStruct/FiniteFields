@@ -231,3 +231,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R33 — Implement and measure R32. Approved and done 2026-12-27.**
   [[Benchmarking exact product tree recovery]] checks small teachers
   exhaustively and compares against R29 through 512 inputs.
+- **R34 — Certified discovery with exact fallback. Approved 2026-12-27, done 2026-12-28.**
+  [[Certifying product tree proposals]] combines R29, R30 and R33 and
+  compares paired query counts through 512 inputs.
