@@ -40,9 +40,9 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 - Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
-- **R25 — Hidden input grouping** (2026-12-27). At 16 rows, 100/100 functions and 99/100 layouts certified. Seed 2535 has three equivalent layouts. See [[What scales in finite-field learning]]. R25 and R24 passed 57 tests.
-- **R24 — Eight-input tree** (2026-12-27). Exact counting recovered 100/100 at nine rows, linear lifting at sixteen. See [[What scales in finite-field learning]]. All 35 tests passed.
-- **R23 — Tree recovery** (2026-12-27). [[What scales in finite-field learning]] records 40/40 identifiable R22 failures and 100/100 fresh linear recoveries. 4,111 R23 checks passed.
+- **R25 — Hidden input grouping** (2026-12-27). At 16 rows, 100/100 functions and 99/100 layouts certified. Seed 2535 has three equivalent layouts. See [[Recovering hidden product tree layouts]]. R25 and R24 passed 57 tests.
+- **R24 — Eight-input tree** (2026-12-27). Exact counting recovered 100/100 at nine rows, linear lifting at sixteen. See [[Counting eight-input product trees]]. All 35 tests passed.
+- **R23 — Tree recovery** (2026-12-27). [[Recovering four-input product trees by rank]] records 40/40 identifiable R22 failures and 100/100 fresh linear recoveries. 4,111 R23 checks passed.
 - **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
   the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but
   exceeded the time budget. See `research/finite_learning/r22_protocol.md`

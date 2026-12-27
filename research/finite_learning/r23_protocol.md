@@ -21,4 +21,4 @@ python3 summarize_r23.py
 
 Saved models have no new timing. NA scores denote abstentions. All sampled
 prefixes had rank three. Tests exercise lower ranks separately. See the R23
-section of [[What scales in finite-field learning]] in the vault.
+section of [[Recovering four-input product trees by rank]] in the vault.

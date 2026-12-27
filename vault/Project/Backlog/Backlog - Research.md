@@ -191,16 +191,16 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Cellular automaton transfer was conditional and did not trigger.
 
 - **R23 — Algebraic recovery of product trees. Done 2026-12-27.**
-  [[What scales in finite-field learning]] gives the rank argument and
+  [[Recovering four-input product trees by rank]] gives the rank argument and
   replay. Linear solving matched enumeration on every fresh prefix and
   was faster at all five sizes. See `research/finite_learning/r23_protocol.md`.
 - **R24 — Wider product trees. Approved and done 2026-12-27.**
   Count consistent seven-offset trees over GF(16) and compare with linear lifting.
   At eight rows 94/100 teachers were uniquely identified. Six still had a second
-  explanation. See [[What scales in finite-field learning]] and
+  explanation. See [[Counting eight-input product trees]] and
   `research/finite_learning/r24_protocol.md`.
 - **R25 — Hidden balanced tree topology. Approved and done 2026-12-27.**
   Search all 315 layouts and certify function and structure separately.
   At 16 rows one of 100 teachers had three indistinguishable layouts.
-  See [[What scales in finite-field learning]] and
+  See [[Recovering hidden product tree layouts]] and
   `research/finite_learning/r25_protocol.md`.

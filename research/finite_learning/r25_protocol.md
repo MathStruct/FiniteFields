@@ -6,7 +6,7 @@ uniform field elements with noiseless labels. Retain zeros and repeats.
 Use identical nested prefixes for known-layout lifting and blind search.
 Only raw rows and labels enter the search. Keep the balanced shape,
 field and gate family fixed. See the R25 section of the vault note
-"What scales in finite-field learning" for certification and abstentions.
+"Recovering hidden product tree layouts" for certification and abstentions.
 
 From this directory run
 
