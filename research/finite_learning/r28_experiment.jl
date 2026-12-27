@@ -16,6 +16,10 @@ end
 
 function learn28(f,n,rng;start=2,limit=24)
     n>=2 && ispow2(n) || throw(ArgumentError("expected power of two ≥ 2"))
+    adaptive28(solve27,f,n,rng,start,limit)
+end
+
+function adaptive28(solve,f,n,rng,start,limit)
     2<=start<=limit || throw(ArgumentError("invalid prefix range"))
     x = rand(rng,E24[2:end],n,limit)
     d = similar(x)
@@ -30,7 +34,7 @@ function learn28(f,n,rng;start=2,limit=24)
         end
         k<start && continue
         groups = [(order=[i],raw=x[i,1:k],d=d[i,1:k],valid=trues(k)) for i in 1:n]
-        tree,_ = solve27(groups,y,n,k,k*(n+1))
+        tree,_ = solve(groups,y,n,k,k*(n+1))
         isnothing(tree) && continue
         if matches28(tree,x,y,d)
             checks += 1

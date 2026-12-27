@@ -2,8 +2,16 @@ include("r26_experiment.jl")
 
 # Solve a*u + b*v = a*left + b*right across the batch.
 # A missing derivative has a zero placeholder and a false validity bit.
-function pair27(left,right,leaves)
+function pair27(left,right,leaves,mixed=false)
     u = v = A = B = C = zero(GF16)
+    # For one leaf, seed the system with its known zero offset.
+    if mixed
+        if length(left.order)==1
+            A = one(GF16)
+        else
+            B = one(GF16)
+        end
+    end
     solved = leaves
     for k in eachindex(left.raw)
         left.valid[k] && right.valid[k] || continue
@@ -58,20 +66,7 @@ function solve27(groups,y,n,samples,calls)
                 u,v = fit
                 offsets[sort(l.order)] = u
                 offsets[sort(r.order)] = v
-                a,b = l.raw .+ u,r.raw .+ v
-                d = zeros(GF16,samples)
-                valid = falses(samples)
-                for k in 1:samples
-                    if l.valid[k] && !iszero(b[k])
-                        d[k] = l.d[k]/b[k]
-                    elseif r.valid[k] && !iszero(a[k])
-                        d[k] = r.d[k]/a[k]
-                    else
-                        continue
-                    end
-                    valid[k] = true
-                end
-                push!(next,(order=vcat(l.order,r.order),raw=a.*b,d=d,valid=valid))
+                push!(next,merge27(l,r,u,v,samples))
                 used[i] = used[j] = true
                 break
             end
@@ -86,4 +81,21 @@ function solve27(groups,y,n,samples,calls)
     offsets[sort(order)] = first(h)
     orderp = [offsets[sort(order[i:i+w-1])] for w in 2 .^ (1:trailing_zeros(n)) for i in 1:w:n]
     (order,orderp),calls
+end
+
+function merge27(l,r,u,v,samples)
+    a,b = l.raw .+ u,r.raw .+ v
+    d = zeros(GF16,samples)
+    valid = falses(samples)
+    for k in 1:samples
+        if l.valid[k] && !iszero(b[k])
+            d[k] = l.d[k]/b[k]
+        elseif r.valid[k] && !iszero(a[k])
+            d[k] = r.d[k]/a[k]
+        else
+            continue
+        end
+        valid[k] = true
+    end
+    (order=vcat(l.order,r.order),raw=a.*b,d=d,valid=valid)
 end

@@ -216,3 +216,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R28 — Adaptive sampling and candidate verification. Approved and done 2026-12-27.**
   All 300 functions matched at 128, 256 and 512 inputs. See
   [[Adaptive sampling for product trees]] and `research/finite_learning/r28_protocol.md`.
+- **R29 — Unbalanced product trees. Approved and done 2026-12-27.**
+  Random trees and combs through 128 inputs, with a nonzero offset control.
+  See [[Recovering unbalanced product trees]] and `research/finite_learning/r29_protocol.md`.
