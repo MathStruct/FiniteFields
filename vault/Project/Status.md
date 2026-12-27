@@ -39,6 +39,13 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R20 — Probabilistic learning and Lenticulum** (2026-12-27). Exact enumeration
+  and averaged BP beliefs both reached 100% held-out accuracy on the ten GF(4)
+  R16 tree teachers. BP hit its cap on 9/20 independent-label controls. See
+  `research/finite_learning/r20_protocol.md` for assumptions, costs and the
+  optional Mycelium adapter. Julia 1.13.1 passed 2,615 bounds-checked standalone
+  checks including JET and 24 adapter checks. Two runs agreed on predictions'
+  aggregate scores and convergence diagnostics. No full CI.
 - **R14 — Implicit relation learning** (2026-12-27). Fixed and strict SRM each recovered
   both branches in 220/220 single-branch trials at two distinct inputs. See
   `research/finite_learning/r14_protocol.md`. 524,117 bounds-checked tests passed on Julia 1.13.1.
@@ -568,7 +575,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-Next approved research is **R20**, probabilistic learning and Lenticulum.
+Next approved research is **R21**, progressive subfield training.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

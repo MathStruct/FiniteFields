@@ -170,16 +170,11 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   criterion, multiplication counterexample and real transpose rule. R6b retains
   product closure, dependency choice and alternative reverse axioms.
 
-- **R20 — Probabilistic learning and Lenticulum (needs R16 and R17).** Specify a prior
-  on each weight and a normalized observation model with an explicit label-noise rate.
-  Build addition, multiplication and observation factors. Share each parameter across
-  examples. Compare exact posterior marginals and predictions by enumeration on tiny
-  models with sum-product on trees. Test normalization and impossible observations.
-  - On graphs with cycles, log schedule, damping, residuals, iteration caps and failures.
-    Compare predictive accuracy, calibration, runtime and memory against R17 and, when
-    available, R18. Score a frozen point estimate separately from posterior prediction.
-    Before integration, pin a compatible Lenticulum version, check its belief and factor
-    interfaces and test an optional adapter against the standalone reference.
+- **R20 — Probabilistic learning and Lenticulum. Done 2026-12-27.**
+  `research/finite_learning/r20_protocol.md` records the enumerated posterior,
+  single-example tree checks, loopy sum-product diagnostics, R17/R18 comparisons
+  and pinned optional Mycelium adapter. See `results/r20.csv` in the same directory.
+  The pilot covers the R16 tree on GF(2) and GF(4).
 
 - **R21 — Progressive subfield training (needs R16, R17 and tested field embeddings).**
   Reuse R5's subfield controls. Fix the data and evaluation field at $\mathbb F_{16}$.
