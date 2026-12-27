@@ -459,7 +459,7 @@ draft still applies, re-aimed:
   field-compatible metric on $\mathbb{F}_{2^n}$, and R7/R11 show that basis-dependent syndrome
   weights fail to guide local search through generic layers. Whether a structured backward-cost
   or probabilistic method over finite circuits can beat coordinate search and algebraic baselines
-  is a separate question (see the proposed R15–R22 program in [[Backlog - Research]]).
+  is a separate question (see the R15–R22 results in [[What scales in finite-field learning]]).
 - **Expressivity:** which maps are compositions of $\mathbb{F}_2$-affine maps and inversion with $k$
   layers of width $w$? (For width 1 and invertible $A$ these maps generate a permutation group of
   $\mathbb{F}_{2^n}$; which one is a literature question about SPN round functions, not checked

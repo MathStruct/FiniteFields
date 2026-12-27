@@ -39,6 +39,7 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- [[What scales in finite-field learning]] summarizes R15–R22 and proposes a rank test for the tree failures.
 - **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
   the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but
   exceeded the time budget. See `research/finite_learning/r22_protocol.md`

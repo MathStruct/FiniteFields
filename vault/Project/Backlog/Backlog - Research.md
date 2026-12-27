@@ -184,6 +184,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   `research/finite_learning/r21_protocol.md` and `results/r21.csv`.
 
 - **R22 — Decide what scales. Done 2026-12-27.** See
+  [[What scales in finite-field learning]] and
   `research/finite_learning/r22_protocol.md` and `results/r22*` alongside it.
   The paired grid varied depth, width, sample count and sharing. No candidate
   met the accuracy and speed trade-off against all matched baselines.
