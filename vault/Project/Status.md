@@ -39,6 +39,10 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
+  the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but
+  exceeded the time budget. See `research/finite_learning/r22_protocol.md`
+  for paired intervals and limits across 1,520 fits.
 - **R21 — Progressive subfield training** (2026-12-27). Across 30 paired tree trials,
   progressive training used 29% fewer passes but scored 43.63% versus 47.29%
   for direct training. The adaptive and compression follow-up criterion failed.
@@ -581,7 +585,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-Next approved research is **R22**, deciding what scales.
+R15–R22 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

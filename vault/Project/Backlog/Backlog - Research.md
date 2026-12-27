@@ -183,12 +183,8 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Adaptive promotion and compression did not qualify. See
   `research/finite_learning/r21_protocol.md` and `results/r21.csv`.
 
-- **R22 — Decide what scales (needs R18 for the pilot, R20 and R21 for the full comparison).**
-  Publish scripts, raw per-seed rows, paired uncertainty intervals and a summary. Vary depth,
-  width, sample count and parameter sharing. Report train/test error, exact function recovery
-  where enumerable, convergence rate, evaluations, wall time, peak memory and frozen inference
-  throughput. Separate compilation and tuning from timed runs. Include failed runs.
-  - Predeclare a useful speed or accuracy gain and acceptable trade-offs. Advance methods
-    that beat the strongest matched baseline on held-out trials. Otherwise identify the
-    limiting resource or counterexample. For a successful method, test transfer to a local
-    cellular automaton rule with held-out trajectories and compare against a lookup table.
+- **R22 — Decide what scales. Done 2026-12-27.** See
+  `research/finite_learning/r22_protocol.md` and `results/r22*` alongside it.
+  The paired grid varied depth, width, sample count and sharing. No candidate
+  met the accuracy and speed trade-off against all matched baselines.
+  Cellular automaton transfer was conditional and did not trigger.
