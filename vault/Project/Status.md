@@ -563,10 +563,11 @@ pending a naming decision.
 The remaining approved representation work is low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
-**R17 complete** (2026-12-27), reviewed by Gemini Neon High and Claude Sonnet. See
-`research/finite_learning/r17_protocol.md` for the five matched baselines,
-formal derivative checks and pilot results. Next approved research is **R18**,
-exact and compressed backward costs against the R17 coordinate schedule.
+**R18 complete** (2026-12-27). All 7,507 exact scores matched enumeration.
+Cached coordinate search was fastest on the R16 pilot. Independent tables increased
+loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
+for timings, memory and limitations. Next approved research is **R19**, the Lean
+scope of the reverse construction, coordinated with R6b.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

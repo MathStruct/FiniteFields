@@ -160,19 +160,10 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   reverse derivative ascent and the real MLP. See `r17_protocol.md` for budgets, sources
   and results, and `test_r17.jl` for polynomial and checkpoint checks.
 
-- **R18 — Exact and compressed backward costs (needs R16, compare against R17).**
-  On a tree, cache forward values and propagate a table of $q$ costs per wire by varying
-  one child at a time with its sibling fixed. Aggregate each bias's alternatives across
-  examples. Compare every entry with direct reevaluation, then apply one best improving
-  move and refresh caches. Match the coordinate baseline's schedule and tie rule.
-  - For shared changes, keep joint tables on small groups of wires. Compare independent
-    tables, pairwise tables and exact enumeration. Measure memory, cost error, agreement
-    on the best move and actual loss after the move. Include the R15 copying regression.
-    Try sparse or low-rank representations only after measuring the table bottleneck.
-  - Pilot decision: require identical scores and updates in the exact tree case. Report
-    time to the same loss against cached coordinate descent, including cache maintenance.
-    For approximations, report how often the selected move increases loss. Record a
-    negative result if recomputation wins or dependencies erase the savings.
+- **R18 — Done 2026-12-27.** See `research/finite_learning/r18_protocol.md`
+  for exact tree and joint tables, the R15 copying regression and matched R17 timings.
+  Cached coordinate search had the lowest median time in all nine cells. Independent
+  tables increased training loss in 22 of 215 coupled sweeps.
 
 - **R19 — Lean and the scope of the reverse construction (needs R15 and R6).**
   Coordinate with R6b. Search mathlib and other Lean libraries, review
