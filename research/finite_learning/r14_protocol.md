@@ -1,7 +1,6 @@
 # R14 • Implicit relation learning and branch sampling
 
-Status: protocol drafted 2026-12-17. No driver, tests or results exist yet. Implementation requires
-maintainer approval.
+Status: protocol drafted 2026-12-17. No driver, tests or results exist yet. Implementation was approved on 2026-12-26.
 
 Planned driver command:
 

@@ -70,13 +70,11 @@ The next five are the library prerequisites of the subfield-geometry round R7–
 so they belong in `FiniteFieldArithmetic.jl`; each needs tests, a note beside its source, and
 the usual Aqua/JET gates.
 
-- **J12b — Nimber norms by the tower recursion** (proposed 2026-12-17 while measuring J12, **not
-  approved**): for nimber levels $E \subset F$, $N_{F/E}$ as the composite of the
+- **J12b — Nimber norms by the tower recursion** (proposed 2026-12-17 while measuring J12, **approved 2026-12-27**): for nimber levels $E \subset F$, $N_{F/E}$ as the composite of the
   quadratic norms $N(a_1 X + a_0) = a_1^2 \cdot F/2 + a_0 a_1 + a_0^2$ that the nimber `inv`
   already uses (`nimber.jl`). Today's generic chain costs 450 ns for GF16 ⊂ GF2_128, `inv` 159 ns
   (`src/traceform.md`, "Measurements"). Benchmark first; adopt only if faster.
-- **J13b — Fast Frobenius powers for `DynNim`** (proposed 2026-12-17 while measuring J13, **not
-  approved**): `frobenius(x::DynNim, k)` applies the stored squaring map $k \bmod n$ times (1.0 µs
+- **J13b — Fast Frobenius powers for `DynNim`** (proposed 2026-12-17 while measuring J13, **approved 2026-12-27**): `frobenius(x::DynNim, k)` applies the stored squaring map $k \bmod n$ times (1.0 µs
   for $\sigma^{64}$ at degree 128, against 17 ns for the static `GF2_128` with tables of
   $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
   in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on

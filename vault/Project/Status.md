@@ -6,8 +6,8 @@
 
 **Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
-R13, R14, and R15–R22
-in [[Backlog - Research]] await maintainer approval.
+The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
+including the R1 tower proofs, R5b, R6b and R13–R22.
 
 ## Stage
 
@@ -47,6 +47,11 @@ starting a backlog section the maintainer has not approved.
   Julia 1.13.1. Full suite passed all 6,284,891 checks including Aqua and JET.
   Gemini Neon and Claude Sonnet reviewed the diff and rechecked the known-factor
   gcd test and scalar workspace dispatch fix. No CI.
+- **R13 — Active learning** (2026-12-26). Exact enumeration on GF(16) with both
+  R10 A target families. See [[Subfield-guided learning#R13 on GF(16)]].
+  Julia 1.13.1 passed all 89 focused checks and `test_r6.jl`. No full CI.
+  Claude and Gemini advised on a generic example only. Independent code reviews
+  remain pending. Daniel requested the local merge on 2026-12-27.
 - **J10 — Bulk operations for `Nim`** (2026-12-26). Rank tables for constant products,
   polynomial matrix kernels, and bitsliced vectors. See `src/nimbulk.md`.
   Julia 1.13.1 passed all 6,284,749 checks including Aqua and JET. The 78 focused
@@ -147,7 +152,7 @@ starting a backlog section the maintainer has not approved.
 - The site is built with icosahedrite instead of Quartz ([[ADR-0008 Build the site with icosahedrite]];
   maintainer, 2026-12-22).
 - **R15–R22 learning plan drafted** (2026-12-22, PR #12): learning from finite changes vs. matched
-  baselines, in [[Backlog - Research]]. Proposals only; implementation awaits approval.
+  baselines, in [[Backlog - Research]]. Approved 2026-12-26.
 - **R14 protocol drafted** (2026-12-17): implicit Artin-Schreier relation learning, both query
   polarities, single-branch recovery and generative branch sampling. Backlog row and
   `research/finite_learning/r14_protocol.md` only; no implementation or experiment run.
@@ -279,7 +284,7 @@ starting a backlog section the maintainer has not approved.
   passes, the docstring examples checked by hand. **Not checked:** the Lidl–Niederreiter theorem numbers
   (Thm. 2.3, 2.14, cited from memory); CI. The value range $[0, n-d]$ of `syndrome_weight` that
   the R7 task list asks about is **not** claimed: the tests check only $[0, n]$; R7 measures it.
-  Proposed from the measurements, not approved: **J13b** (`DynNim` Frobenius powers by cached
+  Approved 2026-12-27 from the measurements: **J13b** (`DynNim` Frobenius powers by cached
   $\sigma^{2^j}$ maps; today linear in $k$, 1 µs for $\sigma^{64}$ at degree 128).
 - **J12 — trace and norm** (2026-12-17, on `dev-danielb`): `field_trace`, `field_norm`
   exported from `FiniteFieldArithmetic.jl` (`src/traceform.jl`, note `src/traceform.md`, tests
@@ -453,7 +458,7 @@ starting a backlog section the maintainer has not approved.
   gives an order-preserving rank (`elem_lt_of_rank_lt`). `isTower_F4` shows the hypotheses are
   satisfiable. No `sorry`, standard axioms only (`#print axioms`), `lake build` passes.
   Not formalized: that R1's concrete towers satisfy `IsTower` (DiMuro Thm 3.1, Lenstra's
-  $\alpha_u$; not approved). Checked by reading the code: R1's digit index (`On2.jl` header,
+  $\alpha_u$; approved 2026-12-26). Checked by reading the code: R1's digit index (`On2.jl` header,
   `rank_encoding.jl` `digit`/`topdigit`: flat index $\sum e_j \cdot \text{stride}_j$, top generator
   largest stride, then the scalar bit) is the lexicographic order of the Lean statement.
   Not verified: Lean CI (`lean.yml`).
@@ -555,10 +560,12 @@ pending a naming decision.
 The remaining approved representation work is low-priority **J1a** option (c)
 (AES/GHASH isomorphisms).
 
-Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
-**R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
-**R15–R22** (learning from finite changes, pilot R15–R18); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
-the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
+Approved research includes **R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
+**R15–R22** (learning from finite changes, pilot R15–R18).
+
+Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
+
+Still awaiting approval are **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
 **FF-P1**; **J1b** (arbitrary $n$, above 128); linear algebra (V5). Seen earlier, not measured:
 in the scalar GF(2^16) `LazyMulBy` loop the size of the global `NIM256_MUL` table is reloaded
@@ -608,8 +615,7 @@ every element.
 
 00. **Next** within J1a is the low-priority AES/GHASH isomorphism work, option (c).
    (J3 is complete.)
-   Not approved: Lean proofs of the concrete relations ($\omega^3 = 2$, Lenstra's $\alpha_u$);
-   J9b for Conway fields. Julia 1.10 support dropped (floor 1.11) because the tests stall there
+   J9b for Conway fields still needs approval. Julia 1.10 support dropped (floor 1.11) because the tests stall there
    (FF-P5, open); say if 1.10 matters and it should be investigated.
 0. **J1a decisions taken provisionally (2026-11-21), please confirm or change:**
    (a) *confirmed 2026-11-21, see "Decisions in force"*; (b) no implicit
@@ -645,6 +651,5 @@ every element.
 
 ## Planned follow-up
 
-R13 in [[Backlog - Research|the research backlog]] records the active learning experiment requested on 2026-12-17.
-It follows R10 setup A and tests whether choosing queries helps recover both the function
-and its smallest coefficient subfield. Implementation awaits approval.
+R14 has a drafted protocol in `research/finite_learning/r14_protocol.md`.
+The larger R10 fields would require a scalable alternative to R13's exhaustive table.
