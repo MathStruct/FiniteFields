@@ -210,3 +210,33 @@ end
     @test string(FieldPoly(GF16[0x3])) == "0x3"
     @test repr(FieldPoly(GF256[0x02, 0x01])) == "FieldPoly{GF256}(0x01*x + 0x02)"
 end
+
+@testset "J16b large products and reductions" begin
+    rng = Xoshiro(1602)
+    for F in (GF2_64, GF2_128), d in (190, 191, 192, 382, 383, 384, 1024)
+        b = fp_rand_exact(rng, F, d)
+        for a in (FieldPoly(F[one(F), zero(F), rand(rng, F)]), fp_rand_exact(rng, F, d))
+            v = zeros(F, degree(a) + d + 1)
+            for i in 0:degree(a), j in 0:d
+                v[i + j + 1] += a[i] * b[j]
+            end
+            p = FieldPoly(v)
+            @test a * b == b * a == p
+            r = fp_rand_exact(rng, F, d - 1)
+            @test divrem(p + r, b) == (a, r)
+            @test rem(p, monic(b)) == zero(b)
+            @test gcd(p, b) == monic(b)
+            @test gcd(b, p + b + one(b)) == one(b)
+        end
+    end
+    # Build Euclid's remainder sequence backwards. Three divisors use the
+    # same scratch table before the degree drops below the cutoff.
+    for (F, cutoff) in ((GF2_64, 192), (GF2_128, 384))
+        g = fp_rand_exact(rng, F, cutoff - 1)
+        a, b = fp_rand_exact(rng, F, 1) * g, g
+        for _ in 1:3
+            a, b = fp_rand_exact(rng, F, 1) * a + b, a
+        end
+        @test gcd(a, b) == monic(g)
+    end
+end

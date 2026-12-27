@@ -94,6 +94,33 @@ function Base.getindex(p::FieldPoly{F}, k::Integer) where {F}
     return k < length(p.coeffs) ? p.coeffs[k + 1] : zero(F)
 end
 
+# Number of products sharing one multiplier. Reduction omits the leading term.
+fp_cutoff(::Type) = typemax(Int)
+fp_cutoff(::Type{GF2_64}) = 192
+fp_cutoff(::Type{GF2_128}) = 384
+
+fp_workspace(::Type, n) = nothing
+function fp_workspace(::Type{F}, n) where {F <: Union{GF2_64, GF2_128}}
+    n < fp_cutoff(F) && return nothing
+    T = storagetype(F)
+    return Matrix{T}(undef, 256, sizeof(T))
+end
+
+# Rebuild MulBy's byte tables in the same buffer for each nonzero row.
+function fp_addrow!(out, offset, c::F, b, n, tab) where {F}
+    if tab === nothing || n < fp_cutoff(F)
+        @inbounds for j in 1:n
+            out[offset + j] += c * b[j]
+        end
+    else
+        mulby_tables!(tab, c)
+        @inbounds for j in 1:n
+            out[offset + j] += unsafe_frombits(F, apply_bytes(tab, bits(b[j])))
+        end
+    end
+    return nothing
+end
+
 @stable default_mode = "error" begin
     function Base.:+(p::FieldPoly{F}, q::FieldPoly{F}) where {F}
         a, b = length(p.coeffs) >= length(q.coeffs) ? (p.coeffs, q.coeffs) : (q.coeffs, p.coeffs)
@@ -109,13 +136,15 @@ end
     function Base.:*(p::FieldPoly{F}, q::FieldPoly{F}) where {F}
         (iszero(p) || iszero(q)) && return zero(FieldPoly{F})
         a, b = p.coeffs, q.coeffs
+        if length(a) > length(b) && length(a) >= fp_cutoff(F)
+            a, b = b, a
+        end
+        tab = fp_workspace(F, length(b))
         c = zeros(F, length(a) + length(b) - 1)
         @inbounds for i in eachindex(a)
             ai = a[i]
             iszero(ai) && continue
-            for j in eachindex(b)
-                c[i + j - 1] += ai * b[j]
-            end
+            fp_addrow!(c, i - 1, ai, b, length(b), tab)
         end
         return fp_own(c)                     # no zero divisors: the leading term is nonzero
     end
@@ -143,7 +172,8 @@ end
     # Reduce r modulo b (trimmed, nonempty) in place; `linv` the inverse of b's leading
     # coefficient. Afterwards length(r) < length(b) and r is trimmed. If q is given, the quotient
     # coefficients are stored in it (length(r) - length(b) + 1 entries, set beforehand).
-    function fp_rem!(r::Vector{F}, b::Vector{F}, linv::F, q::Union{Nothing, Vector{F}} = nothing) where {F}
+    function fp_rem!(r::Vector{F}, b::Vector{F}, linv::F, q::Union{Nothing, Vector{F}} = nothing,
+                     tab = fp_workspace(F, length(b) - 1)) where {F}
         db = length(b) - 1
         monicb = isone(linv)
         @inbounds for i in (length(r) - 1):-1:db
@@ -151,9 +181,7 @@ end
             iszero(c) && continue
             monicb || (c *= linv)
             q === nothing || (q[i - db + 1] = c)
-            for j in 0:(db - 1)
-                r[i - db + j + 1] += c * b[j + 1]
-            end
+            fp_addrow!(r, i - db, c, b, db, tab)
             r[i + 1] = zero(F)
         end
         resize!(r, min(length(r), db))
@@ -177,8 +205,9 @@ end
     # Euclid on two coefficient buffers, reduced in place; the result made monic.
     function Base.gcd(a::FieldPoly{F}, b::FieldPoly{F}) where {F}
         x, y = copy(a.coeffs), copy(b.coeffs)
+        tab = fp_workspace(F, min(degree(a), degree(b)))
         while !isempty(y)
-            fp_rem!(x, y, inv(y[end]))
+            fp_rem!(x, y, inv(y[end]), nothing, tab)
             x, y = y, x
         end
         isempty(x) && return zero(FieldPoly{F})

@@ -82,7 +82,7 @@ $(a + b)^2 = a^2 + b^2$ (tested).
   means $[F : \mathbb{F}_2]$; dispatch on the argument keeps the two apart.
 - **Immutable in use.** Every operation returns a new polynomial; nothing exposes the buffer
   (`coefficients` copies). Internally the gcd reduces two buffers in place (`fp_rem!`), so a gcd
-  allocates two vectors, not one per step.
+  allocates two coefficient vectors and, for large rows, one reusable table.
 - **Division** multiplies by the inverse of the divisor's leading coefficient once, and skips that
   when the divisor is monic. `DivideError` for a zero divisor.
 - **Evaluation** is Horner's rule. `p(x)` with `x` in a field where `F * typeof(x)` is defined
@@ -145,17 +145,37 @@ separate measurement (a loop of `s += a * x` over 129 elements) gave 1.2 ns per 
 `gcd / d²` column. `gcdx` is 4–8 times slower than `gcd` at $d = 32$ because it builds the cofactors
 with full polynomial products (it allocates per step).
 
-Multiplication by a constant (`MulBy`, `src/bulk.md`) is much faster per product at the
-large levels (2.0 ns for `GF2_64`, 11 ns for `GF2_128`), but building it costs 2.4 µs for
-`GF2_64` and 8.4 µs for `GF2_128` (same measurement). Each row of a product and each reduction step
-of the gcd uses one constant for $d + 1$ products, so `MulBy` would pay only from about $d \approx
-140$ (`GF2_64`) or $d \approx 300$ (`GF2_128`). This is an estimate from those numbers, not
-measured on `FieldPoly`; R9's degrees are small, so it is not done (proposed below).
+### J16b — Reusing multiplication tables
+
+Each nonzero coefficient scales a row of the longer factor. In long division each
+nonzero quotient coefficient scales the divisor except its leading term, which
+cancels directly. For rows of at least 192 products in `GF2_64` or 384 in `GF2_128`,
+`fp_addrow!` rebuilds the byte tables used by `MulBy` in one scratch matrix per
+product, division or gcd. Euclid switches back to scalar multiplication as the
+divisor shrinks. All other fields retain scalar multiplication.
+
+Run `julia --project=bench bench/polynomial_large.jl` from the package directory
+at 534a8ad (copy the script there) and with J16b. Julia 1.13.1 on znver4,
+minimum times in µs, scalar → selected method. Products and gcd use two random
+degree-`d` inputs. Division uses degrees `2d` and `d`.
+
+| Field | d | Product | divrem | gcd |
+|---|---:|---:|---:|---:|
+| GF2_64 | 128 | 324 → 325 | 326 → 321 | 333 → 329 |
+| GF2_64 | 192 | 737 → 454 | 730 → 458 | 742 → 744 |
+| GF2_64 | 1024 | 20914 → 4091 | 20699 → 4119 | 20766 → 6150 |
+| GF2_128 | 256 | 2463 → 2432 | 2455 → 2418 | 2476 → 2450 |
+| GF2_128 | 384 | 5538 → 4957 | 5509 → 4968 | 5539 → 5494 |
+| GF2_128 | 1024 | 39313 → 18990 | 39089 → 19171 | 39030 → 25923 |
+
+These conservative cutoffs give measurable product and division savings on this CPU.
+At degree 1024 product allocations grew from 16520 to 32992 bytes and from
+32904 to 98528 bytes respectively. In 16 profiled product/division pairs,
+`fp_addrow!` recorded 70 and 269 samples on table construction and 53 and 265
+on the lookup loop header respectively. Sampling counts vary between runs.
 
 ## Not done, proposals
 
-- **J16b** (proposal, not approved): products and reduction through `MulBy` above a degree
-  threshold, for the large levels; benchmark first.
 - A packed `FieldPoly{GF2}` (bit words), which would let `is_irreducible_poly` use `FieldPoly`.
 - Subquadratic algorithms (Karatsuba, half-gcd): not needed at R9's degrees.
 - `DynNim` coefficients.

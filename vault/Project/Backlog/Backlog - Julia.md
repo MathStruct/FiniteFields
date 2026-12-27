@@ -81,10 +81,3 @@ the usual Aqua/JET gates.
   $\sigma^{2^j}$; `src/frobenius.md`, "Measurements"). Cache the maps of $\sigma^{2^j}$ per degree
   in `DynState` and apply one per set bit of $k$. Only worth it once a caller needs large $k$ on
   `DynNim`.
-- **J16b — `FieldPoly` products through `MulBy`** (proposed 2026-12-17 while measuring J16, **not
-  approved**): at `GF2_64` and `GF2_128` a `FieldPoly` product or gcd is bound by the scalar `*`
-  (19 and 40 ns), while `MulBy` costs 2.0 and 11 ns per product after a 2.4 or 8.4 µs build; each
-  row of a product and each reduction step uses one constant $d + 1$ times, so it should pay from
-  about $d \approx 140$ (`GF2_64`) or $300$ (`GF2_128`), an estimate (`src/polynomial.md`,
-  "Measurements"). Select by degree; benchmark first. Only worth it once a caller needs such
-  degrees.

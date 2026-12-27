@@ -4,7 +4,7 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-26, on **`dev-danielb`**. J10 is complete, including bulk
+**Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 R13, R14, and R15–R22
 in [[Backlog - Research]] await maintainer approval.
@@ -39,6 +39,14 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **J16b — Large FieldPoly products and reduction** (approved 2026-12-27).
+  Reuse one byte table per product, division or gcd at row lengths of 192
+  (`GF2_64`) and 384 (`GF2_128`). Degree-1024 products measured 5.1× and 2.1×
+  faster respectively on znver4. See `src/polynomial.md` and
+  `bench/polynomial_large.jl`. All 142 new bounds-checked tests passed on
+  Julia 1.13.1. Full suite passed all 6,284,891 checks including Aqua and JET.
+  Gemini Neon and Claude Sonnet reviewed the diff and rechecked the known-factor
+  gcd test and scalar workspace dispatch fix. No CI.
 - **J10 — Bulk operations for `Nim`** (2026-12-26). Rank tables for constant products,
   polynomial matrix kernels, and bitsliced vectors. See `src/nimbulk.md`.
   Julia 1.13.1 passed all 6,284,749 checks including Aqua and JET. The 78 focused
@@ -236,8 +244,7 @@ starting a backlog section the maintainer has not approved.
   `FieldPoly{GF2}`; a strategy parameter for `find_root`). Full `Pkg.test()` passes locally
   (6 218 538 tests, Julia 1.13.1, Aqua and JET included; `test/polynomial.jl` 11 475 of them);
   docstring example checked by hand. **Not checked:** CI; the cofactor degree bounds of `gcdx`
-  rest on the tests only (no theorem number cited); the `MulBy` break-even degrees in the note
-  are estimates (J16b).
+  rest on the tests only (no theorem number cited).
 - **J15 — algebraic normal form and Boolean algebraic degree** (2026-12-17, on `dev-danielb`;
   maintainer: "Start J15", in reply to "Keep `c & (c >> 1)` as the gate map and start J15?",
   so J14's gate map stands unless the maintainer says otherwise): exported `anf!`, `anf`, `algebraic_degrees` and `algebraic_degree` from
@@ -550,8 +557,7 @@ The remaining approved representation work is low-priority **J1a** option (c)
 
 Not approved (need the maintainer's go): **R13** (active learning over the subfield lattice),
 **R14** (implicit Artin–Schreier relation learning and branch sampling; protocol drafted),
-**R15–R22** (learning from finite changes, pilot R15–R18); **J16b** (`FieldPoly` products through `MulBy` at large
-degrees, from the J16 measurements); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
+**R15–R22** (learning from finite changes, pilot R15–R18); **J13b** (fast `DynNim` Frobenius powers); **J12b** (nimber norms by the tower recursion, from
 the J12 measurements); **J9b** (smallest field for Conway fields; now possible,
 J1a exists); **J8f**; a cache-blocked transpose in `CLMulMatMul`; faster small bitsliced products;
 **FF-P1**; **J1b** (arbitrary $n$, above 128); linear algebra (V5). Seen earlier, not measured:

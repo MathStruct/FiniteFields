@@ -4,6 +4,10 @@
 
 ## Done
 
+- **J16b — Large FieldPoly products and reduction** (2026-12-27). Reuse
+  `MulBy` tables for rows of at least 192 products in `GF2_64` and 384 in
+  `GF2_128`. See `src/polynomial.md` and `bench/polynomial_large.jl`.
+
 - **J10 — Bulk operations for rank-encoded fields** (2026-12-26). `MulBy`, constant
   broadcasts, matrix and vector products, and polynomial-coordinate bitsliced vectors.
   See `src/nimbulk.md`, `test/nimbulk.jl`, and `bench/nimbulk.jl`.
