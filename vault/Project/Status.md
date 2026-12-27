@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R30 were approved on 2026-12-27.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R31 were approved on 2026-12-27.
 
 ## Stage
 
@@ -40,6 +40,7 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 - Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
+- **R31 — Worst-case query complexity** (2026-12-27). [[Query lower bounds for product trees]] proves exponential lower bounds for live-point search and exact recovery even with known layout. The all-nonzero-offset case remains open.
 - **R30 — Deterministic verification** (2026-12-27). [[Certifying read-once product trees]] proves canonical recovery at a live point and a quadratic candidate check under the tree promise. Blind search has an exponential upper bound.
 - **R29 — Unbalanced trees** (2026-12-27). All 1,200 functions matched. Exact layouts matched in 74/600 unrestricted and 600/600 nonzero trials. See [[Recovering unbalanced product trees]].
 - **R28 — Adaptive sampling** (2026-12-27). Recovered all 300 fresh functions through 512 inputs with median sample counts 7, 8 and 10. See [[Adaptive sampling for product trees]].
@@ -594,7 +595,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R30 are complete. No candidate qualified for cellular automaton transfer.
+R15–R31 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

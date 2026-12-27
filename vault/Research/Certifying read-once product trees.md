@@ -102,5 +102,5 @@ Adding the offset loses at most one value to zero.
 
 Consequently scanning the two-choice grid for a live point always succeeds.
 This gives a deterministic reconstruction bound of
-$(n+1)2^n+\binom n2$ calls. The exponential search bound leaves open
-how efficiently one can find a live point without a candidate.
+$(n+1)2^n+\binom n2$ calls. See [[Query lower bounds for product trees]] for the
+worst-case lower bound without a candidate.

@@ -222,3 +222,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R30 — Deterministic reconstruction and verification. Approved and done 2026-12-27.**
   [[Certifying read-once product trees]] proves uniqueness after flattening,
   a deterministic search bound and a quadratic oracle check for a proposed tree.
+- **R31 — Live-point query complexity. Approved and done 2026-12-27.**
+  [[Query lower bounds for product trees]] rules out polynomial worst-case
+  query budgets for live-point search and exact recovery with constant success.
