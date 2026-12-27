@@ -497,7 +497,8 @@ starting a backlog section the maintainer has not approved.
   $\alpha_u$; approved 2026-12-26). Checked by reading the code: R1's digit index (`On2.jl` header,
   `rank_encoding.jl` `digit`/`topdigit`: flat index $\sum e_j \cdot \text{stride}_j$, top generator
   largest stride, then the scalar bit) is the lexicographic order of the Lean statement.
-  Not verified: Lean CI (`lean.yml`).
+  Local R3 recheck (2026-12-28) passed with `lake env lean FiniteFields/NimberTower.lean`.
+  `#print axioms` reported only standard axioms for `mono_eq` and `elem_lt_of_rank_lt`. Lean CI was not rerun.
 
 - **R2 on CombinatorialGames' `Nimber`** (`lean/FiniteFields/NimberDigits.lean`): binary digits of
   ordinals; nim-addition = symmetric difference of digits, ordinal order = colex of digits, and the
