@@ -228,3 +228,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R32 — Trees with nonzero offsets. Approved and done 2026-12-27.**
   [[Learning product trees with nonzero offsets]] proves an expected cubic
   query bound using [[Random inputs in nonzero-offset trees]].
+- **R33 — Implement and measure R32. Approved and done 2026-12-27.**
+  [[Benchmarking exact product tree recovery]] checks small teachers
+  exhaustively and compares against R29 through 512 inputs.
