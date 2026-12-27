@@ -199,3 +199,8 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   At eight rows 94/100 teachers were uniquely identified. Six still had a second
   explanation. See [[What scales in finite-field learning]] and
   `research/finite_learning/r24_protocol.md`.
+- **R25 — Hidden balanced tree topology. Approved and done 2026-12-27.**
+  Search all 315 layouts and certify function and structure separately.
+  At 16 rows one of 100 teachers had three indistinguishable layouts.
+  See [[What scales in finite-field learning]] and
+  `research/finite_learning/r25_protocol.md`.

@@ -41,7 +41,9 @@ function reduce24!(A)
     rank,all(i->iszero(A[i,k]),rank+1:m)
 end
 
-function lifted24(rows)
+lifted24(rows) = lifted_status24(rows)[1:2]
+
+function lifted_status24(rows)
     A = Matrix{GF16}(undef,length(rows),16)
     for (i,((a,b,c,d),y)) in enumerate(rows)
         j = 0
@@ -52,10 +54,10 @@ function lifted24(rows)
         A[i,16] = y-a*b*c*d
     end
     rank,ok = reduce24!(A)
-    ok && rank==15 || return (rank,nothing)
+    ok && rank==15 || return (rank,nothing,ok)
     r,s,T,u,v,W,h = map(j->A[j,16],(1,2,3,4,8,12,15))
     p = (u,v,W-u*v,r,s,T-r*s,h-W*T)
-    rank,all(((x,y),)->tree24(x,p)==y,rows) ? p : nothing
+    rank,all(((x,y),)->tree24(x,p)==y,rows) ? p : nothing,ok
 end
 
 function constrained24(rows)
