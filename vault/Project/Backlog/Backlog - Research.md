@@ -237,3 +237,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R35 — Sparse deterministic verification. Approved and done 2026-12-28.**
   [[Linear certificates for product trees]] proves that $2n-3$ pairs
   suffice under R34's promise, for $3n-2$ calls including base and singles.
+- **R36 — Implement and measure R35. Approved and done 2026-12-28.**
+  [[Benchmarking linear product tree certificates]] compares R34 and R36
+  through 512 inputs and measures the discovery share of oracle calls.

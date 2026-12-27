@@ -33,9 +33,9 @@ function certify34(f,a)
     true
 end
 
-function finish34(f,n,rng,tree)
+function finish34(f,n,rng,tree,verify=certify34)
     calls = Ref(0)
-    if !isnothing(tree) && certify34(x->(calls[]+=1; f(x)),tree)
+    if !isnothing(tree) && verify(x->(calls[]+=1; f(x)),tree)
         return (;tree,certificate=calls[],fallback=0)
     end
     r = learn33(f,n,rng)

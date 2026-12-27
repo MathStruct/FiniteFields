@@ -86,3 +86,5 @@ per successful proposal gives projected median totals of **7,962.5**
 for random trees and **4,628** for combs. All those proposals passed
 the full check. These are arithmetic projections. R34 still runs the
 full check, and missing or rejected proposals still require fallback.
+
+[[Benchmarking linear product tree certificates]] tests these projections.
