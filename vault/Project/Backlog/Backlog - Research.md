@@ -234,3 +234,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R34 — Certified discovery with exact fallback. Approved 2026-12-27, done 2026-12-28.**
   [[Certifying product tree proposals]] combines R29, R30 and R33 and
   compares paired query counts through 512 inputs.
+- **R35 — Sparse deterministic verification. Approved and done 2026-12-28.**
+  [[Linear certificates for product trees]] proves that $2n-3$ pairs
+  suffice under R34's promise, for $3n-2$ calls including base and singles.

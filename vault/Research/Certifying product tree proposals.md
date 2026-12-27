@@ -46,5 +46,5 @@ so these trials measure the successful path only. Tests separately force
 absent and incorrect proposals. One pair of four-input trees agrees on
 the base and every single probe but fails the pair check.
 
-At 512 inputs certification alone costs 131,329 calls. Whether a smaller
-deterministic set of pairs suffices under the nonzero promise remains open.
+At 512 inputs certification alone costs 131,329 calls. R35 proves that
+1,534 suffice in [[Linear certificates for product trees]].
