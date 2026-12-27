@@ -566,8 +566,9 @@ The remaining approved representation work is low-priority **J1a** option (c)
 **R18 complete** (2026-12-27). All 7,507 exact scores matched enumeration.
 Cached coordinate search was fastest on the R16 pilot. Independent tables increased
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
-for timings, memory and limitations. Next approved research is **R19**, the Lean
-scope of the reverse construction, coordinated with R6b.
+for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
+Lean proves trace representation iff the change map is additive, with no new sorry.
+Next approved research is **R20**, probabilistic learning and Lenticulum.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

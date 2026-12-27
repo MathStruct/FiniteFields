@@ -20,8 +20,8 @@ The finite learning theory program (proposed 2026-12-15; R4, R5 and R6 approved 
   (a few coefficients outside $\mathbb{F}_{2^d}$): does SRM still pick the right class, and at
   what cost?
 - **R6b — Lean, after R6.** The closure of the objects $K^k$ under products as a categorical
-  statement; whether the trace-pairing dagger makes functions over $K$ a *reverse* difference
-  category (needs a definition: none found in Alvarez-Picallo–Lemay); and the decision whether
+  statement; alternative reverse axioms for arbitrary functions beyond the exact
+  trace representation ruled out by [[Exact pullback of change costs]]; and the decision whether
   to depend on `google-deepmind/formal-papers-2020` (`arxiv/2011.12600`) instead of
   `lean/FiniteFields/DifferenceCategory.lean`.
 
@@ -165,19 +165,10 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Cached coordinate search had the lowest median time in all nine cells. Independent
   tables increased training loss in 22 of 215 coupled sweeps.
 
-- **R19 — Lean and the scope of the reverse construction (needs R15 and R6).**
-  Coordinate with R6b. Search mathlib and other Lean libraries, review
-  [Cartesian Difference Categories](https://arxiv.org/abs/2011.12600), Proposition 5.3,
-  and [Reverse Derivative Categories](https://arxiv.org/abs/1910.07065). Separate published
-  axioms from proposed ones. Reuse `lean/FiniteFields/DifferenceCategory.lean`.
-  - Prove identity, $B_{g\circ f}(x,c)=B_f(x,B_g(f(x),c))$, the diagonal rule and the
-    R15 batch identity. State minimal hypotheses. Test failure of additivity in the
-    change argument with $f(a,b)=ab$ at zero on the two basis vectors.
-  - For additive maps and field-valued linear observables, prove compatibility with
-    `TracePairing.adjoint`. Keep ordered losses separate. Determine which extra axioms
-    would recover a reverse difference category and prove them or exhibit counterexamples.
-    As a separate comparison over the reals, derive the transpose-Jacobian rule by
-    differentiating a smooth pulled-back scalar cost at zero. Track any `sorry` in the ledger.
+- **R19 — Done 2026-12-27.** [[Exact pullback of change costs]] and
+  `lean/FiniteFields/ReverseCost.lean` prove the R15 identities, trace representation
+  criterion, multiplication counterexample and real transpose rule. R6b retains
+  product closure, dependency choice and alternative reverse axioms.
 
 - **R20 — Probabilistic learning and Lenticulum (needs R16 and R17).** Specify a prior
   on each weight and a normalized observation model with an explicit label-noise rate.

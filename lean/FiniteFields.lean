@@ -3,6 +3,7 @@ import FiniteFields.RankEncoding
 import FiniteFields.NimberDigits
 import FiniteFields.NimberTower
 import FiniteFields.DifferenceCategory
+import FiniteFields.ReverseCost
 
 namespace FiniteFields
 

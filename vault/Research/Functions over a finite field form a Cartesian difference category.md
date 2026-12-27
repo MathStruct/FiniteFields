@@ -108,9 +108,8 @@ linear in the tangent, and the dagger on linear maps comes from the inner produc
 field the derivative of syntax is not a function of the function (see [[Backprop over finite fields]]),
 the difference is a function of the function but only satisfies the cocycle rule [C∂.2] in the
 tangent, and the dagger exists only on the $\mathbb{F}_p$-linear maps, from the trace pairing,
-which has no positivity (it has isotropic vectors, e.g. $x = (1, 1)$ in $\mathbb{F}_2^2$). Not done
-here: whether these data form a *reverse* difference category; no definition was found in
-Alvarez-Picallo–Lemay to test against.
+which has no positivity (e.g. $(1,1)$ is isotropic over $\mathbb F_2$). See
+[[Exact pullback of change costs]] for the R19 obstruction to a vector representative.
 
 ## Open
 
@@ -118,6 +117,6 @@ Alvarez-Picallo–Lemay to test against.
   The repository policy prefers existing libraries; it was found but not read (outside this
   session's repository scope) and would be a new dependency with its own toolchain pin:
   maintainer's decision.
-- A reverse difference structure (dagger + difference), and whether the trace pairing gives one.
+- Alternative reverse axioms without the R19 trace requirement.
 - The closure of `ofPi` under products as a categorical statement (an equivalence
   $K^k \times K^m \cong K^{k+m}$), and the full subcategory as a Lean object.
