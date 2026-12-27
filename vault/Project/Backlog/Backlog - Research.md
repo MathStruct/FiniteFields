@@ -219,3 +219,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R29 — Unbalanced product trees. Approved and done 2026-12-27.**
   Random trees and combs through 128 inputs, with a nonzero offset control.
   See [[Recovering unbalanced product trees]] and `research/finite_learning/r29_protocol.md`.
+- **R30 — Deterministic reconstruction and verification. Approved and done 2026-12-27.**
+  [[Certifying read-once product trees]] proves uniqueness after flattening,
+  a deterministic search bound and a quadratic oracle check for a proposed tree.

@@ -76,3 +76,4 @@ cellular automaton transfer therefore remains untested.
 - R27 · [[Matching product tree derivatives]]
 - R28 · [[Adaptive sampling for product trees]]
 - R29 · [[Recovering unbalanced product trees]]
+- R30 · [[Certifying read-once product trees]]
