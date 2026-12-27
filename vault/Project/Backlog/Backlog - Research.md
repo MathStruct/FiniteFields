@@ -240,3 +240,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R36 — Implement and measure R35. Approved and done 2026-12-28.**
   [[Benchmarking linear product tree certificates]] compares R34 and R36
   through 512 inputs and measures the discovery share of oracle calls.
+- **R37 — Targeted discovery. Approved and done 2026-12-28.**
+  [[Targeted sampling for product trees]] compares cached representative
+  probes with R36 through 512 inputs, retaining its verifier and fallback.
