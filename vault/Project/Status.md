@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23 was approved on 2026-12-27.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23 and R24 were approved on 2026-12-27.
 
 ## Stage
 
@@ -40,6 +40,7 @@ starting a backlog section the maintainer has not approved.
 
 ## Done last
 - Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
+- **R24 — Eight-input tree** (2026-12-27). Exact counting recovered 100/100 at nine rows, linear lifting at sixteen. See [[What scales in finite-field learning]]. All 35 tests passed.
 - **R23 — Tree recovery** (2026-12-27). [[What scales in finite-field learning]] records 40/40 identifiable R22 failures and 100/100 fresh linear recoveries. 4,111 R23 checks passed.
 - **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
   the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but
@@ -587,7 +588,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R23 are complete. No candidate qualified for cellular automaton transfer.
+R15–R24 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
