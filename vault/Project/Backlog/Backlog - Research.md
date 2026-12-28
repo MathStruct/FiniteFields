@@ -249,3 +249,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R39 — Two dense discovery samples. Approved and done 2026-12-28.**
   [[Two initial samples for product trees]] separates deferring probes
   from lowering initial evidence and measures the cost of retries.
+- **R40 — Selective backtracking. Approved and done 2026-12-28.**
+  [[Selective retries for product trees]] measures bounded local repairs against R37
+  and R39 with unchanged verification and fallback.

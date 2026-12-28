@@ -45,7 +45,7 @@ function fit37(l,r,leafL,leafR,probe,extra,minimum_rows=3)
     solved ? (u,v) : nothing
 end
 
-function propose37(x,y,probe,extra,minimum_rows=3)
+function propose37(x,y,probe,extra,minimum_rows=3; fitter=fit37)
     n,m = size(x)
     groups = [(raw=x[i,:],rep=fill(i,m),scale=ones(GF16,m)) for i in 1:n]
     ids = collect(1:n)
@@ -54,7 +54,7 @@ function propose37(x,y,probe,extra,minimum_rows=3)
     for t in 1:n-1
         found = false
         for i in eachindex(ids), j in i+1:length(ids)
-            fit = fit37(groups[i],groups[j],ids[i]<=n,ids[j]<=n,probe,extra,minimum_rows)
+            fit = fitter(groups[i],groups[j],ids[i]<=n,ids[j]<=n,probe,extra,minimum_rows)
             isnothing(fit) && continue
             u,v = fit
             push!(edges,(ids[i],ids[j]))
@@ -76,7 +76,7 @@ function propose37(x,y,probe,extra,minimum_rows=3)
     Tree29(edges,offsets)
 end
 
-function discover37(f,n,rng; dense=3, start=3)
+function discover37(f,n,rng; dense=3, start=3, proposer=propose37)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
     x = rand(rng,E24[2:end],n,24)
     y,d = zeros(GF16,24),similar(x)
@@ -103,7 +103,7 @@ function discover37(f,n,rng; dense=3, start=3)
     end
     tree = nothing
     for extra in start:8
-        tree = propose37(x,y,probe,extra,start)
+        tree = proposer(x,y,probe,extra,start)
         isnothing(tree) || break
     end
     (;tree,x,y,d,seen,base,discovery=calls[])

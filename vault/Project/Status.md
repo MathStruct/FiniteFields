@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-28, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R39 were approved on 2026-12-28.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R40 were approved on 2026-12-28.
 
 ## Stage
 
@@ -39,6 +39,7 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R40 — Selective retries** (2026-12-28). [[Selective retries for product trees]] rescued 17 stalled proposals at 32 and 64 inputs. Keep R37 at 128 and above.
 - **R39 — Two initial samples** (2026-12-28). [[Two initial samples for product trees]] saved calls only at 32 inputs in the benchmark. Retain R37 for larger trees.
 - **R38 — Discovery reuse** (2026-12-28). [[Reusing discovery observations for product trees]] saved 415 calls across 100 exact recoveries. No savings occurred at 128 inputs or above.
 - **R37 — Targeted discovery** (2026-12-28). [[Targeted sampling for product trees]] reduced median calls for random trees at every tested width. Comb results were mixed.
@@ -604,7 +605,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R39 are complete. No candidate qualified for cellular automaton transfer.
+R15–R40 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
