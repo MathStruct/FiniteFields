@@ -273,3 +273,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R47 — Evidence at failed merges. Approved 2026-12-28, done 2026-12-29.**
   [[Evidence at failed product tree merges]] found 41 wrong pairs with
   zero informative rows at 96 columns and 29 still without evidence at 192.
+- **R48 — Deferred leaf pairs. Approved and done 2026-12-29.**
+  [[Deferring silent leaf pairs]] left the same 82 fallbacks on 300
+  teachers. The first error moved later in 35 and earlier in one.

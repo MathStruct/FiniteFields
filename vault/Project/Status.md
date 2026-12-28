@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-29, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48 was approved on 2026-12-29.
 
 ## Stage
 
@@ -39,7 +39,8 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
-- **R47 — Evidence at failed merges** (2026-12-29). [[Evidence at failed product tree merges]] found 82 structural errors. Extra columns exposed 42 locally. Deferring unsupported leaf pairs awaits approval.
+- **R48 — Deferred leaf pairs** (2026-12-29). [[Deferring silent leaf pairs]] delayed 35 first errors but left all 82 fallbacks and added 153 calls. Keep R37. Short-circuiting R33 record comparisons awaits approval.
+- **R47 — Evidence at failed merges** (2026-12-29). [[Evidence at failed product tree merges]] found 82 structural errors. Extra columns exposed 42 locally.
 - **R46 — Growing the sample budget** (2026-12-28). [[Growing the sample budget for product trees]] avoided 34 of 116 fallbacks. Keep R37.
 - **R45 — Paired attachments** (2026-12-28). [[Paired attachments in product trees]] found 84 fallbacks in 200 intermediate cases. Keep R37.
 - **R44 — Mostly nonzero derivatives** (2026-12-28). [[Mostly nonzero derivatives in product trees]] saved 2603 calls on 100 fresh cases.
@@ -612,7 +613,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R47 are complete. No candidate qualified for cellular automaton transfer.
+R15–R48 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

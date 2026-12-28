@@ -45,31 +45,37 @@ function fit37(l,r,leafL,leafR,probe,extra,minimum_rows=3)
     solved ? (u,v) : nothing
 end
 
-function propose37(x,y,probe,extra,minimum_rows=3; fitter=fit37, observe=nothing)
+function first37(ids,fit)
+    for i in eachindex(ids), j in i+1:length(ids)
+        pair = fit(i,j)
+        isnothing(pair) || return pair
+    end
+    nothing
+end
+
+function propose37(x,y,probe,extra,minimum_rows=3; fitter=fit37, observe=nothing, choose=first37)
     n,m = size(x)
     groups = [(raw=x[i,:],rep=fill(i,m),scale=ones(GF16,m)) for i in 1:n]
     ids = collect(1:n)
     edges = Tuple{Int,Int}[]
     offsets = zeros(GF16,n-1)
     for t in 1:n-1
-        found = false
-        for i in eachindex(ids), j in i+1:length(ids)
+        function candidate(i,j)
             fit = fitter(groups[i],groups[j],ids[i]<=n,ids[j]<=n,probe,extra,minimum_rows)
-            isnothing(fit) && continue
-            u,v = fit
-            isnothing(observe) || observe(ids[i],ids[j],u,v)
-            push!(edges,(ids[i],ids[j]))
-            ids[i]>n && (offsets[ids[i]-n] = u)
-            ids[j]>n && (offsets[ids[j]-n] = v)
-            parent = merge37(groups[i],groups[j],u,v)
-            deleteat!(groups,(i,j))
-            deleteat!(ids,(i,j))
-            pushfirst!(groups,parent)
-            pushfirst!(ids,n+t)
-            found = true
-            break
+            isnothing(fit) ? nothing : (i,j,fit...)
         end
-        found || return nothing
+        pair = choose(ids,candidate)
+        isnothing(pair) && return nothing
+        i,j,u,v = pair
+        isnothing(observe) || observe(ids[i],ids[j],u,v)
+        push!(edges,(ids[i],ids[j]))
+        ids[i]>n && (offsets[ids[i]-n] = u)
+        ids[j]>n && (offsets[ids[j]-n] = v)
+        parent = merge37(groups[i],groups[j],u,v)
+        deleteat!(groups,(i,j))
+        deleteat!(ids,(i,j))
+        pushfirst!(groups,parent)
+        pushfirst!(ids,n+t)
     end
     h = y[1:minimum_rows]+only(groups).raw[1:minimum_rows]
     allequal(h) || return nothing
