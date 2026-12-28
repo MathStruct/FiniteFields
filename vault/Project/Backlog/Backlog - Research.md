@@ -267,3 +267,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R45 — Paired attachments. Approved and done 2026-12-28.**
   [[Paired attachments in product trees]] found 459 calls saved on
   200 intermediate trees. Exact fallback dominated total calls.
+- **R46 — Growing the sample budget. Approved and done 2026-12-28.**
+  [[Growing the sample budget for product trees]] cut intermediate calls
+  by 24.2% with 32 wins, 116 ties and 52 losses.

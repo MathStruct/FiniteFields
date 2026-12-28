@@ -77,13 +77,24 @@ function propose37(x,y,probe,extra,minimum_rows=3; fitter=fit37, observe=nothing
     Tree29(edges,offsets)
 end
 
-function discover37(f,n,rng; dense=3, start=3, proposer=propose37, last_target=8)
+function discover37(f,n,rng; dense=3, start=3, proposer=propose37, last_target=8, previous=nothing)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
-    x = rand(rng,E24[2:end],n,24)
-    y,d = zeros(GF16,24),similar(x)
-    seen = falses(n,24)
-    base = falses(24)
+    m = isnothing(previous) ? 24 : 2size(previous.x,2)
+    x = if isnothing(previous)
+        rand(rng,E24[2:end],n,m)
+    else
+        hcat(previous.x,rand(rng,E24[2:end],n,m÷2))
+    end
+    y,d = zeros(GF16,m),similar(x)
+    seen = falses(n,m)
+    base = falses(m)
     calls = Ref(0)
+    if !isnothing(previous)
+        prefix = 1:(m÷2)
+        y[prefix],d[:,prefix] = previous.y,previous.d
+        seen[:,prefix],base[prefix] = previous.seen,previous.base
+        calls[] = previous.discovery
+    end
     function probe(i,k)
         if !seen[i,k]
             if !base[k]
