@@ -264,3 +264,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R44 — Mostly nonzero derivatives. Approved and done 2026-12-28.**
   [[Mostly nonzero derivatives in product trees]] saved 2603 calls on
   fresh combs and tied on every fresh random tree.
+- **R45 — Paired attachments. Approved and done 2026-12-28.**
+  [[Paired attachments in product trees]] found 459 calls saved on
+  200 intermediate trees. Exact fallback dominated total calls.
