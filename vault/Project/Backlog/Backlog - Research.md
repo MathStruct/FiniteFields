@@ -189,3 +189,84 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   The paired grid varied depth, width, sample count and sharing. No candidate
   met the accuracy and speed trade-off against all matched baselines.
   Cellular automaton transfer was conditional and did not trigger.
+
+- **R23 — Algebraic recovery of product trees. Done 2026-12-27.**
+  [[Recovering four-input product trees by rank]] gives the rank argument and
+  replay. Linear solving matched enumeration on every fresh prefix and
+  was faster at all five sizes. See `research/finite_learning/r23_protocol.md`.
+- **R24 — Wider product trees. Approved and done 2026-12-27.**
+  Count consistent seven-offset trees over GF(16) and compare with linear lifting.
+  At eight rows 94/100 teachers were uniquely identified. Six still had a second
+  explanation. See [[Counting eight-input product trees]] and
+  `research/finite_learning/r24_protocol.md`.
+- **R25 — Hidden balanced tree topology. Approved and done 2026-12-27.**
+  Search all 315 layouts and certify function and structure separately.
+  At 16 rows one of 100 teachers had three indistinguishable layouts.
+  See [[Recovering hidden product tree layouts]] and
+  `research/finite_learning/r25_protocol.md`.
+- **R26 — Algebraic sibling discovery. Approved and done 2026-12-27.**
+  With chosen inputs, recover balanced trees by first and mixed differences.
+  All 300 functions matched and 294 layouts matched across three widths.
+  See [[Finding product tree siblings with chosen inputs]] and
+  `research/finite_learning/r26_protocol.md`.
+- **R27 — Recovery without a global nonvanishing point. Approved and done 2026-12-27.**
+  Match first differences across 24 points. All 300 functions and 275 layouts
+  matched at 32, 64 and 128 inputs. See [[Matching product tree derivatives]]
+  and `research/finite_learning/r27_protocol.md`.
+- **R28 — Adaptive sampling and candidate verification. Approved and done 2026-12-27.**
+  All 300 functions matched at 128, 256 and 512 inputs. See
+  [[Adaptive sampling for product trees]] and `research/finite_learning/r28_protocol.md`.
+- **R29 — Unbalanced product trees. Approved and done 2026-12-27.**
+  Random trees and combs through 128 inputs, with a nonzero offset control.
+  See [[Recovering unbalanced product trees]] and `research/finite_learning/r29_protocol.md`.
+- **R30 — Deterministic reconstruction and verification. Approved and done 2026-12-27.**
+  [[Certifying read-once product trees]] proves uniqueness after flattening,
+  a deterministic search bound and a quadratic oracle check for a proposed tree.
+- **R31 — Live-point query complexity. Approved and done 2026-12-27.**
+  [[Query lower bounds for product trees]] rules out polynomial worst-case
+  query budgets for live-point search and exact recovery with constant success.
+- **R32 — Trees with nonzero offsets. Approved and done 2026-12-27.**
+  [[Learning product trees with nonzero offsets]] proves an expected cubic
+  query bound using [[Random inputs in nonzero-offset trees]].
+- **R33 — Implement and measure R32. Approved and done 2026-12-27.**
+  [[Benchmarking exact product tree recovery]] checks small teachers
+  exhaustively and compares against R29 through 512 inputs.
+- **R34 — Certified discovery with exact fallback. Approved 2026-12-27, done 2026-12-28.**
+  [[Certifying product tree proposals]] combines R29, R30 and R33 and
+  compares paired query counts through 512 inputs.
+- **R35 — Sparse deterministic verification. Approved and done 2026-12-28.**
+  [[Linear certificates for product trees]] proves that $2n-3$ pairs
+  suffice under R34's promise, for $3n-2$ calls including base and singles.
+- **R36 — Implement and measure R35. Approved and done 2026-12-28.**
+  [[Benchmarking linear product tree certificates]] compares R34 and R36
+  through 512 inputs and measures the discovery share of oracle calls.
+- **R37 — Targeted discovery. Approved and done 2026-12-28.**
+  [[Targeted sampling for product trees]] compares cached representative
+  probes with R36 through 512 inputs, retaining its verifier and fallback.
+- **R38 — Reuse discovery observations. Approved and done 2026-12-28.**
+  [[Reusing discovery observations for product trees]] compares verification
+  at cached live points with R37 and bounds their availability.
+- **R39 — Two dense discovery samples. Approved and done 2026-12-28.**
+  [[Two initial samples for product trees]] separates deferring probes
+  from lowering initial evidence and measures the cost of retries.
+- **R40 — Selective backtracking. Approved and done 2026-12-28.**
+  [[Selective retries for product trees]] measures bounded local repairs against R37
+  and R39 with unchanged verification and fallback.
+- **R41 — First merge diagnostics. Approved and done 2026-12-28.**
+  [[First merge errors in product trees]] labels the earliest divergence
+  from each teacher on paired R39 and R37 initial proposals.
+- **R42 — Stronger evidence for leaf pairs. Approved and done 2026-12-28.**
+  [[Evidence for leaf pairs in product trees]] compares floors four and five
+  with R37 on retries and total oracle calls.
+- **R43 — Cached derivative sparsity. Approved and done 2026-12-28.**
+  [[Derivative sparsity in product trees]] tests a strict majority rule
+  on archived and fresh seeds. No wins on either set.
+- **R44 — Mostly nonzero derivatives. Approved and done 2026-12-28.**
+  [[Mostly nonzero derivatives in product trees]] saved 2603 calls on
+  fresh combs and tied on every fresh random tree.
+- **R45 — Paired attachments. Approved and done 2026-12-28.**
+  [[Paired attachments in product trees]] found 459 calls saved on
+  200 intermediate trees. Exact fallback dominated total calls.
+- **R46 — Growing the sample budget. Approved and done 2026-12-28.**
+  [[Growing the sample budget for product trees]] cut intermediate calls
+  by 24.2% with 32 wins, 116 ties and 52 losses.

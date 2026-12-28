@@ -67,21 +67,15 @@ a 1.25× speedup within one point of accuracy, using paired interval bounds
 against every designated comparator. No candidate qualified. The planned
 cellular automaton transfer therefore remains untested.
 
-## Proposed experiment · Can a change of variables close the gap?
+## Follow-up experiments
 
-For this particular tree, expand the product and move the known term left.
-$$
-y-abcd = (cd)u + (ab)v + t, \qquad t=uv+w.
-$$
-Each example now gives a linear equation with row $(cd,ab,1)$. Three
-independent rows determine $u,v,t$ uniquely. Recover $w=t-uv$ and check
-the remaining rows. This gives a direct test of the search explanation
-for the GF(16) failures, using the same hypothesis class.
-
-First replay the failed seeds and report recovery by matrix rank. A
-full-rank failure of coordinate search would isolate a search failure
-on an identifiable problem. Keep rank-deficient trials visible. Then
-compare time and recovery on fresh seeds against cached search and
-enumeration. For a harder follow-up, tie $u=v$ or add branches and
-measure how often a lifted linear solution respects the original parameter
-constraints. See [[Learning as decoding]] for the broader approach.
+- R23 · [[Recovering four-input product trees by rank]]
+- R24 · [[Counting eight-input product trees]]
+- R25 · [[Recovering hidden product tree layouts]]
+- R26 · [[Finding product tree siblings with chosen inputs]]
+- R27 · [[Matching product tree derivatives]]
+- R28 · [[Adaptive sampling for product trees]]
+- R29 · [[Recovering unbalanced product trees]]
+- R30 · [[Certifying read-once product trees]]
+- R31 · [[Query lower bounds for product trees]]
+- R32 · [[Learning product trees with nonzero offsets]]

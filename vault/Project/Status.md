@@ -4,10 +4,10 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-27, on **`dev-danielb`**. J10 is complete, including bulk
+**Last updated:** 2026-12-28, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R46 were approved on 2026-12-28.
 
 ## Stage
 
@@ -39,8 +39,31 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R46 — Growing the sample budget** (2026-12-28). [[Growing the sample budget for product trees]] avoided 34 of 116 fallbacks. Keep R37. Diagnosing the remaining stalls awaits approval.
+- **R45 — Paired attachments** (2026-12-28). [[Paired attachments in product trees]] found 84 fallbacks in 200 intermediate cases. Keep R37.
+- **R44 — Mostly nonzero derivatives** (2026-12-28). [[Mostly nonzero derivatives in product trees]] saved 2603 calls on 100 fresh cases.
+- **R43 — Cached derivative sparsity** (2026-12-28). [[Derivative sparsity in product trees]] added 860 calls on 100 fresh cases. Keep R37.
+- **R42 — Leaf evidence** (2026-12-28). [[Evidence for leaf pairs in product trees]] found fewer retries but higher total calls at both stronger targets. Keep R37.
+- **R41 — First merge errors** (2026-12-28). [[First merge errors in product trees]] traced all 148 first-attempt stalls to a non-sibling merge. R37 remains the default.
+- **R40 — Selective retries** (2026-12-28). [[Selective retries for product trees]] rescued 17 stalled proposals at 32 and 64 inputs. Keep R37 at 128 and above.
+- **R39 — Two initial samples** (2026-12-28). [[Two initial samples for product trees]] saved calls only at 32 inputs in the benchmark. Retain R37 for larger trees.
+- **R38 — Discovery reuse** (2026-12-28). [[Reusing discovery observations for product trees]] saved 415 calls across 100 exact recoveries. No savings occurred at 128 inputs or above.
+- **R37 — Targeted discovery** (2026-12-28). [[Targeted sampling for product trees]] reduced median calls for random trees at every tested width. Comb results were mixed.
+- **R36 — Linear verification benchmark** (2026-12-28). [[Benchmarking linear product tree certificates]] recovered all 100 teachers. Discovery used more calls than verification in every trial.
+- **R35 — Linear certification** (2026-12-28). [[Linear certificates for product trees]] proves a 3n−2 query bound.
+- **R34 — Certified discovery** (2026-12-28). [[Certifying product tree proposals]] recovered all 100 teachers with fewer calls than R33 in every paired trial.
 - Full CI on 656c79a flagged JET union splits. Explicit widths, vector allocation and rank conversion types passed 1,049 standalone JET checks on Julia 1.13.1.
-- [[What scales in finite-field learning]] summarizes R15–R22 and proposes a rank test for the tree failures.
+- **R33 — Exact learning benchmark** (2026-12-27). [[Benchmarking exact product tree recovery]] implements R32 and checks all 51,315 nonzero-offset teachers through four inputs.
+- **R32 — Nonzero offsets** (2026-12-27). [[Learning product trees with nonzero offsets]] proves exact recovery in expected cubic queries. A deterministic polynomial-time construction remains open.
+- **R31 — Worst-case query complexity** (2026-12-27). [[Query lower bounds for product trees]] proves exponential lower bounds for live-point search and exact recovery even with known layout.
+- **R30 — Deterministic verification** (2026-12-27). [[Certifying read-once product trees]] proves canonical recovery at a live point and a quadratic candidate check under the tree promise. Blind search has an exponential upper bound.
+- **R29 — Unbalanced trees** (2026-12-27). All 1,200 functions matched. Exact layouts matched in 74/600 unrestricted and 600/600 nonzero trials. See [[Recovering unbalanced product trees]].
+- **R28 — Adaptive sampling** (2026-12-27). Recovered all 300 fresh functions through 512 inputs with median sample counts 7, 8 and 10. See [[Adaptive sampling for product trees]].
+- **R27 — First differences at several inputs** (2026-12-27). Recovered 300/300 functions at 32, 64 and 128 inputs using 24 points. R26 exhausted its retries on 70/100 at 128. See [[Matching product tree derivatives]].
+- **R26 — Active sibling discovery** (2026-12-27). Recovered 300/300 functions at 8, 16 and 32 inputs without layout enumeration. Median calls rose from 37 to 628. See [[Finding product tree siblings with chosen inputs]].
+- **R25 — Hidden input grouping** (2026-12-27). At 16 rows, 100/100 functions and 99/100 layouts certified. Seed 2535 has three equivalent layouts. See [[Recovering hidden product tree layouts]]. R25 and R24 passed 57 tests.
+- **R24 — Eight-input tree** (2026-12-27). Exact counting recovered 100/100 at nine rows, linear lifting at sixteen. See [[Counting eight-input product trees]]. All 35 tests passed.
+- **R23 — Tree recovery** (2026-12-27). [[Recovering four-input product trees by rank]] records 40/40 identifiable R22 failures and 100/100 fresh linear recoveries. 4,111 R23 checks passed.
 - **R22 — Scaling decision** (2026-12-27). Keep cached coordinate search as
   the speed baseline. Exact enumeration recovered 40/40 GF(4) trees but
   exceeded the time budget. See `research/finite_learning/r22_protocol.md`
@@ -483,7 +506,8 @@ starting a backlog section the maintainer has not approved.
   $\alpha_u$; approved 2026-12-26). Checked by reading the code: R1's digit index (`On2.jl` header,
   `rank_encoding.jl` `digit`/`topdigit`: flat index $\sum e_j \cdot \text{stride}_j$, top generator
   largest stride, then the scalar bit) is the lexicographic order of the Lean statement.
-  Not verified: Lean CI (`lean.yml`).
+  Local R3 recheck (2026-12-28) passed with `lake env lean FiniteFields/NimberTower.lean`.
+  `#print axioms` reported only standard axioms for `mono_eq` and `elem_lt_of_rank_lt`. Lean CI was not rerun.
 
 - **R2 on CombinatorialGames' `Nimber`** (`lean/FiniteFields/NimberDigits.lean`): binary digits of
   ordinals; nim-addition = symmetric difference of digits, ordinal order = colex of digits, and the
@@ -587,7 +611,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R22 are complete. No candidate qualified for cellular automaton transfer.
+R15–R46 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
