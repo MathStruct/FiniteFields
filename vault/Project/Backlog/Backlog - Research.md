@@ -258,3 +258,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R42 — Stronger evidence for leaf pairs. Approved and done 2026-12-28.**
   [[Evidence for leaf pairs in product trees]] compares floors four and five
   with R37 on retries and total oracle calls.
+- **R43 — Cached derivative sparsity. Approved and done 2026-12-28.**
+  [[Derivative sparsity in product trees]] tests a strict majority rule
+  on archived and fresh seeds. No wins on either set.

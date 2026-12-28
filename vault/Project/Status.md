@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-28, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R42 were approved on 2026-12-28.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R43 were approved on 2026-12-28.
 
 ## Stage
 
@@ -39,6 +39,7 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
+- **R43 — Cached derivative sparsity** (2026-12-28). [[Derivative sparsity in product trees]] added 860 calls on 100 fresh cases. Keep R37.
 - **R42 — Leaf evidence** (2026-12-28). [[Evidence for leaf pairs in product trees]] found fewer retries but higher total calls at both stronger targets. Keep R37.
 - **R41 — First merge errors** (2026-12-28). [[First merge errors in product trees]] traced all 148 first-attempt stalls to a non-sibling merge. R37 remains the default.
 - **R40 — Selective retries** (2026-12-28). [[Selective retries for product trees]] rescued 17 stalled proposals at 32 and 64 inputs. Keep R37 at 128 and above.
@@ -607,7 +608,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R42 are complete. No candidate qualified for cellular automaton transfer.
+R15–R43 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
