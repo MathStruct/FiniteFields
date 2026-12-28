@@ -252,3 +252,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R40 — Selective backtracking. Approved and done 2026-12-28.**
   [[Selective retries for product trees]] measures bounded local repairs against R37
   and R39 with unchanged verification and fallback.
+- **R41 — First merge diagnostics. Approved and done 2026-12-28.**
+  [[First merge errors in product trees]] labels the earliest divergence
+  from each teacher on paired R39 and R37 initial proposals.
