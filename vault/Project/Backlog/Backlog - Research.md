@@ -270,3 +270,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R46 — Growing the sample budget. Approved and done 2026-12-28.**
   [[Growing the sample budget for product trees]] cut intermediate calls
   by 24.2% with 32 wins, 116 ties and 52 losses.
+- **R47 — Evidence at failed merges. Approved 2026-12-28, done 2026-12-29.**
+  [[Evidence at failed product tree merges]] found 41 wrong pairs with
+  zero informative rows at 96 columns and 29 still without evidence at 192.
