@@ -255,3 +255,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R41 — First merge diagnostics. Approved and done 2026-12-28.**
   [[First merge errors in product trees]] labels the earliest divergence
   from each teacher on paired R39 and R37 initial proposals.
+- **R42 — Stronger evidence for leaf pairs. Approved and done 2026-12-28.**
+  [[Evidence for leaf pairs in product trees]] compares floors four and five
+  with R37 on retries and total oracle calls.
