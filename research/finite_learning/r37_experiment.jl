@@ -76,7 +76,7 @@ function propose37(x,y,probe,extra)
     Tree29(edges,offsets)
 end
 
-function learn37(f,n,rng)
+function discover37(f,n,rng)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
     x = rand(rng,E24[2:end],n,24)
     y,d = zeros(GF16,24),similar(x)
@@ -106,7 +106,11 @@ function learn37(f,n,rng)
         tree = propose37(x,y,probe,extra)
         isnothing(tree) || break
     end
+    (;tree,x,y,d,seen,base,discovery=calls[])
+end
+
+function learn37(f,n,rng)
+    (;tree,base,discovery) = discover37(f,n,rng)
     r = finish34(f,n,rng,tree,certify36)
-    discovery = calls[]
     (;r...,discovery,bases=count(base),targeted=discovery-3(n+1),calls=discovery+r.certificate+r.fallback)
 end

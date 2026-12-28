@@ -1,15 +1,16 @@
 include("r34_experiment.jl")
 
 """R35 verification against a noiseless Tree29 teacher with nonzero offsets."""
-function certify36(f,a)
+certify36(f,a) = verify36(f,a,live34(a),f,i->f)
+
+function verify36(f,a,x,base,single)
     any(iszero,@view a.offsets[1:end-1]) && return false
-    x = live34(a)
     n = length(x)
     matches() = f(x)==eval26(a,x)
-    matches() || return false
+    base(x)==eval26(a,x) || return false
     for i in 1:n
         x[i] += one(GF16)
-        matches() || return false
+        single(i)(x)==eval26(a,x) || return false
         x[i] += one(GF16)
     end
     function pair(i,j)

@@ -243,3 +243,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R37 — Targeted discovery. Approved and done 2026-12-28.**
   [[Targeted sampling for product trees]] compares cached representative
   probes with R36 through 512 inputs, retaining its verifier and fallback.
+- **R38 — Reuse discovery observations. Approved and done 2026-12-28.**
+  [[Reusing discovery observations for product trees]] compares verification
+  at cached live points with R37 and bounds their availability.
