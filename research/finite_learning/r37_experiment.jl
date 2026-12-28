@@ -14,7 +14,7 @@ end
 
 # R27 elimination, stopping after enough informative rows beyond the
 # unknown offsets. A dependent but nonzero row still counts as evidence.
-function fit37(l,r,leafL,leafR,probe,extra)
+function fit37(l,r,leafL,leafR,probe,extra,minimum_rows=3)
     u = v = C = zero(GF16)
     A,B = GF16(leafL),GF16(leafR)
     solved = leafL && leafR
@@ -40,12 +40,12 @@ function fit37(l,r,leafL,leafR,probe,extra)
                 end
             end
         end
-        k>=3 && solved && need<=0 && return (u,v)
+        k>=minimum_rows && solved && need<=0 && return (u,v)
     end
     solved ? (u,v) : nothing
 end
 
-function propose37(x,y,probe,extra)
+function propose37(x,y,probe,extra,minimum_rows=3)
     n,m = size(x)
     groups = [(raw=x[i,:],rep=fill(i,m),scale=ones(GF16,m)) for i in 1:n]
     ids = collect(1:n)
@@ -54,7 +54,7 @@ function propose37(x,y,probe,extra)
     for t in 1:n-1
         found = false
         for i in eachindex(ids), j in i+1:length(ids)
-            fit = fit37(groups[i],groups[j],ids[i]<=n,ids[j]<=n,probe,extra)
+            fit = fit37(groups[i],groups[j],ids[i]<=n,ids[j]<=n,probe,extra,minimum_rows)
             isnothing(fit) && continue
             u,v = fit
             push!(edges,(ids[i],ids[j]))
@@ -70,13 +70,13 @@ function propose37(x,y,probe,extra)
         end
         found || return nothing
     end
-    h = y[1:3]+only(groups).raw[1:3]
+    h = y[1:minimum_rows]+only(groups).raw[1:minimum_rows]
     allequal(h) || return nothing
     offsets[end] = first(h)
     Tree29(edges,offsets)
 end
 
-function discover37(f,n,rng)
+function discover37(f,n,rng; dense=3, start=3)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
     x = rand(rng,E24[2:end],n,24)
     y,d = zeros(GF16,24),similar(x)
@@ -98,12 +98,12 @@ function discover37(f,n,rng)
         end
         d[i,k]
     end
-    for k in 1:3, i in 1:n
+    for k in 1:dense, i in 1:n
         probe(i,k)
     end
     tree = nothing
-    for extra in 3:8
-        tree = propose37(x,y,probe,extra)
+    for extra in start:8
+        tree = propose37(x,y,probe,extra,start)
         isnothing(tree) || break
     end
     (;tree,x,y,d,seen,base,discovery=calls[])

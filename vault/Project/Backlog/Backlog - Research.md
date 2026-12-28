@@ -246,3 +246,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R38 — Reuse discovery observations. Approved and done 2026-12-28.**
   [[Reusing discovery observations for product trees]] compares verification
   at cached live points with R37 and bounds their availability.
+- **R39 — Two dense discovery samples. Approved and done 2026-12-28.**
+  [[Two initial samples for product trees]] separates deferring probes
+  from lowering initial evidence and measures the cost of retries.
