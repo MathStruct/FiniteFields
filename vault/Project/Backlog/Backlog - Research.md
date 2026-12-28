@@ -261,3 +261,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R43 — Cached derivative sparsity. Approved and done 2026-12-28.**
   [[Derivative sparsity in product trees]] tests a strict majority rule
   on archived and fresh seeds. No wins on either set.
+- **R44 — Mostly nonzero derivatives. Approved and done 2026-12-28.**
+  [[Mostly nonzero derivatives in product trees]] saved 2603 calls on
+  fresh combs and tied on every fresh random tree.
