@@ -41,9 +41,9 @@ function recover33(f,x,A,r,S; pivot=0,row=nothing,second=0,row2=nothing,cache=no
             row2[j]
         elseif j==second
             row2[i]
-        elseif cache!==nothing && haskey(cache,i)
+        elseif cache!==nothing && haskey(cache,i) && !iszero(cache[i][j])
             cache[i][j]
-        elseif cache!==nothing && haskey(cache,j)
+        elseif cache!==nothing && haskey(cache,j) && !iszero(cache[j][i])
             cache[j][i]
         else
             mixed33(f,x,A,r,i,j)

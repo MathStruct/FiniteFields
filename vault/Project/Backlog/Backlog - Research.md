@@ -291,3 +291,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R53 — Distinct partner labels. Approved and done 2026-12-29.**
   [[Distinct partner labels for product trees]] saved 215,704 calls
   over the first four partners and recovered all 82 teachers exactly.
+- **R54 — Partial partner rows. Approved and done 2026-12-29.**
+  [[Partial partner rows for product trees]] stopped early on 35,393
+  of 36,156 attempts. Calls fell 0.14% with 74 wins and eight ties.

@@ -1,0 +1,59 @@
+include("r52_experiment.jl")
+
+function retarget54(f,x,A,r,S,tries,hits,stops)
+    row = tryrow50(f,x,A,r,S)
+    isnothing(row) && return false
+    i = first(S)
+    cache = Dict(i=>row)
+    rank = 0
+    for j in eachindex(A)
+        j in S && continue
+        rank += 1
+        tries[rank] += 1
+        # A live pair has nonzero mixed derivative, so zero means unknown.
+        partial = zeros(GF16,length(A))
+        cache[j] = partial
+        moves = [(u,v) for u in E24 for v in E24 if
+                 !iszero(u) && !iszero(v) &&
+                 !iszero(r[i+1]+v*row[j]) && !iszero(r[j+1]+u*row[j])]
+        for k in eachindex(A)
+            (k==i || k==j) && continue
+            b = haskey(cache,k) ? cache[k][j] : zero(GF16)
+            if iszero(b)
+                b = mixed33(f,x,A,r,j,k)
+                partial[k] = b
+            end
+            t = triple51(r,i,j,k,row[j],row[k],b)
+            filter!(moves) do (u,v)
+                !iszero(r[k+1]+u*row[k]+v*b+u*v*t)
+            end
+            if isempty(moves)
+                stops[] += any(l->l!=i && l!=j &&
+                    (!haskey(cache,l) || iszero(cache[l][j])),k+1:length(A))
+                break
+            end
+        end
+        if !isempty(moves)
+            u,v = first(moves)
+            x[A[i]] += u
+            x[A[j]] += v
+            hits[rank] += 1
+            return false
+        end
+        rank==length(tries) && break
+    end
+    recover33(f,x,A,r,S;cache)
+    true
+end
+
+function learn54(oracle,n,rng,cap)
+    cap>=1 || throw(ArgumentError("expected a positive pivot budget"))
+    tries = zeros(Int,cap)
+    hits = zero(tries)
+    full,stops = Ref(0),Ref(0)
+    function retarget(f,x,A,r,S)
+        full[] += retarget54(f,x,A,r,S,tries,hits,stops)
+    end
+    result = search33(oracle,n,rng,compare49,retarget)
+    (;result...,tries,hits,full=full[],stops=stops[])
+end
