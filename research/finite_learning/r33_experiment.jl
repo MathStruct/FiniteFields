@@ -4,7 +4,13 @@ include("r29_experiment.jl")
 function record33(f,x,A)
     y = f(x)
     r = GF16[y]
-    for i in A
+    append33!(f,x,A,r)
+end
+
+function append33!(f,x,A,r)
+    y = r[1]
+    for j in length(r):length(A)
+        i = A[j]
         x[i] += one(GF16)
         push!(r,f(x)+y)
         x[i] += one(GF16)
@@ -12,17 +18,36 @@ function record33(f,x,A)
     r
 end
 
+function mixed33(f,x,A,r,i,j)
+    x[A[i]] += one(GF16)
+    x[A[j]] += one(GF16)
+    mixed = f(x)+r[1]+r[i+1]+r[j+1]
+    x[A[i]] += one(GF16)
+    x[A[j]] += one(GF16)
+    mixed
+end
+
 # Reconstruct the normalized restriction in local leaf order. When S is
 # supplied, merge it first so a zero-offset refinement retains its boundary.
-function recover33(f,x,A,r,S)
+function recover33(f,x,A,r,S; pivot=0,row=nothing,second=0,row2=nothing,cache=nothing)
     n = length(A)
     labels = zeros(GF16,n,n)
     for i in 1:n, j in i+1:n
-        x[A[i]] += one(GF16)
-        x[A[j]] += one(GF16)
-        mixed = f(x)+r[1]+r[i+1]+r[j+1]
-        x[A[i]] += one(GF16)
-        x[A[j]] += one(GF16)
+        mixed = if i==pivot
+            row[j]
+        elseif j==pivot
+            row[i]
+        elseif i==second
+            row2[j]
+        elseif j==second
+            row2[i]
+        elseif cache!==nothing && haskey(cache,i) && !iszero(cache[i][j])
+            cache[i][j]
+        elseif cache!==nothing && haskey(cache,j) && !iszero(cache[j][i])
+            cache[j][i]
+        else
+            mixed33(f,x,A,r,i,j)
+        end
         labels[i,j] = labels[j,i] = r[i+1]*r[j+1]/mixed
     end
     scale = r[2:end]
@@ -78,7 +103,10 @@ function recover33(f,x,A,r,S)
 end
 
 """Exact Las Vegas recovery for a noiseless Tree29 with all offsets nonzero."""
-function learn33(oracle,n,rng)
+learn33(oracle,n,rng) = search33(oracle,n,rng,(f,x,A,r)->record33(f,x,A))
+
+# compare returns the full record or a prefix ending at a mismatch.
+function search33(oracle,n,rng,compare,retarget=recover33)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
     calls = Ref(0)
     f = x->(calls[]+=1; oracle(x))
@@ -92,28 +120,31 @@ function learn33(oracle,n,rng)
         changed = r
         while changed==r
             y[outside] = rand(rng,E24,length(outside))
-            changed = record33(f,y,A)
+            changed = compare(f,y,A,r)
         end
         # Bisect prefix lengths with equal and unequal records respectively.
         # No monotonicity needed. Keep x at the equal endpoint.
+        high = y
         lo,hi = 0,length(outside)
         while hi-lo>1
             mid = (lo+hi)÷2
             z = copy(x)
             idx = outside[lo+1:mid]
             z[idx] = y[idx]
-            t = record33(f,z,A)
+            t = compare(f,z,A,r)
             if t==r
                 x,lo = z,mid
             else
-                changed,hi = t,mid
+                changed,hi,high = t,mid,z
             end
         end
         if changed[1]==r[1]
+            append33!(f,high,A,changed)
             S = findall(changed[2:end].!=r[2:end])
-            recover33(f,x,A,r,S)
+            before = calls[]
+            retarget(f,x,A,r,S)
             retargets += 1
-            pair_calls += binomial(length(A),2)
+            pair_calls += calls[]-before
         end
         push!(A,outside[hi])
         deleteat!(outside,hi)

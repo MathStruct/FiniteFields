@@ -79,3 +79,5 @@ cellular automaton transfer therefore remains untested.
 - R30 · [[Certifying read-once product trees]]
 - R31 · [[Query lower bounds for product trees]]
 - R32 · [[Learning product trees with nonzero offsets]]
+
+For a chosen-input oracle and a hidden tree, see [[How to recover a product tree]].

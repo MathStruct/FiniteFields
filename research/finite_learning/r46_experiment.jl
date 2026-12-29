@@ -1,11 +1,12 @@
 include("r45_experiment.jl")
 
-function learn46(f,n,rng)
+function learn46(f,n,rng; attempt=nothing)
     selected = Ref(3)
     fitter(a,b,l,r,probe,extra,rows) =
         fit37(a,b,l,r,probe,target42(l,r,extra,selected[]),rows)
     function proposer(x,y,probe,extra,rows)
         extra==3 && size(x,2)==24 && (selected[] = floor44(probe,n))
+        isnothing(attempt) || return attempt(x,y,probe,extra,rows,fitter)
         propose37(x,y,probe,extra,rows;fitter)
     end
     state = discover37(f,n,rng;proposer)

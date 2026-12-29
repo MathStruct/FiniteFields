@@ -13,6 +13,7 @@ Agents and contributors: read `AGENTS.md` in the repository root, then [[Project
 - [[Project/Backlog]] — planned work
 - [[Specifications/Prime field arithmetic]] — first behavior specification
 - [[Project/Lean and mathlib]] — formalization and reuse policy
+- [[How to recover a product tree]] — exact learning with a worked Julia example
 
 ## Working rule
 

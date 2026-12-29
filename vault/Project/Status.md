@@ -4,10 +4,10 @@
 > that starts reads it after `AGENTS.md`; a session that ends updates it. Replace stale text
 > rather than appending; history belongs in git.
 
-**Last updated:** 2026-12-28, on **`dev-danielb`**. J10 is complete, including bulk
+**Last updated:** 2026-12-29, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R46 were approved on 2026-12-28.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48–R66 were approved on 2026-12-29.
 
 ## Stage
 
@@ -39,7 +39,27 @@ approved, start with J12"; J12 done; J13 2026-12-17: "Start J13"; J14 2026-12-17
 starting a backlog section the maintainer has not approved.
 
 ## Done last
-- **R46 — Growing the sample budget** (2026-12-28). [[Growing the sample budget for product trees]] avoided 34 of 116 fallbacks. Keep R37. Diagnosing the remaining stalls awaits approval.
+- **R56 — Timing wider partner searches** (2026-12-29). [[Timing wider partner searches for product trees]] found all partners faster than both caps on 12/12 fresh 512-leaf teachers. At 256 leaves the comparison with sixteen split evenly. R37 remains the default.
+- **R57 — Reusing candidate buffers** (2026-12-29). [[Reusing candidate buffers for product trees]] preserved all counts in 144 recoveries. Allocation savings were below 0.02%. The filter predicate led the allocation sample.
+- **R58 — Filter capture** (2026-12-29). [[Capturing the mixed derivative by value]] cut median paired fallback time by 59.17% at 256 leaves and 48.20% at 512. All 144 recoveries were exact.
+- **R59 — Teacher workspace** (2026-12-29). [[Reusing product tree evaluation storage]] cut allocated bytes by over 90% in median paired recovery at both widths. Only fully paired teachers ran faster.
+- **R66 — Discovery across tree shapes** (2026-12-29). [[Discovery along a product tree spine]] found 133 certified trees and 119 missing proposals across 252 trials. Every fresh seed kept passing as the spine shortened after its first success.
+- **R65 — Larger trees and branching** (2026-12-29). [[Branching and product tree recovery]] found R63 faster on all 24 fallback trees at 512 and 768 leaves. All 12 balanced trees skipped fallback. All 144 runs were exact.
+- **R64 — End-to-end timing** (2026-12-29). [[Timing the combined product tree learner]] found R63 faster on all 33 fallback teachers. Median paired time fell 48.55% and allocated bytes fell 68.52%. All 432 recoveries were exact.
+- **R63 — Combined learner** (2026-12-29). [[Combining targeted discovery and exact recovery]] recovered 54 fresh trees exactly and saved 62.85% of pooled calls against R37. Prefer R63 for costly queries on these shapes.
+- **R62 — Bounded lookahead** (2026-12-29). [[Bounded lookahead for product trees]] improved median direct recovery time on all 24 trees with both evaluators at distances two and four. See [[How to recover a product tree]] for the working methods and runnable example.
+- **R61 — Gate order** (2026-12-29). [[Ordering product tree gates by height]] slowed both evaluators on all 24 teachers. Keep the original order and R58 timing baseline.
+- **R60 — Counterbalanced timing** (2026-12-29). [[Counterbalancing product tree evaluation order]] reproduced the recovery split in both positions on 24 fresh teachers. Keep the original evaluator as the timing baseline.
+- **R55 — Wider partner search** (2026-12-29). [[Wider partner search for product trees]] cut fallback calls by 46.14% from R54 across 82 cases. Use all eligible partners as the next fallback comparison. R37 remains the default.
+- **R54 — Partial partner rows** (2026-12-29). [[Partial partner rows for product trees]] preserved R52 moves at cap sixteen and saved 170,158 calls (0.14%). All 82 recovered exactly. R37 remains the default.
+- **R53 — Distinct partner labels** (2026-12-29). [[Distinct partner labels for product trees]] closed 6.83% of the gap between four and sixteen partners. R52 at cap sixteen still used fewer calls overall. R37 remains the default.
+- **R52 — Several second pivots** (2026-12-29). [[Several second pivots for product trees]] saved 3.62% over R51 at cap 16. All 246 runs recovered the teacher. R37 remains the default.
+- **R51 — Two-leaf retargeting** (2026-12-29). [[Two-leaf retargeting for product trees]] saved 1.98% over R50 on 82 exact recoveries.
+- **R50 — One-row retargeting** (2026-12-29). [[One-row retargeting for product trees]] saved 8,357,284 calls over R49 with 80 wins and two losses. R37 remains the default.
+- **R49 — Short-circuit comparisons** (2026-12-29). [[Short-circuiting product tree comparisons]] saved 31,838,224 calls on 82 exact fallbacks. R37 remains the default.
+- **R48 — Deferred leaf pairs** (2026-12-29). [[Deferring silent leaf pairs]] delayed 35 first errors but left all 82 fallbacks and added 153 calls. Keep R37.
+- **R47 — Evidence at failed merges** (2026-12-29). [[Evidence at failed product tree merges]] found 82 structural errors. Extra columns exposed 42 locally.
+- **R46 — Growing the sample budget** (2026-12-28). [[Growing the sample budget for product trees]] avoided 34 of 116 fallbacks. Keep R37.
 - **R45 — Paired attachments** (2026-12-28). [[Paired attachments in product trees]] found 84 fallbacks in 200 intermediate cases. Keep R37.
 - **R44 — Mostly nonzero derivatives** (2026-12-28). [[Mostly nonzero derivatives in product trees]] saved 2603 calls on 100 fresh cases.
 - **R43 — Cached derivative sparsity** (2026-12-28). [[Derivative sparsity in product trees]] added 860 calls on 100 fresh cases. Keep R37.
@@ -611,7 +631,9 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R46 are complete. No candidate qualified for cellular automaton transfer.
+R15–R66 are complete. No candidate qualified for cellular automaton transfer.
+
+**Proposed only.** [[Backlog - Research]] R67 supplies exhaustive GF(16) fixtures for Lenticulum F65. R68 tests local rule learning for F67. The equilibrium experiment in Lenticulum F66 is separate from the earlier transfer test.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

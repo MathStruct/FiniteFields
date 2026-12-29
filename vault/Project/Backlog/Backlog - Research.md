@@ -270,3 +270,90 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R46 — Growing the sample budget. Approved and done 2026-12-28.**
   [[Growing the sample budget for product trees]] cut intermediate calls
   by 24.2% with 32 wins, 116 ties and 52 losses.
+- **R47 — Evidence at failed merges. Approved 2026-12-28, done 2026-12-29.**
+  [[Evidence at failed product tree merges]] found 41 wrong pairs with
+  zero informative rows at 96 columns and 29 still without evidence at 192.
+- **R48 — Deferred leaf pairs. Approved and done 2026-12-29.**
+  [[Deferring silent leaf pairs]] left the same 82 fallbacks on 300
+  teachers. The first error moved later in 35 and earlier in one.
+- **R49 — Short-circuit comparisons. Approved and done 2026-12-29.**
+  [[Short-circuiting product tree comparisons]] saved 19.1% of fallback
+  calls with exact recovery on all 82 archived cases.
+- **R50 — One-row retargeting. Approved and done 2026-12-29.**
+  [[One-row retargeting for product trees]] saved 6.2% of R49 fallback
+  calls and recovered all 82 teachers. One row sufficed 941 times in 3,500.
+- **R51 — Two-leaf retargeting. Approved and done 2026-12-29.**
+  [[Two-leaf retargeting for product trees]] saved 2,504,835 calls over
+  R50. The first eligible second pivot worked in 129 of 2,541 attempts.
+- **R52 — Several second pivots. Approved and done 2026-12-29.**
+  [[Several second pivots for product trees]] saved 4,499,537 calls over
+  R51 at cap 16, with 67 wins, eight ties and seven losses.
+- **R53 — Distinct partner labels. Approved and done 2026-12-29.**
+  [[Distinct partner labels for product trees]] saved 215,704 calls
+  over the first four partners and recovered all 82 teachers exactly.
+- **R54 — Partial partner rows. Approved and done 2026-12-29.**
+  [[Partial partner rows for product trees]] stopped early on 35,393
+  of 36,156 attempts. Calls fell 0.14% with 74 wins and eight ties.
+- **R55 — Wider partner search. Approved and done 2026-12-29.**
+  [[Wider partner search for product trees]] reduced full rebuilds from
+  2,076 to 17. Both wider policies recovered all 82 teachers exactly.
+- **R56 — Timing wider partner searches. Approved and done 2026-12-29.**
+  [[Timing wider partner searches for product trees]] measured 216 exact
+  recoveries. At 512 leaves median paired time fell 61.52% against cap
+  sixteen while allocated bytes rose 14.16%.
+- **R57 — Reusing candidate buffers. Approved and done 2026-12-29.**
+  [[Reusing candidate buffers for product trees]] matched R56 calls and
+  rebuilds on all 24 teachers. Median allocated bytes fell 0.0120% at
+  256 leaves and 0.0072% at 512.
+- **R58 — Filter capture. Approved and done 2026-12-29.**
+  [[Capturing the mixed derivative by value]] reduced median paired
+  allocated bytes by 60.93% at 256 leaves and 50.07% at 512.
+  All 24 teachers ran faster with identical search counts.
+- **R59 — Teacher workspace. Approved and done 2026-12-29.**
+  [[Reusing product tree evaluation storage]] eliminated measured batch
+  allocations. Recovery was faster on 12 fully paired teachers and
+  slower on 12 half-paired teachers. All 144 runs were exact.
+- **R60 — Counterbalanced timing. Approved and done 2026-12-29.**
+  [[Counterbalancing product tree evaluation order]] reproduced the R59
+  recovery split in both shape positions. All 192 recoveries were exact.
+- **R61 — Gate order. Approved and done 2026-12-29.**
+  [[Ordering product tree gates by height]] preserved the shape split
+  but slowed both evaluators. All 384 recoveries were exact.
+- **R62 — Bounded lookahead. Approved and done 2026-12-29.**
+  [[Bounded lookahead for product trees]] recovered all 24 trees in each of 32 runs.
+  Computing pairs four attachments early improved both evaluators on
+  all 24 teachers. [[How to recover a product tree]] summarizes the
+  evidence for choosing a learner.
+- **R63 — Combined learner. Approved and done 2026-12-29.**
+  [[Combining targeted discovery and exact recovery]] paired R37 discovery
+  and certification with R58 recovery. All 54 pairs were exact with 33
+  wins and 21 ties on total calls.
+- **R64 — End-to-end timing. Approved and done 2026-12-29.**
+  [[Timing the combined product tree learner]] repeated the R63 grid four
+  times. R63 ran faster and allocated fewer bytes on all 33 fallback teachers.
+- **R65 — Larger trees and branching. Approved and done 2026-12-29.**
+  [[Branching and product tree recovery]] compared 36 trees at 512 and 768
+  leaves. R63 saved 73.76% of pooled calls. Balanced trees tied on calls.
+- **R66 — Discovery across tree shapes. Approved and done 2026-12-29.**
+  [[Discovery along a product tree spine]] tested seven shapes at two widths.
+  All 24 R65 endpoints reproduced. Fresh trees at 768 leaves passed in
+  5 of 12 cases at 24 blocks and 12 of 12 at 12 blocks.
+
+## Proposed after R66 · awaiting implementation approval
+
+- **R67 — Reference cases for finite-field factor graphs.** Support
+  [Lenticulum F65–F69](https://github.com/MathStruct/Lenticulum.jl/blob/dev-danielb/vault/Project/Feature%20Backlog/Backlog%20F%20Families.md)
+  from `research/finite_learning/` using `FiniteFieldArithmetic.jl`. Fix the
+  GF(16) representation, label order and seeds. Enumerate addition, multiplication
+  and affine relations in every direction, including zero multipliers.
+  For tiny trees with rational evidence weights and integer costs, enumerate
+  assignments to obtain exact marginals and minimum costs with all ties.
+  Include contradictory clamps and flag impossible evidence before normalizing.
+  Export versioned fixtures with a reproducible generator. Check by round trip
+  and direct substitution. Lenticulum owns message passing and timing.
+- **R68 — Identify local rules for Lenticulum F67.** After R67, generate
+  held-out local relations and compare exact learners with lookup tables
+  under equal observation budgets. Separate chosen noiseless queries from
+  passive, incomplete and noisy observations. Report exact rule recovery,
+  abstentions and unseen-input error. Export learned rules with their
+  assumptions and reserve certificates for cases satisfying the teacher promise.
