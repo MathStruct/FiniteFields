@@ -71,8 +71,11 @@ R63 only invokes R58 if discovery or verification fails.
 
 ## Which results should guide a choice?
 
-- **Start with R63 when calls are costly.** [[Combining targeted discovery and exact recovery]]
+- **Start with R63 on trees with paired side branches.** [[Combining targeted discovery and exact recovery]]
   found fewer calls on all 33 fallback cases and ties on the other 21.
+  With the local evaluator, [[Timing the combined product tree learner]]
+  found a median paired time reduction of 48.55% on those 33 cases.
+  The other 21 showed little median change.
   R37 retains its original R33 fallback for comparison.
 - **On easy trees discovery can suffice.** All 100 random and comb trials in [[Targeted sampling for product trees]]
   passed verification without fallback. At 512 leaves median totals were

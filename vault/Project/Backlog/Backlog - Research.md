@@ -328,3 +328,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   [[Combining targeted discovery and exact recovery]] paired R37 discovery
   and certification with R58 recovery. All 54 pairs were exact with 33
   wins and 21 ties on total calls.
+- **R64 — End-to-end timing. Approved and done 2026-12-29.**
+  [[Timing the combined product tree learner]] repeated the R63 grid four
+  times. R63 ran faster and allocated fewer bytes on all 33 fallback teachers.
