@@ -5,7 +5,7 @@ candidates54(::Nothing,r,row,i,j) =
                  !iszero(u) && !iszero(v) &&
                  !iszero(r[i+1]+v*row[j]) && !iszero(r[j+1]+u*row[j])]
 
-function retarget54(f,x,A,r,S,tries,hits,stops,buffer=nothing)
+function retarget54(f,x,A,r,S,tries,hits,stops,buffer=nothing,capture=Val(false))
     row = tryrow50(f,x,A,r,S)
     isnothing(row) && return false
     i = first(S)
@@ -27,8 +27,17 @@ function retarget54(f,x,A,r,S,tries,hits,stops,buffer=nothing)
                 partial[k] = b
             end
             t = triple51(r,i,j,k,row[j],row[k],b)
-            filter!(moves) do (u,v)
-                !iszero(r[k+1]+u*row[k]+v*b+u*v*t)
+            if capture isa Val{true}
+                # R58 captures the current value in a fresh immutable binding.
+                let value = b
+                    filter!(moves) do (u,v)
+                        !iszero(r[k+1]+u*row[k]+v*value+u*v*t)
+                    end
+                end
+            else
+                filter!(moves) do (u,v)
+                    !iszero(r[k+1]+u*row[k]+v*b+u*v*t)
+                end
             end
             if isempty(moves)
                 stops[] += any(l->l!=i && l!=j &&
@@ -51,13 +60,13 @@ end
 
 learn54(oracle,n,rng,cap) = search54(oracle,n,rng,cap,nothing)
 
-function search54(oracle,n,rng,cap,buffer)
+function search54(oracle,n,rng,cap,buffer,capture=Val(false))
     cap>=1 || throw(ArgumentError("expected a positive pivot budget"))
     tries = zeros(Int,cap)
     hits = zero(tries)
     full,stops = Ref(0),Ref(0)
     function retarget(f,x,A,r,S)
-        full[] += retarget54(f,x,A,r,S,tries,hits,stops,buffer)
+        full[] += retarget54(f,x,A,r,S,tries,hits,stops,buffer,capture)
     end
     result = search33(oracle,n,rng,compare49,retarget)
     (;result...,tries,hits,full=full[],stops=stops[])

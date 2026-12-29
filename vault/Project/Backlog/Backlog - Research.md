@@ -305,3 +305,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   [[Reusing candidate buffers for product trees]] matched R56 calls and
   rebuilds on all 24 teachers. Median allocated bytes fell 0.0120% at
   256 leaves and 0.0072% at 512.
+- **R58 — Filter capture. Approved and done 2026-12-29.**
+  [[Capturing the mixed derivative by value]] reduced median paired
+  allocated bytes by 60.93% at 256 leaves and 50.07% at 512.
+  All 24 teachers ran faster with identical search counts.
