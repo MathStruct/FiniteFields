@@ -279,3 +279,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R49 — Short-circuit comparisons. Approved and done 2026-12-29.**
   [[Short-circuiting product tree comparisons]] saved 19.1% of fallback
   calls with exact recovery on all 82 archived cases.
+- **R50 — One-row retargeting. Approved and done 2026-12-29.**
+  [[One-row retargeting for product trees]] saved 6.2% of R49 fallback
+  calls and recovered all 82 teachers. One row sufficed 941 times in 3,500.

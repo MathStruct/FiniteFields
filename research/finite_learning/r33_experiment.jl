@@ -18,17 +18,28 @@ function append33!(f,x,A,r)
     r
 end
 
+function mixed33(f,x,A,r,i,j)
+    x[A[i]] += one(GF16)
+    x[A[j]] += one(GF16)
+    mixed = f(x)+r[1]+r[i+1]+r[j+1]
+    x[A[i]] += one(GF16)
+    x[A[j]] += one(GF16)
+    mixed
+end
+
 # Reconstruct the normalized restriction in local leaf order. When S is
 # supplied, merge it first so a zero-offset refinement retains its boundary.
-function recover33(f,x,A,r,S)
+function recover33(f,x,A,r,S; pivot=0,row=nothing)
     n = length(A)
     labels = zeros(GF16,n,n)
     for i in 1:n, j in i+1:n
-        x[A[i]] += one(GF16)
-        x[A[j]] += one(GF16)
-        mixed = f(x)+r[1]+r[i+1]+r[j+1]
-        x[A[i]] += one(GF16)
-        x[A[j]] += one(GF16)
+        mixed = if i==pivot
+            row[j]
+        elseif j==pivot
+            row[i]
+        else
+            mixed33(f,x,A,r,i,j)
+        end
         labels[i,j] = labels[j,i] = r[i+1]*r[j+1]/mixed
     end
     scale = r[2:end]
@@ -87,7 +98,7 @@ end
 learn33(oracle,n,rng) = search33(oracle,n,rng,(f,x,A,r)->record33(f,x,A))
 
 # compare returns the full record or a prefix ending at a mismatch.
-function search33(oracle,n,rng,compare)
+function search33(oracle,n,rng,compare,retarget=recover33)
     n>=2 || throw(ArgumentError("expected at least two inputs"))
     calls = Ref(0)
     f = x->(calls[]+=1; oracle(x))
@@ -122,9 +133,10 @@ function search33(oracle,n,rng,compare)
         if changed[1]==r[1]
             append33!(f,high,A,changed)
             S = findall(changed[2:end].!=r[2:end])
-            recover33(f,x,A,r,S)
+            before = calls[]
+            retarget(f,x,A,r,S)
             retargets += 1
-            pair_calls += binomial(length(A),2)
+            pair_calls += calls[]-before
         end
         push!(A,outside[hi])
         deleteat!(outside,hi)
