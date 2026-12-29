@@ -324,3 +324,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Computing pairs four attachments early improved both evaluators on
   all 24 teachers. [[How to recover a product tree]] summarizes the
   evidence for choosing a learner.
+- **R63 — Combined learner. Approved and done 2026-12-29.**
+  [[Combining targeted discovery and exact recovery]] paired R37 discovery
+  and certification with R58 recovery. All 54 pairs were exact with 33
+  wins and 21 ties on total calls.

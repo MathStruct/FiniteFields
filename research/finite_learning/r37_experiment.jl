@@ -127,8 +127,8 @@ function discover37(f,n,rng; dense=3, start=3, proposer=propose37, last_target=8
     (;tree,x,y,d,seen,base,discovery=calls[])
 end
 
-function learn37(f,n,rng)
+function learn37(f,n,rng,recover=learn33)
     (;tree,base,discovery) = discover37(f,n,rng)
-    r = finish34(f,n,rng,tree,certify36)
+    r = finish34(f,n,rng,tree,certify36,recover)
     (;r...,discovery,bases=count(base),targeted=discovery-3(n+1),calls=discovery+r.certificate+r.fallback)
 end

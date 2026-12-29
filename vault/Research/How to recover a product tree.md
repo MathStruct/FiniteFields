@@ -4,7 +4,7 @@
 > worked example, 171 calls find a candidate and 94 prove it correct.
 > If discovery fails, an exact learner can still recover the tree.
 
-> Julia: [default learner](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r37_experiment.jl), [direct recovery](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r58_experiment.jl), [example generator](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r45_experiment.jl).
+> Julia: [combined learner](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r63_experiment.jl), [R37 baseline](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r37_experiment.jl), [direct recovery](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r58_experiment.jl), [example generator](https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r45_experiment.jl).
 > Proofs: [[Linear certificates for product trees]] and [[Learning product trees with nonzero offsets]].
 
 ## When does this work?
@@ -40,10 +40,10 @@ See [[What scales in finite-field learning]] for the fixed-data setting.
    including the base and singles. The [[Linear certificates for product trees|certificate proof]]
    explains why agreement forces the tree under the stated promise.
 3. **Recover from failure.** If the proposal is missing or fails a check,
-   the default calls R33. It grows a set of leaves whose differences are
+   R63 calls R58. Like R33, it grows a set of leaves whose differences are
    simultaneously nonzero, then reconstructs from pair differences.
    [[Learning product trees with nonzero offsets]] proves almost sure
-   termination and an expected $O(n^3)$ oracle cost for this route.
+   termination and an expected $O(n^3)$ oracle cost for R33.
    The $3n-2$ bound covers just the successful certificate.
 
 ## Run both routes
@@ -52,11 +52,11 @@ From `research/finite_learning`, start `julia --project=.` with Julia 1.13.1.
 Only the example and its assertions need access to the hidden tree.
 
 ```julia
-include("r58_experiment.jl")
+include("r63_experiment.jl")
 n = 32
 a = teacher45(Xoshiro(6001), n, 4)
 f = x -> eval26(a, x)
-r = learn37(f, n, Xoshiro(16001))
+r = learn63(f, n, Xoshiro(16001))
 @assert canonical26(r.tree) == canonical26(a)
 @show r.discovery r.certificate r.fallback r.calls
 s = learn58(f, n, Xoshiro(16001), n)
@@ -64,14 +64,17 @@ s = learn58(f, n, Xoshiro(16001), n)
 @show s.calls
 ```
 
-Here R37 spends 265 calls with zero fallback calls. R58 starts from
+Here R63 spends 265 calls with zero fallback calls. R58 starts from
 scratch and spends 1,402. The last argument of `learn58` allows up to
 $n$ partner trials. This second invocation is a separate comparison.
-R37 still calls R33 internally.
+R63 only invokes R58 if discovery or verification fails.
 
 ## Which results should guide a choice?
 
-- **Start with R37.** All 100 random and comb trials in [[Targeted sampling for product trees]]
+- **Start with R63 when calls are costly.** [[Combining targeted discovery and exact recovery]]
+  found fewer calls on all 33 fallback cases and ties on the other 21.
+  R37 retains its original R33 fallback for comparison.
+- **On easy trees discovery can suffice.** All 100 random and comb trials in [[Targeted sampling for product trees]]
   passed verification without fallback. At 512 leaves median totals were
   6,230 calls on random trees and 4,611 on combs.
 - **Watch the fallback counter on trees with paired side branches.**
