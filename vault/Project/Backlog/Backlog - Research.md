@@ -342,7 +342,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 ## Proposed after R66 · awaiting implementation approval
 
 - **R67 — Reference cases for finite-field factor graphs.** Support
-  [Lenticulum F61–F65](https://github.com/MathStruct/Lenticulum.jl/blob/dev-danielb/vault/Project/Feature%20Backlog/Backlog%20F%20Families.md)
+  [Lenticulum F65–F69](https://github.com/MathStruct/Lenticulum.jl/blob/dev-danielb/vault/Project/Feature%20Backlog/Backlog%20F%20Families.md)
   from `research/finite_learning/` using `FiniteFieldArithmetic.jl`. Fix the
   GF(16) representation, label order and seeds. Enumerate addition, multiplication
   and affine relations in every direction, including zero multipliers.
@@ -351,7 +351,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   Include contradictory clamps and flag impossible evidence before normalizing.
   Export versioned fixtures with a reproducible generator. Check by round trip
   and direct substitution. Lenticulum owns message passing and timing.
-- **R68 — Identify local rules for Lenticulum F63.** After R67, generate
+- **R68 — Identify local rules for Lenticulum F67.** After R67, generate
   held-out local relations and compare exact learners with lookup tables
   under equal observation budgets. Separate chosen noiseless queries from
   passive, incomplete and noisy observations. Report exact rule recovery,
