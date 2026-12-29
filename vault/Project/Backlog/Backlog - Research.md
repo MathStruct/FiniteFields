@@ -316,3 +316,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R60 — Counterbalanced timing. Approved and done 2026-12-29.**
   [[Counterbalancing product tree evaluation order]] reproduced the R59
   recovery split in both shape positions. All 192 recoveries were exact.
+- **R61 — Gate order. Approved and done 2026-12-29.**
+  [[Ordering product tree gates by height]] preserved the shape split
+  but slowed both evaluators. All 384 recoveries were exact.
