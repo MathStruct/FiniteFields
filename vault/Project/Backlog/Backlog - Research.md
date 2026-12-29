@@ -276,3 +276,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R48 — Deferred leaf pairs. Approved and done 2026-12-29.**
   [[Deferring silent leaf pairs]] left the same 82 fallbacks on 300
   teachers. The first error moved later in 35 and earlier in one.
+- **R49 — Short-circuit comparisons. Approved and done 2026-12-29.**
+  [[Short-circuiting product tree comparisons]] saved 19.1% of fallback
+  calls with exact recovery on all 82 archived cases.
