@@ -297,3 +297,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R55 — Wider partner search. Approved and done 2026-12-29.**
   [[Wider partner search for product trees]] reduced full rebuilds from
   2,076 to 17. Both wider policies recovered all 82 teachers exactly.
+- **R56 — Timing wider partner searches. Approved and done 2026-12-29.**
+  [[Timing wider partner searches for product trees]] measured 216 exact
+  recoveries. At 512 leaves median paired time fell 61.52% against cap
+  sixteen while allocated bytes rose 14.16%.

@@ -42,5 +42,4 @@ a general runtime advantage.
 | 512 | 7.043 | 6.757 | 2.052 |
 
 At 256 leaves the full search used fewer queries than cap 64 but took
-longer. A useful next test would compare runtime and allocations on fresh
-seeds at 256 and 512 leaves before changing the default.
+longer. [[Timing wider partner searches for product trees]] checks fresh seeds.
