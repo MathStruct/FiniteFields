@@ -313,3 +313,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   [[Reusing product tree evaluation storage]] eliminated measured batch
   allocations. Recovery was faster on 12 fully paired teachers and
   slower on 12 half-paired teachers. All 144 runs were exact.
+- **R60 — Counterbalanced timing. Approved and done 2026-12-29.**
+  [[Counterbalancing product tree evaluation order]] reproduced the R59
+  recovery split in both shape positions. All 192 recoveries were exact.
