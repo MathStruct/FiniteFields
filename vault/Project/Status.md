@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-29, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48–R61 were approved on 2026-12-29.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48–R62 were approved on 2026-12-29.
 
 ## Stage
 
@@ -43,6 +43,7 @@ starting a backlog section the maintainer has not approved.
 - **R57 — Reusing candidate buffers** (2026-12-29). [[Reusing candidate buffers for product trees]] preserved all counts in 144 recoveries. Allocation savings were below 0.02%. The filter predicate led the allocation sample.
 - **R58 — Filter capture** (2026-12-29). [[Capturing the mixed derivative by value]] cut median paired fallback time by 59.17% at 256 leaves and 48.20% at 512. All 144 recoveries were exact.
 - **R59 — Teacher workspace** (2026-12-29). [[Reusing product tree evaluation storage]] cut allocated bytes by over 90% in median paired recovery at both widths. Only fully paired teachers ran faster.
+- **R62 — Bounded lookahead** (2026-12-29). [[Bounded lookahead for product trees]] improved median direct recovery time on all 24 trees with both evaluators at distances two and four. See [[How to recover a product tree]] for the working methods and runnable example.
 - **R61 — Gate order** (2026-12-29). [[Ordering product tree gates by height]] slowed both evaluators on all 24 teachers. Keep the original order and R58 timing baseline.
 - **R60 — Counterbalanced timing** (2026-12-29). [[Counterbalancing product tree evaluation order]] reproduced the recovery split in both positions on 24 fresh teachers. Keep the original evaluator as the timing baseline.
 - **R55 — Wider partner search** (2026-12-29). [[Wider partner search for product trees]] cut fallback calls by 46.14% from R54 across 82 cases. Use all eligible partners as the next fallback comparison. R37 remains the default.
@@ -626,7 +627,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R61 are complete. No candidate qualified for cellular automaton transfer.
+R15–R62 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

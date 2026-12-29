@@ -319,3 +319,8 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R61 — Gate order. Approved and done 2026-12-29.**
   [[Ordering product tree gates by height]] preserved the shape split
   but slowed both evaluators. All 384 recoveries were exact.
+- **R62 — Bounded lookahead. Approved and done 2026-12-29.**
+  [[Bounded lookahead for product trees]] recovered all 24 trees in each of 32 runs.
+  Computing pairs four attachments early improved both evaluators on
+  all 24 teachers. [[How to recover a product tree]] summarizes the
+  evidence for choosing a learner.
