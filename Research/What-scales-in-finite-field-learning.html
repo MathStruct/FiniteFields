@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What scales in finite-field learning</title><meta name="description" content="comparison characteristic-2 On the small product circuits tested in R15–R22, caching made local search fast."><meta property="og:site_name" content="FiniteFields"><meta property="og:title" content="What scales in finite-field learning"><meta property="og:type" content="website"><meta property="og:description" content="comparison characteristic-2 On the small product circuits tested in R15–R22, caching made local search fast."><meta property="og:url" content="https://mathstruct.org/FiniteFields/Research/What-scales-in-finite-field-learning"><meta property="og:image" content="https://mathstruct.org/FiniteFields/static/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="generator" content="icosahedrite"><link rel="icon" href="/FiniteFields/static/icon.png"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/FiniteFields/index.xml"><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-latin-wght-normal.B-_oQOMI.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-tight-latin-wght-normal.DX-nOvPD.woff2" crossorigin><link rel="stylesheet" href="/FiniteFields/static/build/katex.min.Qe02pZFk.css"><link rel="stylesheet" href="/FiniteFields/static/build/math.DRj1TNi2.css"><script>
+      // as in src/client/choices.ts, before the first paint
+      document.documentElement.toggleAttribute("reader-mode", !!sessionStorage.reader)
+      if (localStorage.theme) document.documentElement.setAttribute("saved-theme", localStorage.theme)
+    </script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/FiniteFields/*"},{"not":{"selector_matches":"[href$='.pdf'], [href$='.zip'], [href$='.mp4']"}}]},"eagerness":"moderate"}]}</script><script type="module" src="/FiniteFields/static/build/Page.astro_astro_type_script_index_0_lang.CBKc_Z7L.js"></script><link rel="stylesheet" href="/FiniteFields/static/build/Page.Bkp0B0IG.css"></head><body data-slug="Research/What-scales-in-finite-field-learning"><div class="page"><div class="left sidebar"><div class="page-title"><a class="wordmark integral" href="https://mathstruct.org/" aria-label="MathStruct"></a><a class="site-title" href="/FiniteFields/">FiniteFields</a></div><div class="controls"><button type="button" class="search-button" data-action="search" aria-keyshortcuts="Control+K"><i></i><span>Search</span></button><button type="button" class="theme" data-action="theme" aria-label="Light or dark" title="Light or dark"><i></i></button><button type="button" class="reader" data-action="reader" aria-label="Reader mode" title="Reader mode"><i></i></button></div><nav class="explorer" aria-label="Explorer" data-base="/FiniteFields/"><button type="button" class="menu" popovertarget="explorer" aria-label="Menu"></button><div id="explorer" class="panel" popover><button type="button" class="menu close" popovertarget="explorer" popovertargetaction="hide" aria-label="Close"></button><details open><summary class="panel-title">Explorer</summary></details><ul class="scroll-list"><li><details><summary><a href="/FiniteFields/julia/">julia</a></summary><ul></ul></details></li><li><details><summary><a href="/FiniteFields/Project/">Project</a></summary><ul></ul></details></li><li><details open><summary><a href="/FiniteFields/Research/">Research</a></summary><ul><li><a href="/FiniteFields/Research/Adaptive-sampling-for-product-trees">Adaptive sampling for product trees</a></li><li><a href="/FiniteFields/Research/Backprop-over-finite-fields">Backprop over finite fields</a></li><li><a href="/FiniteFields/Research/Benchmarking-exact-product-tree-recovery">Benchmarking exact product tree recovery</a></li><li><a href="/FiniteFields/Research/Benchmarking-linear-product-tree-certificates">Benchmarking linear product tree certificates</a></li><li><a href="/FiniteFields/Research/Bounded-lookahead-for-product-trees">Bounded lookahead for product trees</a></li><li><a href="/FiniteFields/Research/Branching-and-product-tree-recovery">Branching and product tree recovery</a></li><li><a href="/FiniteFields/Research/Canonical-extension-of-the-nimbers">Canonical extension of the nimbers</a></li><li><a href="/FiniteFields/Research/Capturing-the-mixed-derivative-by-value">Capturing the mixed derivative by value</a></li><li><a href="/FiniteFields/Research/Certifying-product-tree-proposals">Certifying product tree proposals</a></li><li><a href="/FiniteFields/Research/Certifying-read-once-product-trees">Certifying read-once product trees</a></li><li><a href="/FiniteFields/Research/Combining-targeted-discovery-and-exact-recovery">Combining targeted discovery and exact recovery</a></li><li><a href="/FiniteFields/Research/Counterbalancing-product-tree-evaluation-order">Counterbalancing product tree evaluation order</a></li><li><a href="/FiniteFields/Research/Counting-eight-input-product-trees">Counting eight-input product trees</a></li><li><a href="/FiniteFields/Research/Deferring-silent-leaf-pairs">Deferring silent leaf pairs</a></li><li><a href="/FiniteFields/Research/Derivative-sparsity-in-product-trees">Derivative sparsity in product trees</a></li><li><a href="/FiniteFields/Research/Discovery-along-a-product-tree-spine">Discovery along a product tree spine</a></li><li><a href="/FiniteFields/Research/Distinct-partner-labels-for-product-trees">Distinct partner labels for product trees</a></li><li><a href="/FiniteFields/Research/Evidence-at-failed-product-tree-merges">Evidence at failed product tree merges</a></li><li><a href="/FiniteFields/Research/Evidence-for-leaf-pairs-in-product-trees">Evidence for leaf pairs in product trees</a></li><li><a href="/FiniteFields/Research/Exact-pullback-of-change-costs">Exact pullback of change costs</a></li><li><a href="/FiniteFields/Research/Finding-product-tree-siblings-with-chosen-inputs">Finding product tree siblings with chosen inputs</a></li><li><a href="/FiniteFields/Research/First-merge-errors-in-product-trees">First merge errors in product trees</a></li><li><a href="/FiniteFields/Research/Functions-over-a-finite-field-form-a-Cartesian-difference-category">Functions over a finite field form a Cartesian difference category</a></li><li><a href="/FiniteFields/Research/Growing-the-sample-budget-for-product-trees">Growing the sample budget for product trees</a></li><li><a href="/FiniteFields/Research/How-to-recover-a-product-tree">How to recover a product tree</a></li><li><a href="/FiniteFields/Research/Learning-as-decoding">Learning as decoding</a></li><li><a href="/FiniteFields/Research/Learning-product-trees-with-nonzero-offsets">Learning product trees with nonzero offsets</a></li><li><a href="/FiniteFields/Research/Linear-certificates-for-product-trees">Linear certificates for product trees</a></li><li><a href="/FiniteFields/Research/Matching-product-tree-derivatives">Matching product tree derivatives</a></li><li><a href="/FiniteFields/Research/Mostly-nonzero-derivatives-in-product-trees">Mostly nonzero derivatives in product trees</a></li><li><a href="/FiniteFields/Research/One-row-retargeting-for-product-trees">One-row retargeting for product trees</a></li><li><a href="/FiniteFields/Research/Ordering-product-tree-gates-by-height">Ordering product tree gates by height</a></li><li><a href="/FiniteFields/Research/Paired-attachments-in-product-trees">Paired attachments in product trees</a></li><li><a href="/FiniteFields/Research/Partial-partner-rows-for-product-trees">Partial partner rows for product trees</a></li><li><a href="/FiniteFields/Research/Query-lower-bounds-for-product-trees">Query lower bounds for product trees</a></li><li><a href="/FiniteFields/Research/Random-inputs-in-nonzero-offset-trees">Random inputs in nonzero-offset trees</a></li><li><a href="/FiniteFields/Research/Rank-encoding-is-order-preserving">Rank encoding is order-preserving</a></li><li><a href="/FiniteFields/Research/Recovering-four-input-product-trees-by-rank">Recovering four-input product trees by rank</a></li><li><a href="/FiniteFields/Research/Recovering-hidden-product-tree-layouts">Recovering hidden product tree layouts</a></li><li><a href="/FiniteFields/Research/Recovering-unbalanced-product-trees">Recovering unbalanced product trees</a></li><li><a href="/FiniteFields/Research/Reusing-candidate-buffers-for-product-trees">Reusing candidate buffers for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-discovery-observations-for-product-trees">Reusing discovery observations for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-product-tree-evaluation-storage">Reusing product tree evaluation storage</a></li><li><a href="/FiniteFields/Research/Selective-retries-for-product-trees">Selective retries for product trees</a></li><li><a href="/FiniteFields/Research/Several-second-pivots-for-product-trees">Several second pivots for product trees</a></li><li><a href="/FiniteFields/Research/Short-circuiting-product-tree-comparisons">Short-circuiting product tree comparisons</a></li><li><a href="/FiniteFields/Research/Subfield-guided-learning">Subfield-guided learning</a></li><li><a href="/FiniteFields/Research/Targeted-sampling-for-product-trees">Targeted sampling for product trees</a></li><li><a href="/FiniteFields/Research/Timing-the-combined-product-tree-learner">Timing the combined product tree learner</a></li><li><a href="/FiniteFields/Research/Timing-wider-partner-searches-for-product-trees">Timing wider partner searches for product trees</a></li><li><a href="/FiniteFields/Research/Two-initial-samples-for-product-trees">Two initial samples for product trees</a></li><li><a href="/FiniteFields/Research/Two-leaf-retargeting-for-product-trees">Two-leaf retargeting for product trees</a></li><li><a href="/FiniteFields/Research/What-scales-in-finite-field-learning" aria-current="page">What scales in finite-field learning</a></li><li><a href="/FiniteFields/Research/Wider-partner-search-for-product-trees">Wider partner search for product trees</a></li></ul></details></li><li><details><summary><a href="/FiniteFields/Specifications/">Specifications</a></summary><ul></ul></details></li><li><a href="/FiniteFields/Start-Here">Start Here</a></li></ul></div><script>
+    {
+      const list = document.currentScript.previousElementSibling.lastElementChild
+      const here = list.querySelector("[aria-current]")
+      if (here) {
+        const top = here.getBoundingClientRect().top - list.getBoundingClientRect().top
+        list.scrollTop = top - list.clientHeight / 3
+      }
+    }
+  </script></nav><script type="module" src="/FiniteFields/static/build/Explorer.astro_astro_type_script_index_0_lang.DWPQsU1c.js"></script></div><main class="center"><header class="popover-hint"><nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/FiniteFields/">Home</a><a href="/FiniteFields/Research/">Research</a><span aria-current="page">What scales in finite-field learning</span></nav><h1 class="article-title">What scales in finite-field learning</h1><p class="content-meta"><time datetime="2026-12-29">Dec 29, 2026</time>, 4 min read</p><ul class="tags"><li><a class="tag-link" href="/FiniteFields/tags/comparison">comparison</a></li><li><a class="tag-link" href="/FiniteFields/tags/characteristic-2">characteristic-2</a></li></ul></header><article class="popover-hint"><p><a href="/FiniteFields/tags/comparison" class="tag-link internal alias" data-slug="tags/comparison">comparison</a> <a href="/FiniteFields/tags/characteristic-2" class="tag-link internal alias" data-slug="tags/characteristic-2">characteristic-2</a></p>
+<blockquote>
+<p>On the small product circuits tested in R15–R22, caching made local search fast.
+Exact enumeration recovered every held-out GF(4) tree, but at about 35 times
+the fit time. No challenger met both the accuracy and time requirements.</p>
+</blockquote>
+<blockquote>
+<p>Julia: <a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/r22_protocol.md" class="external">R22 protocol and decision rule<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>,
+<a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/r22_experiment.jl" class="external">experiment<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>,
+<a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/results/r22.csv" class="external">per-fit data<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>,
+<a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/results/r22_cells.csv" class="external">cell summaries<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> and
+<a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/results/r22_intervals.txt" class="external">paired intervals<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.
+Lean: <a href="/FiniteFields/Research/Exact-pullback-of-change-costs" class="internal alias" data-slug="Research/Exact-pullback-of-change-costs">Exact pullback of change costs</a> gives the identities behind the score tables.</p>
+</blockquote>
+<h2 id="two-ways-to-be-exact">Two ways to be exact<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#two-ways-to-be-exact" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Suppose a teacher maps four field elements to one label by</p>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">ab</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">u</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mord">.</span></span></span></span></span>
+<p>A learner sees labelled examples and searches for three biases. It can score
+every change to one bias exactly and still miss a better combination.
+On the ordinary GF(4) tree with 128 training examples, cached search recovered
+the teacher’s function in 9 of 20 trials. Scoring all 64 triples under the
+R20 noise model recovered it in 20 of 20. Recovery means agreement on all
+256 inputs, even when several parameter choices might fit the training set.</p>
+<p>Sharing makes scoring itself delicate. When the same bias feeds both
+factors, changing it by <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 7.000 19.000" width="0.6363636363636364em" height="1.7272727272727273em" data-width="7.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RED" class="outline_glyph" d="M 512 138 C 489 59 457 19 415 19 C 402 19 395 28 395 47 C 395 62 401 85 413 116 C 453 223 473 296 473 335 C 473 406 427 445 356 445 C 303 445 257 423 218 380 L 291 679 C 289 688 287 694 274 694 C 241 694 168 685 155 684 C 140 682 132 675 132 660 C 132 650 141 645 159 645 C 180 645 203 646 205 632 L 59 43 C 56 32 55 25 55 21 C 55 0 66 -11 87 -11 C 107 -11 121 -1 128 18 L 168 182 C 180 231 189 268 196 293 C 199 300 207 314 220 334 C 256 388 300 415 353 415 C 386 415 402 393 402 350 C 402 309 382 236 342 130 C 333 107 329 89 329 74 C 329 26 365 -11 413 -11 C 457 -11 492 14 517 65 C 536 105 546 132 546 145 C 546 154 541 159 530 159 C 527 159 512 150 512 138 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="plIMxOT/9iv89tNntBfioSk" data-page-width="7" data-page-height="19"><g data-tid="glIMxOT/9iv89tNntBfioSk" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pcTBRL0ohGHAuEBAKm377TA"><g data-tid="gcTBRL0ohGHAuEBAKm377TA" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="po/6AlHcNgvUANk9RZICKcQ"><g data-tid="go/6AlHcNgvUANk9RZICKcQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pSKJoFPxIn1QPl3xQeV7AS4"><g data-tid="gSKJoFPxIn1QPl3xQeV7AS4" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RED"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="36.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">ℎ</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> adds <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 12.000 19.000" width="1.0909090909090908em" height="1.7272727272727273em" data-width="12.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RED" class="outline_glyph" d="M 512 138 C 489 59 457 19 415 19 C 402 19 395 28 395 47 C 395 62 401 85 413 116 C 453 223 473 296 473 335 C 473 406 427 445 356 445 C 303 445 257 423 218 380 L 291 679 C 289 688 287 694 274 694 C 241 694 168 685 155 684 C 140 682 132 675 132 660 C 132 650 141 645 159 645 C 180 645 203 646 205 632 L 59 43 C 56 32 55 25 55 21 C 55 0 66 -11 87 -11 C 107 -11 121 -1 128 18 L 168 182 C 180 231 189 268 196 293 C 199 300 207 314 220 334 C 256 388 300 415 353 415 C 386 415 402 393 402 350 C 402 309 382 236 342 130 C 333 107 329 89 329 74 C 329 26 365 -11 413 -11 C 457 -11 492 14 517 65 C 536 105 546 132 546 145 C 546 154 541 159 530 159 C 527 159 512 150 512 138 Z "></path><path id="g6wLp1XwS" class="outline_glyph" d="M 119 424 C 151 424 175 448 175 480 C 175 516 156 535 119 536 C 141 583 191 621 256 621 C 344 621 402 555 402 467 C 402 419 385 373 350 328 C 333 305 320 289 311 280 L 74 45 C 61 33 63 30 63 0 L 475 0 L 506 188 L 464 188 C 457 135 449 104 440 97 C 435 94 404 92 345 92 L 175 92 C 242 151 304 204 363 251 C 408 286 440 317 460 344 C 490 383 505 424 505 467 C 505 529 481 578 432 614 C 389 647 335 664 271 664 C 216 664 169 648 128 616 C 85 581 63 537 63 483 C 63 449 88 424 119 424 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pQVvVy8UP41kFAMRt4RliL8" data-page-width="12" data-page-height="19"><g data-tid="gQVvVy8UP41kFAMRt4RliL8" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pwyABw3ZM0yUIDKuM/aAlow"><g data-tid="gwyABw3ZM0yUIDKuM/aAlow" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="piXfNJhTeCaYh5nTDZckhLQ"><g data-tid="giXfNJhTeCaYh5nTDZckhLQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pSKJoFPxIn1QPl3xQeV7AS4"><g data-tid="gSKJoFPxIn1QPl3xQeV7AS4" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RED"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="36.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">ℎ</h5:div></foreignObject></g></g></g><g transform="translate(6.336,9.020)" data-tid="pGRZBUK9a6xkkAzK3GmZIAw"><g data-tid="gGRZBUK9a6xkkAzK3GmZIAw" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1XwS"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="35.56" height="62.50"><h5:div class="tsel" style="font-size: 62px">2</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> as well as the two linear terms.
+Scoring each occurrence separately misses that term. In the
+<a href="https://github.com/MathStruct/FiniteFields/blob/d77c43c/research/finite_learning/r18_protocol.md" class="external">R18 pilot<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>
+the independent approximation increased training loss in 22 of 215 coupled
+sweeps. Joint accounting fixes that error. It leaves the choice of which
+combinations to try open.</p>
+<h2 id="what-the-held-out-trials-say">What the held-out trials say<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-the-held-out-trials-say" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>R22 used 20 fresh seeds and 1,520 fits. The GF(4) grid crossed two or four
+branches, one or two preprocessing multiplications, tied or separate branch
+biases and 16 or 128 examples. Probabilistic fits used only the ordinary
+tree. The GF(16) tree used 128 or 2,048 examples and teachers from three
+subfield strata. Each comparison pairs the same seeds and cells. Positive
+gains mean fewer test errors. Speed above one means faster than cached search.</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th>Method vs cached search</th>
+<th style="text-align:right">Test gain in percentage points (95% interval)</th>
+<th style="text-align:right">Relative speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact change tables</td>
+<td style="text-align:right">0 [0, 0]</td>
+<td style="text-align:right">0.677×</td>
+</tr>
+<tr>
+<td>Exact posterior mode</td>
+<td style="text-align:right">39.22 [27.27, 50.74]</td>
+<td style="text-align:right">0.029×</td>
+</tr>
+<tr>
+<td>Loopy belief propagation</td>
+<td style="text-align:right">37.73 [26.09, 48.79]</td>
+<td style="text-align:right">0.00030×</td>
+</tr>
+<tr>
+<td>Progressive subfields</td>
+<td style="text-align:right">1.21 [−2.02, 4.58]</td>
+<td style="text-align:right">0.240×</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table and coordinate searches returned identical models in all 320
+grid trials. Doubling width on the shallow untied circuit at 128 examples
+raised mean cached fit time from 1.79 to 14.06 microseconds and lowered
+recovery from 45% to 25%. Width also changes the number of biases here.
+These measurements do not establish an asymptotic scaling law.</p>
+<p>Exact enumeration recovered 40 of 40 functions across both sample sizes.
+Belief propagation met its numerical stopping criterion in every trial,
+yet on seed 2203 with 16 examples it missed 38 of 64 test labels.
+Progressive training beat nested random subsets by 13.70 points, but the
+interval against direct search included zero. For full-degree GF(16)
+teachers, cached search still recovered zero of 20 functions at 2,048
+examples. Simply adding examples did little for that search procedure.</p>
+<p>Advancement required either a two-point gain within twice the fit time or
+a 1.25× speedup within one point of accuracy, using paired interval bounds
+against every designated comparator. No candidate qualified. The planned
+cellular automaton transfer therefore remains untested.</p>
+<h2 id="follow-up-experiments">Follow-up experiments<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#follow-up-experiments" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>R23 · <a href="/FiniteFields/Research/Recovering-four-input-product-trees-by-rank" class="internal alias" data-slug="Research/Recovering-four-input-product-trees-by-rank">Recovering four-input product trees by rank</a></li>
+<li>R24 · <a href="/FiniteFields/Research/Counting-eight-input-product-trees" class="internal alias" data-slug="Research/Counting-eight-input-product-trees">Counting eight-input product trees</a></li>
+<li>R25 · <a href="/FiniteFields/Research/Recovering-hidden-product-tree-layouts" class="internal alias" data-slug="Research/Recovering-hidden-product-tree-layouts">Recovering hidden product tree layouts</a></li>
+<li>R26 · <a href="/FiniteFields/Research/Finding-product-tree-siblings-with-chosen-inputs" class="internal alias" data-slug="Research/Finding-product-tree-siblings-with-chosen-inputs">Finding product tree siblings with chosen inputs</a></li>
+<li>R27 · <a href="/FiniteFields/Research/Matching-product-tree-derivatives" class="internal alias" data-slug="Research/Matching-product-tree-derivatives">Matching product tree derivatives</a></li>
+<li>R28 · <a href="/FiniteFields/Research/Adaptive-sampling-for-product-trees" class="internal alias" data-slug="Research/Adaptive-sampling-for-product-trees">Adaptive sampling for product trees</a></li>
+<li>R29 · <a href="/FiniteFields/Research/Recovering-unbalanced-product-trees" class="internal alias" data-slug="Research/Recovering-unbalanced-product-trees">Recovering unbalanced product trees</a></li>
+<li>R30 · <a href="/FiniteFields/Research/Certifying-read-once-product-trees" class="internal alias" data-slug="Research/Certifying-read-once-product-trees">Certifying read-once product trees</a></li>
+<li>R31 · <a href="/FiniteFields/Research/Query-lower-bounds-for-product-trees" class="internal alias" data-slug="Research/Query-lower-bounds-for-product-trees">Query lower bounds for product trees</a></li>
+<li>R32 · <a href="/FiniteFields/Research/Learning-product-trees-with-nonzero-offsets" class="internal alias" data-slug="Research/Learning-product-trees-with-nonzero-offsets">Learning product trees with nonzero offsets</a></li>
+</ul>
+<p>For a chosen-input oracle and a hidden tree, see <a href="/FiniteFields/Research/How-to-recover-a-product-tree" class="internal alias" data-slug="Research/How-to-recover-a-product-tree">How to recover a product tree</a>.</p></article></main><div class="right sidebar"><div class="graph panel"><details><summary class="panel-title">Graph View</summary></details><script>
+    if (localStorage.graph) document.currentScript.previousElementSibling.open = true
+  </script><div class="graph-view"><button type="button" data-action="graph" aria-label="Graph of the whole site" title="Graph of the whole site"></button></div></div><nav class="toc panel" aria-label="Table of Contents"><details open><summary class="panel-title">Table of Contents</summary></details><ul class="scroll-list"><li><a href="#two-ways-to-be-exact">Two ways to be exact</a></li><li><a href="#what-the-held-out-trials-say">What the held-out trials say</a></li><li><a href="#follow-up-experiments">Follow-up experiments</a></li></ul></nav><nav class="backlinks panel" aria-labelledby="backlinks"><h2 class="panel-title" id="backlinks">Backlinks</h2><ul class="scroll-list"><li><a href="/FiniteFields/Project/Backlog/Backlog---Research">Backlog - Research</a></li><li><a href="/FiniteFields/Research/How-to-recover-a-product-tree">How to recover a product tree</a></li><li><a href="/FiniteFields/Research/Recovering-four-input-product-trees-by-rank">Recovering four-input product trees by rank</a></li><li><a href="/FiniteFields/Research/Subfield-guided-learning">Subfield-guided learning</a></li></ul></nav></div><footer><p>Created with <a href="https://github.com/MathStruct/Icosahedrite">icosahedrite</a> © 2026</p><ul><li><a href="https://github.com/MathStruct/FiniteFields">Source on GitHub</a></li></ul></footer></div></body></html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finding product tree siblings with chosen inputs</title><meta name="description" content="algorithm characteristic-2 A single well-chosen point and its first and second differences reveal sibling groups."><meta property="og:site_name" content="FiniteFields"><meta property="og:title" content="Finding product tree siblings with chosen inputs"><meta property="og:type" content="website"><meta property="og:description" content="algorithm characteristic-2 A single well-chosen point and its first and second differences reveal sibling groups."><meta property="og:url" content="https://mathstruct.org/FiniteFields/Research/Finding-product-tree-siblings-with-chosen-inputs"><meta property="og:image" content="https://mathstruct.org/FiniteFields/static/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="generator" content="icosahedrite"><link rel="icon" href="/FiniteFields/static/icon.png"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/FiniteFields/index.xml"><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-latin-wght-normal.B-_oQOMI.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-tight-latin-wght-normal.DX-nOvPD.woff2" crossorigin><link rel="stylesheet" href="/FiniteFields/static/build/katex.min.Qe02pZFk.css"><link rel="stylesheet" href="/FiniteFields/static/build/math.DRj1TNi2.css"><script>
+      // as in src/client/choices.ts, before the first paint
+      document.documentElement.toggleAttribute("reader-mode", !!sessionStorage.reader)
+      if (localStorage.theme) document.documentElement.setAttribute("saved-theme", localStorage.theme)
+    </script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/FiniteFields/*"},{"not":{"selector_matches":"[href$='.pdf'], [href$='.zip'], [href$='.mp4']"}}]},"eagerness":"moderate"}]}</script><script type="module" src="/FiniteFields/static/build/Page.astro_astro_type_script_index_0_lang.CBKc_Z7L.js"></script><link rel="stylesheet" href="/FiniteFields/static/build/Page.Bkp0B0IG.css"></head><body data-slug="Research/Finding-product-tree-siblings-with-chosen-inputs"><div class="page"><div class="left sidebar"><div class="page-title"><a class="wordmark integral" href="https://mathstruct.org/" aria-label="MathStruct"></a><a class="site-title" href="/FiniteFields/">FiniteFields</a></div><div class="controls"><button type="button" class="search-button" data-action="search" aria-keyshortcuts="Control+K"><i></i><span>Search</span></button><button type="button" class="theme" data-action="theme" aria-label="Light or dark" title="Light or dark"><i></i></button><button type="button" class="reader" data-action="reader" aria-label="Reader mode" title="Reader mode"><i></i></button></div><nav class="explorer" aria-label="Explorer" data-base="/FiniteFields/"><button type="button" class="menu" popovertarget="explorer" aria-label="Menu"></button><div id="explorer" class="panel" popover><button type="button" class="menu close" popovertarget="explorer" popovertargetaction="hide" aria-label="Close"></button><details open><summary class="panel-title">Explorer</summary></details><ul class="scroll-list"><li><details><summary><a href="/FiniteFields/julia/">julia</a></summary><ul></ul></details></li><li><details><summary><a href="/FiniteFields/Project/">Project</a></summary><ul></ul></details></li><li><details open><summary><a href="/FiniteFields/Research/">Research</a></summary><ul><li><a href="/FiniteFields/Research/Adaptive-sampling-for-product-trees">Adaptive sampling for product trees</a></li><li><a href="/FiniteFields/Research/Backprop-over-finite-fields">Backprop over finite fields</a></li><li><a href="/FiniteFields/Research/Benchmarking-exact-product-tree-recovery">Benchmarking exact product tree recovery</a></li><li><a href="/FiniteFields/Research/Benchmarking-linear-product-tree-certificates">Benchmarking linear product tree certificates</a></li><li><a href="/FiniteFields/Research/Bounded-lookahead-for-product-trees">Bounded lookahead for product trees</a></li><li><a href="/FiniteFields/Research/Branching-and-product-tree-recovery">Branching and product tree recovery</a></li><li><a href="/FiniteFields/Research/Canonical-extension-of-the-nimbers">Canonical extension of the nimbers</a></li><li><a href="/FiniteFields/Research/Capturing-the-mixed-derivative-by-value">Capturing the mixed derivative by value</a></li><li><a href="/FiniteFields/Research/Certifying-product-tree-proposals">Certifying product tree proposals</a></li><li><a href="/FiniteFields/Research/Certifying-read-once-product-trees">Certifying read-once product trees</a></li><li><a href="/FiniteFields/Research/Combining-targeted-discovery-and-exact-recovery">Combining targeted discovery and exact recovery</a></li><li><a href="/FiniteFields/Research/Counterbalancing-product-tree-evaluation-order">Counterbalancing product tree evaluation order</a></li><li><a href="/FiniteFields/Research/Counting-eight-input-product-trees">Counting eight-input product trees</a></li><li><a href="/FiniteFields/Research/Deferring-silent-leaf-pairs">Deferring silent leaf pairs</a></li><li><a href="/FiniteFields/Research/Derivative-sparsity-in-product-trees">Derivative sparsity in product trees</a></li><li><a href="/FiniteFields/Research/Discovery-along-a-product-tree-spine">Discovery along a product tree spine</a></li><li><a href="/FiniteFields/Research/Distinct-partner-labels-for-product-trees">Distinct partner labels for product trees</a></li><li><a href="/FiniteFields/Research/Evidence-at-failed-product-tree-merges">Evidence at failed product tree merges</a></li><li><a href="/FiniteFields/Research/Evidence-for-leaf-pairs-in-product-trees">Evidence for leaf pairs in product trees</a></li><li><a href="/FiniteFields/Research/Exact-pullback-of-change-costs">Exact pullback of change costs</a></li><li><a href="/FiniteFields/Research/Finding-product-tree-siblings-with-chosen-inputs" aria-current="page">Finding product tree siblings with chosen inputs</a></li><li><a href="/FiniteFields/Research/First-merge-errors-in-product-trees">First merge errors in product trees</a></li><li><a href="/FiniteFields/Research/Functions-over-a-finite-field-form-a-Cartesian-difference-category">Functions over a finite field form a Cartesian difference category</a></li><li><a href="/FiniteFields/Research/Growing-the-sample-budget-for-product-trees">Growing the sample budget for product trees</a></li><li><a href="/FiniteFields/Research/How-to-recover-a-product-tree">How to recover a product tree</a></li><li><a href="/FiniteFields/Research/Learning-as-decoding">Learning as decoding</a></li><li><a href="/FiniteFields/Research/Learning-product-trees-with-nonzero-offsets">Learning product trees with nonzero offsets</a></li><li><a href="/FiniteFields/Research/Linear-certificates-for-product-trees">Linear certificates for product trees</a></li><li><a href="/FiniteFields/Research/Matching-product-tree-derivatives">Matching product tree derivatives</a></li><li><a href="/FiniteFields/Research/Mostly-nonzero-derivatives-in-product-trees">Mostly nonzero derivatives in product trees</a></li><li><a href="/FiniteFields/Research/One-row-retargeting-for-product-trees">One-row retargeting for product trees</a></li><li><a href="/FiniteFields/Research/Ordering-product-tree-gates-by-height">Ordering product tree gates by height</a></li><li><a href="/FiniteFields/Research/Paired-attachments-in-product-trees">Paired attachments in product trees</a></li><li><a href="/FiniteFields/Research/Partial-partner-rows-for-product-trees">Partial partner rows for product trees</a></li><li><a href="/FiniteFields/Research/Query-lower-bounds-for-product-trees">Query lower bounds for product trees</a></li><li><a href="/FiniteFields/Research/Random-inputs-in-nonzero-offset-trees">Random inputs in nonzero-offset trees</a></li><li><a href="/FiniteFields/Research/Rank-encoding-is-order-preserving">Rank encoding is order-preserving</a></li><li><a href="/FiniteFields/Research/Recovering-four-input-product-trees-by-rank">Recovering four-input product trees by rank</a></li><li><a href="/FiniteFields/Research/Recovering-hidden-product-tree-layouts">Recovering hidden product tree layouts</a></li><li><a href="/FiniteFields/Research/Recovering-unbalanced-product-trees">Recovering unbalanced product trees</a></li><li><a href="/FiniteFields/Research/Reusing-candidate-buffers-for-product-trees">Reusing candidate buffers for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-discovery-observations-for-product-trees">Reusing discovery observations for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-product-tree-evaluation-storage">Reusing product tree evaluation storage</a></li><li><a href="/FiniteFields/Research/Selective-retries-for-product-trees">Selective retries for product trees</a></li><li><a href="/FiniteFields/Research/Several-second-pivots-for-product-trees">Several second pivots for product trees</a></li><li><a href="/FiniteFields/Research/Short-circuiting-product-tree-comparisons">Short-circuiting product tree comparisons</a></li><li><a href="/FiniteFields/Research/Subfield-guided-learning">Subfield-guided learning</a></li><li><a href="/FiniteFields/Research/Targeted-sampling-for-product-trees">Targeted sampling for product trees</a></li><li><a href="/FiniteFields/Research/Timing-the-combined-product-tree-learner">Timing the combined product tree learner</a></li><li><a href="/FiniteFields/Research/Timing-wider-partner-searches-for-product-trees">Timing wider partner searches for product trees</a></li><li><a href="/FiniteFields/Research/Two-initial-samples-for-product-trees">Two initial samples for product trees</a></li><li><a href="/FiniteFields/Research/Two-leaf-retargeting-for-product-trees">Two-leaf retargeting for product trees</a></li><li><a href="/FiniteFields/Research/What-scales-in-finite-field-learning">What scales in finite-field learning</a></li><li><a href="/FiniteFields/Research/Wider-partner-search-for-product-trees">Wider partner search for product trees</a></li></ul></details></li><li><details><summary><a href="/FiniteFields/Specifications/">Specifications</a></summary><ul></ul></details></li><li><a href="/FiniteFields/Start-Here">Start Here</a></li></ul></div><script>
+    {
+      const list = document.currentScript.previousElementSibling.lastElementChild
+      const here = list.querySelector("[aria-current]")
+      if (here) {
+        const top = here.getBoundingClientRect().top - list.getBoundingClientRect().top
+        list.scrollTop = top - list.clientHeight / 3
+      }
+    }
+  </script></nav><script type="module" src="/FiniteFields/static/build/Explorer.astro_astro_type_script_index_0_lang.DWPQsU1c.js"></script></div><main class="center"><header class="popover-hint"><nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/FiniteFields/">Home</a><a href="/FiniteFields/Research/">Research</a><span aria-current="page">Finding product tree siblings with chosen inputs</span></nav><h1 class="article-title">Finding product tree siblings with chosen inputs</h1><p class="content-meta"><time datetime="2026-12-29">Dec 29, 2026</time>, 3 min read</p><ul class="tags"><li><a class="tag-link" href="/FiniteFields/tags/algorithm">algorithm</a></li><li><a class="tag-link" href="/FiniteFields/tags/characteristic-2">characteristic-2</a></li></ul></header><article class="popover-hint"><p><a href="/FiniteFields/tags/algorithm" class="tag-link internal alias" data-slug="tags/algorithm">algorithm</a> <a href="/FiniteFields/tags/characteristic-2" class="tag-link internal alias" data-slug="tags/characteristic-2">characteristic-2</a></p>
+<blockquote>
+<p>A single well-chosen point and its first and second differences reveal sibling groups.
+All 300 reconstructed trees computed the teacher’s function. Six grouped leaves differently.</p>
+</blockquote>
+<blockquote>
+<p>Julia: <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r26_protocol.md" class="external">protocol<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r26_experiment.jl" class="external">solver<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/results/r26.csv" class="external">results<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+</blockquote>
+<h2 id="r26--which-leaves-share-a-parent">R26 · Which leaves share a parent?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#r26--which-leaves-share-a-parent" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Keep the balanced tree from <a href="/FiniteFields/Research/Recovering-hidden-product-tree-layouts" class="internal alias" data-slug="Research/Recovering-hidden-product-tree-layouts">Recovering hidden product tree layouts</a>.
+Each internal node multiplies its children and adds a private constant in
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. R26 can choose inputs. R25 observed random rows, so its
+sample counts answer a different question.</p>
+<p>Write <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 12.000 19.000" width="1.0909090909090908em" height="1.7272727272727273em" data-width="12.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1fEK" class="outline_glyph" d="M 567 683 L 235 683 C 212 683 201 682 201 660 C 201 649 212 644 234 644 C 254 644 294 647 294 631 C 294 629 293 623 290 613 L 158 82 C 153 60 143 47 128 42 C 121 40 103 39 72 39 C 50 39 40 37 40 16 C 40 5 51 0 72 0 L 399 0 C 467 0 532 20 595 61 C 702 130 804 265 804 429 C 804 577 713 683 567 683 Z M 710 466 C 710 353 659 216 607 149 C 550 76 475 39 381 39 L 270 39 C 259 39 252 39 248 40 C 242 40 239 42 239 45 C 239 47 241 54 244 67 L 379 610 C 388 643 387 644 429 644 L 535 644 C 647 644 710 578 710 466 Z "></path><path id="g6wLp1dQT" class="outline_glyph" d="M 325 621 C 325 645 306 663 282 663 C 252 663 223 635 223 605 C 223 581 242 563 266 563 C 296 563 325 591 325 621 Z M 192 444 C 145 444 108 420 81 372 C 58 332 47 304 47 288 C 47 277 54 272 67 272 C 78 272 85 278 89 290 C 112 369 145 408 189 408 C 203 408 210 398 210 377 C 210 364 200 332 180 280 L 118 121 C 112 105 109 91 109 78 C 109 26 154 -10 206 -10 C 253 -10 289 14 316 63 C 339 103 350 130 350 145 C 350 156 343 162 330 162 C 324 161 317 156 310 146 C 309 145 308 143 308 142 C 285 65 252 26 209 26 C 195 26 188 36 188 56 C 188 71 193 92 204 118 L 283 323 C 287 334 289 345 289 356 C 289 408 244 444 192 444 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="p2VqOXKFZTRg8OmycdJQXX0" data-page-width="12" data-page-height="19"><g data-tid="g2VqOXKFZTRg8OmycdJQXX0" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pcuTFg79oVcwby8lS8jIKE8"><g data-tid="gcuTFg79oVcwby8lS8jIKE8" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="p9bn8wQ7h6EwJMhor8TrLv0"><g data-tid="g9bn8wQ7h6EwJMhor8TrLv0" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pKma+w7lk4XU9hwDSRDBGpc"><g data-tid="gKma+w7lk4XU9hwDSRDBGpc" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1fEK"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="52.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐷</h5:div></foreignObject></g></g></g><g transform="translate(8.228,15.730)" data-tid="pKZFtiRPSdi4oigD3r0cYfs"><g data-tid="gKZFtiRPSdi4oigD3r0cYfs" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1dQT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="25.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑖</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> for the change under adding one to coordinate <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 4.000 19.000" width="0.36363636363636365em" height="1.7272727272727273em" data-width="4.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1Q8L" class="outline_glyph" d="M 284 621 C 284 648 271 661 244 661 C 216 661 188 633 188 605 C 188 578 202 565 229 565 C 257 565 284 593 284 621 Z M 259 138 C 237 59 205 19 164 19 C 151 19 144 28 144 47 C 144 64 173 150 232 306 C 240 329 244 347 244 360 C 244 409 210 445 161 445 C 118 445 84 420 59 369 C 39 328 29 301 29 288 C 29 279 34 275 45 275 C 58 275 60 281 64 295 C 87 375 118 415 158 415 C 171 415 178 406 178 387 C 178 373 175 357 168 338 C 145 275 121 208 101 155 C 86 115 78 88 78 74 C 78 25 114 -11 162 -11 C 205 -11 239 14 264 64 C 283 103 293 130 293 145 C 293 154 288 159 277 159 C 274 159 259 150 259 138 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pKODmfxXVdrMHb8BNsXynw4" data-page-width="4" data-page-height="19"><g data-tid="gKODmfxXVdrMHb8BNsXynw4" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="ppAV+DXQvvIsLNs7lj9jKeg"><g data-tid="gpAV+DXQvvIsLNs7lj9jKeg" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pRAf+IgKITSA/LkRUVpXqbg"><g data-tid="gRAf+IgKITSA/LkRUVpXqbg" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pbcLieYPiSLQQjWi1/Syz8A"><g data-tid="gbcLieYPiSLQQjWi1/Syz8A" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q8L"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="21.56" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑖</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>
+for the iterated difference. Multiaffinity makes these exact partial derivatives.
+Choose a point with nonzero coordinates and all <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 19.000 19.000" width="1.7272727272727273em" height="1.7272727272727273em" data-width="19.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1fEK" class="outline_glyph" d="M 567 683 L 235 683 C 212 683 201 682 201 660 C 201 649 212 644 234 644 C 254 644 294 647 294 631 C 294 629 293 623 290 613 L 158 82 C 153 60 143 47 128 42 C 121 40 103 39 72 39 C 50 39 40 37 40 16 C 40 5 51 0 72 0 L 399 0 C 467 0 532 20 595 61 C 702 130 804 265 804 429 C 804 577 713 683 567 683 Z M 710 466 C 710 353 659 216 607 149 C 550 76 475 39 381 39 L 270 39 C 259 39 252 39 248 40 C 242 40 239 42 239 45 C 239 47 241 54 244 67 L 379 610 C 388 643 387 644 429 644 L 535 644 C 647 644 710 578 710 466 Z "></path><path id="g6wLp1Q0L" class="outline_glyph" d="M 552 633 C 552 677 509 705 462 705 C 400 705 357 665 334 586 C 329 568 318 517 302 433 L 237 433 C 215 433 204 432 204 411 C 204 400 214 395 235 395 L 295 395 L 222 8 C 211 -49 201 -91 192 -119 C 180 -156 163 -175 141 -175 C 126 -175 114 -171 103 -164 C 135 -159 151 -140 151 -108 C 151 -82 138 -69 111 -69 C 77 -69 53 -99 53 -133 C 53 -177 94 -205 141 -205 C 166 -205 189 -195 208 -174 C 240 -141 265 -94 283 -31 C 294 8 304 46 311 84 L 369 395 L 451 395 C 474 395 484 396 484 419 C 484 428 474 433 454 433 L 377 433 C 383 474 411 625 420 644 C 430 665 444 675 462 675 C 477 675 490 671 501 664 C 470 657 454 639 454 608 C 454 582 467 569 494 569 C 528 569 552 599 552 633 Z "></path><path id="g6wLp1dQT" class="outline_glyph" d="M 325 621 C 325 645 306 663 282 663 C 252 663 223 635 223 605 C 223 581 242 563 266 563 C 296 563 325 591 325 621 Z M 192 444 C 145 444 108 420 81 372 C 58 332 47 304 47 288 C 47 277 54 272 67 272 C 78 272 85 278 89 290 C 112 369 145 408 189 408 C 203 408 210 398 210 377 C 210 364 200 332 180 280 L 118 121 C 112 105 109 91 109 78 C 109 26 154 -10 206 -10 C 253 -10 289 14 316 63 C 339 103 350 130 350 145 C 350 156 343 162 330 162 C 324 161 317 156 310 146 C 309 145 308 143 308 142 C 285 65 252 26 209 26 C 195 26 188 36 188 56 C 188 71 193 92 204 118 L 283 323 C 287 334 289 345 289 356 C 289 408 244 444 192 444 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="p5Yz2Rtsp1HsyBiPhNAvyMY" data-page-width="19" data-page-height="19"><g data-tid="g5Yz2Rtsp1HsyBiPhNAvyMY" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pGf/CUvwoWBcSJJ2R6CqwbU"><g data-tid="gGf/CUvwoWBcSJJ2R6CqwbU" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pQ/WxxpZkmdMsw+qhXx4dGY"><g data-tid="gQ/WxxpZkmdMsw+qhXx4dGY" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pKma+w7lk4XU9hwDSRDBGpc"><g data-tid="gKma+w7lk4XU9hwDSRDBGpc" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1fEK"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="52.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐷</h5:div></foreignObject></g></g></g><g transform="translate(8.228,15.730)" data-tid="pKZFtiRPSdi4oigD3r0cYfs"><g data-tid="gKZFtiRPSdi4oigD3r0cYfs" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1dQT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="25.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑖</h5:div></foreignObject></g></g></g><g transform="translate(11.955,13.013)" data-tid="pXfn4dtNgrlI1JqgXkNEQt8"><g data-tid="gXfn4dtNgrlI1JqgXkNEQt8" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q0L"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="36.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑓</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> nonzero. Every
+non-root subtree then has nonzero value because it multiplies the derivative
+of a leaf in its sibling. For each pair compute</p>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3435em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span>
+<p>If the lowest common ancestor has children with values <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 17.000 19.000" width="1.5454545454545454em" height="1.7272727272727273em" data-width="17.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1Q0" class="outline_glyph" d="M 139 106 C 107 106 86 82 86 50 C 86 20 109 -5 139 -5 C 153 -5 165 -1 174 8 L 175 0 C 175 -63 154 -117 112 -160 C 105 -168 101 -174 101 -178 C 101 -188 105 -193 114 -193 C 123 -193 135 -181 152 -158 C 186 -110 203 -57 203 0 C 203 53 185 106 139 106 Z "></path><path id="g6wLp1RsL" class="outline_glyph" d="M 543 144 C 543 153 538 158 527 158 C 518 158 513 151 510 137 C 505 118 500 99 493 80 C 480 39 462 18 440 18 C 422 18 413 32 413 60 C 413 77 420 111 433 161 L 460 267 C 469 303 477 328 483 359 L 489 386 C 491 393 492 398 492 401 C 492 421 481 431 459 431 C 437 431 423 419 417 394 L 343 98 C 342 95 338 88 330 76 C 314 50 275 18 235 18 C 197 18 178 44 178 95 C 178 136 196 202 231 294 C 242 324 248 345 248 357 C 248 407 213 442 163 442 C 118 442 83 417 58 367 C 39 328 29 301 29 287 C 29 278 34 273 45 273 C 58 273 60 279 64 293 C 87 373 119 413 160 413 C 174 413 181 403 181 384 C 181 369 175 348 164 319 C 126 218 107 148 107 111 C 107 34 155 -11 232 -11 C 275 -11 314 9 347 50 C 361 9 391 -11 437 -11 C 506 -11 527 70 543 144 Z "></path><path id="g6wLp1RwL" class="outline_glyph" d="M 369 391 C 369 383 378 370 394 350 C 410 330 418 307 418 281 C 418 252 404 203 375 134 C 354 86 306 18 247 18 C 201 18 178 45 178 100 C 178 139 197 208 235 307 C 243 328 247 345 247 357 C 247 407 213 442 163 442 C 119 442 84 417 59 367 C 39 326 29 300 29 287 C 29 278 34 273 45 273 C 58 273 60 279 64 293 C 87 373 119 413 160 413 C 173 413 180 404 180 385 C 180 369 175 347 164 318 C 127 219 108 152 108 115 C 108 64 125 29 159 10 C 186 -4 214 -11 243 -11 C 332 -11 394 85 420 162 C 452 256 468 325 468 369 C 468 418 452 442 421 442 C 396 442 369 416 369 391 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pPQ52g+1Fe1UqWXx7Axr4Yo" data-page-width="17" data-page-height="19"><g data-tid="gPQ52g+1Fe1UqWXx7Axr4Yo" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pb+b0swsq+Rga+xlyu2TBSs"><g data-tid="gb+b0swsq+Rga+xlyu2TBSs" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pydS8Jx9iSz8wMUJsegRQUQ"><g data-tid="gydS8Jx9iSz8wMUJsegRQUQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pZH/Iw3rG5DEMJA1XdyHpKM"><g data-tid="gZH/Iw3rG5DEMJA1XdyHpKM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RsL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="35.75" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑢</h5:div></foreignObject></g></g></g><g transform="translate(6.292,13.013)" data-tid="pTHisZG3cVrA3+PvHxzTjcw"><g data-tid="gTHisZG3cVrA3+PvHxzTjcw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q0"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="17.38" height="62.50"><h5:div class="tsel" style="font-size: 62px">,</h5:div></foreignObject></g></g></g><g transform="translate(11.183,13.013)" data-tid="pNVxIvK2YCJIZ8kUNUn/6e8"><g data-tid="gNVxIvK2YCJIZ8kUNUn/6e8" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RwL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="31.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑣</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> and the
+output derivative with respect to that ancestor is <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 6.000 19.000" width="0.5454545454545454em" height="1.7272727272727273em" data-width="6.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RkL" class="outline_glyph" d="M 420 354 C 420 411 362 442 300 442 C 237 442 192 423 165 385 C 142 352 130 322 130 295 C 130 242 165 208 234 193 C 263 188 285 181 302 173 C 323 164 333 147 333 123 C 333 105 325 85 308 62 C 287 33 250 18 197 18 C 143 18 108 33 92 62 C 124 61 151 87 151 119 C 151 144 138 157 111 157 C 75 157 52 124 52 88 C 52 22 124 -11 196 -11 C 271 -11 325 11 357 56 C 384 93 397 126 397 156 C 397 199 376 231 335 252 C 304 263 280 270 265 273 C 230 282 194 285 194 328 C 194 381 244 413 300 413 C 342 413 369 400 382 375 C 360 371 337 352 337 327 C 337 306 348 295 371 295 C 402 295 420 323 420 354 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pxNT1dDPEe7YDc9AbrtYVzc" data-page-width="6" data-page-height="19"><g data-tid="gxNT1dDPEe7YDc9AbrtYVzc" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pMofiheRDECANhX0l0enIVY"><g data-tid="gMofiheRDECANhX0l0enIVY" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pV3kb+v833AMi602RBdTsOQ"><g data-tid="gV3kb+v833AMi602RBdTsOQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pwblTIhVkuwkxT+31EPegcM"><g data-tid="gwblTIhVkuwkxT+31EPegcM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RkL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="29.31" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑠</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>, the two first
+derivatives are <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">u</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal">u</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span>. The mixed derivative is
+<svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 42.000 19.000" width="3.8181818181818183em" height="1.7272727272727273em" data-width="42.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1fEK" class="outline_glyph" d="M 567 683 L 235 683 C 212 683 201 682 201 660 C 201 649 212 644 234 644 C 254 644 294 647 294 631 C 294 629 293 623 290 613 L 158 82 C 153 60 143 47 128 42 C 121 40 103 39 72 39 C 50 39 40 37 40 16 C 40 5 51 0 72 0 L 399 0 C 467 0 532 20 595 61 C 702 130 804 265 804 429 C 804 577 713 683 567 683 Z M 710 466 C 710 353 659 216 607 149 C 550 76 475 39 381 39 L 270 39 C 259 39 252 39 248 40 C 242 40 239 42 239 45 C 239 47 241 54 244 67 L 379 610 C 388 643 387 644 429 644 L 535 644 C 647 644 710 578 710 466 Z "></path><path id="g6wLp1RkL" class="outline_glyph" d="M 420 354 C 420 411 362 442 300 442 C 237 442 192 423 165 385 C 142 352 130 322 130 295 C 130 242 165 208 234 193 C 263 188 285 181 302 173 C 323 164 333 147 333 123 C 333 105 325 85 308 62 C 287 33 250 18 197 18 C 143 18 108 33 92 62 C 124 61 151 87 151 119 C 151 144 138 157 111 157 C 75 157 52 124 52 88 C 52 22 124 -11 196 -11 C 271 -11 325 11 357 56 C 384 93 397 126 397 156 C 397 199 376 231 335 252 C 304 263 280 270 265 273 C 230 282 194 285 194 328 C 194 381 244 413 300 413 C 342 413 369 400 382 375 C 360 371 337 352 337 327 C 337 306 348 295 371 295 C 402 295 420 323 420 354 Z "></path><path id="g6wLp1RsL" class="outline_glyph" d="M 543 144 C 543 153 538 158 527 158 C 518 158 513 151 510 137 C 505 118 500 99 493 80 C 480 39 462 18 440 18 C 422 18 413 32 413 60 C 413 77 420 111 433 161 L 460 267 C 469 303 477 328 483 359 L 489 386 C 491 393 492 398 492 401 C 492 421 481 431 459 431 C 437 431 423 419 417 394 L 343 98 C 342 95 338 88 330 76 C 314 50 275 18 235 18 C 197 18 178 44 178 95 C 178 136 196 202 231 294 C 242 324 248 345 248 357 C 248 407 213 442 163 442 C 118 442 83 417 58 367 C 39 328 29 301 29 287 C 29 278 34 273 45 273 C 58 273 60 279 64 293 C 87 373 119 413 160 413 C 174 413 181 403 181 384 C 181 369 175 348 164 319 C 126 218 107 148 107 111 C 107 34 155 -11 232 -11 C 275 -11 314 9 347 50 C 361 9 391 -11 437 -11 C 506 -11 527 70 543 144 Z "></path><path id="g6wLp1RwL" class="outline_glyph" d="M 369 391 C 369 383 378 370 394 350 C 410 330 418 307 418 281 C 418 252 404 203 375 134 C 354 86 306 18 247 18 C 201 18 178 45 178 100 C 178 139 197 208 235 307 C 243 328 247 345 247 357 C 247 407 213 442 163 442 C 119 442 84 417 59 367 C 39 326 29 300 29 287 C 29 278 34 273 45 273 C 58 273 60 279 64 293 C 87 373 119 413 160 413 C 173 413 180 404 180 385 C 180 369 175 347 164 318 C 127 219 108 152 108 115 C 108 64 125 29 159 10 C 186 -4 214 -11 243 -11 C 332 -11 394 85 420 162 C 452 256 468 325 468 369 C 468 418 452 442 421 442 C 396 442 369 416 369 391 Z "></path><path id="g6wLp1dQT" class="outline_glyph" d="M 325 621 C 325 645 306 663 282 663 C 252 663 223 635 223 605 C 223 581 242 563 266 563 C 296 563 325 591 325 621 Z M 192 444 C 145 444 108 420 81 372 C 58 332 47 304 47 288 C 47 277 54 272 67 272 C 78 272 85 278 89 290 C 112 369 145 408 189 408 C 203 408 210 398 210 377 C 210 364 200 332 180 280 L 118 121 C 112 105 109 91 109 78 C 109 26 154 -10 206 -10 C 253 -10 289 14 316 63 C 339 103 350 130 350 145 C 350 156 343 162 330 162 C 324 161 317 156 310 146 C 309 145 308 143 308 142 C 285 65 252 26 209 26 C 195 26 188 36 188 56 C 188 71 193 92 204 118 L 283 323 C 287 334 289 345 289 356 C 289 408 244 444 192 444 Z "></path><path id="g6wLp1dUT" class="outline_glyph" d="M 439 621 C 439 645 420 663 396 663 C 367 663 337 634 337 605 C 337 581 356 563 380 563 C 410 563 439 591 439 621 Z M 294 443 C 238 443 189 406 163 371 C 133 328 118 300 118 287 C 118 276 125 271 138 271 C 148 271 156 278 162 291 C 173 315 186 336 201 355 C 230 390 260 407 291 407 C 310 407 320 392 320 363 C 320 351 319 341 317 334 L 223 -45 C 209 -102 164 -168 100 -168 C 91 -168 83 -167 75 -165 C 93 -154 102 -137 102 -116 C 102 -89 88 -75 60 -75 C 26 -75 0 -104 0 -138 C 0 -184 50 -204 101 -204 C 124 -204 149 -200 175 -191 C 237 -170 293 -111 309 -44 L 398 310 C 401 323 403 335 403 346 C 403 404 352 443 294 443 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pfyQmgj+hfp0ZK00zmXDG14" data-page-width="42" data-page-height="19"><g data-tid="gfyQmgj+hfp0ZK00zmXDG14" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="psWxzW6EOcPYocBr7ufMqEk"><g data-tid="gsWxzW6EOcPYocBr7ufMqEk" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="piBur4AAiw7wW72SE5HM62Y"><g data-tid="giBur4AAiw7wW72SE5HM62Y" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pwblTIhVkuwkxT+31EPegcM"><g data-tid="gwblTIhVkuwkxT+31EPegcM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RkL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="29.31" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑠</h5:div></foreignObject></g></g></g><g transform="translate(5.159,13.013)" data-tid="pKma+w7lk4XU9hwDSRDBGpc"><g data-tid="gKma+w7lk4XU9hwDSRDBGpc" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1fEK"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="52.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐷</h5:div></foreignObject></g></g></g><g transform="translate(13.387,15.730)" data-tid="pKZFtiRPSdi4oigD3r0cYfs"><g data-tid="gKZFtiRPSdi4oigD3r0cYfs" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1dQT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="25.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑖</h5:div></foreignObject></g></g></g><g transform="translate(17.114,13.013)" data-tid="pZH/Iw3rG5DEMJA1XdyHpKM"><g data-tid="gZH/Iw3rG5DEMJA1XdyHpKM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RsL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="35.75" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑢</h5:div></foreignObject></g></g></g><g transform="translate(23.406,13.013)" data-tid="pKma+w7lk4XU9hwDSRDBGpc"><g data-tid="gKma+w7lk4XU9hwDSRDBGpc" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1fEK"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="52.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐷</h5:div></foreignObject></g></g></g><g transform="translate(31.634,15.730)" data-tid="pewjO5EiFr5siUrXFAMSYDo"><g data-tid="gewjO5EiFr5siUrXFAMSYDo" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1dUT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="29.56" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑗</h5:div></foreignObject></g></g></g><g transform="translate(35.892,13.013)" data-tid="pNVxIvK2YCJIZ8kUNUn/6e8"><g data-tid="gNVxIvK2YCJIZ8kUNUn/6e8" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RwL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="31.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑣</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>, also nonzero. Thus the pair records <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.03588em;">uv</span></span></span></span>.
+A child’s corresponding label differs from its parent’s by the child’s
+offset times its own output derivative. Equal adjacent labels therefore
+mean a zero offset.</p>
+<p>At each level compare two groups’ labels to every other active group,
+using one representative leaf per group. Siblings agree everywhere.
+For nonsiblings, each internal node strictly below their common ancestor
+on either path has a side branch containing another active group. That
+group compares the node’s label directly with the common ancestor’s.
+Agreement forces every intervening offset to vanish. These products can
+be reassociated freely. The interchangeable groups come in whole sibling
+pairs, so greedy pairing can always finish the level.</p>
+<p>Start each leaf with scale <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 19.000 19.000" width="1.7272727272727273em" height="1.7272727272727273em" data-width="19.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1fEK" class="outline_glyph" d="M 567 683 L 235 683 C 212 683 201 682 201 660 C 201 649 212 644 234 644 C 254 644 294 647 294 631 C 294 629 293 623 290 613 L 158 82 C 153 60 143 47 128 42 C 121 40 103 39 72 39 C 50 39 40 37 40 16 C 40 5 51 0 72 0 L 399 0 C 467 0 532 20 595 61 C 702 130 804 265 804 429 C 804 577 713 683 567 683 Z M 710 466 C 710 353 659 216 607 149 C 550 76 475 39 381 39 L 270 39 C 259 39 252 39 248 40 C 242 40 239 42 239 45 C 239 47 241 54 244 67 L 379 610 C 388 643 387 644 429 644 L 535 644 C 647 644 710 578 710 466 Z "></path><path id="g6wLp1Q0L" class="outline_glyph" d="M 552 633 C 552 677 509 705 462 705 C 400 705 357 665 334 586 C 329 568 318 517 302 433 L 237 433 C 215 433 204 432 204 411 C 204 400 214 395 235 395 L 295 395 L 222 8 C 211 -49 201 -91 192 -119 C 180 -156 163 -175 141 -175 C 126 -175 114 -171 103 -164 C 135 -159 151 -140 151 -108 C 151 -82 138 -69 111 -69 C 77 -69 53 -99 53 -133 C 53 -177 94 -205 141 -205 C 166 -205 189 -195 208 -174 C 240 -141 265 -94 283 -31 C 294 8 304 46 311 84 L 369 395 L 451 395 C 474 395 484 396 484 419 C 484 428 474 433 454 433 L 377 433 C 383 474 411 625 420 644 C 430 665 444 675 462 675 C 477 675 490 671 501 664 C 470 657 454 639 454 608 C 454 582 467 569 494 569 C 528 569 552 599 552 633 Z "></path><path id="g6wLp1dQT" class="outline_glyph" d="M 325 621 C 325 645 306 663 282 663 C 252 663 223 635 223 605 C 223 581 242 563 266 563 C 296 563 325 591 325 621 Z M 192 444 C 145 444 108 420 81 372 C 58 332 47 304 47 288 C 47 277 54 272 67 272 C 78 272 85 278 89 290 C 112 369 145 408 189 408 C 203 408 210 398 210 377 C 210 364 200 332 180 280 L 118 121 C 112 105 109 91 109 78 C 109 26 154 -10 206 -10 C 253 -10 289 14 316 63 C 339 103 350 130 350 145 C 350 156 343 162 330 162 C 324 161 317 156 310 146 C 309 145 308 143 308 142 C 285 65 252 26 209 26 C 195 26 188 36 188 56 C 188 71 193 92 204 118 L 283 323 C 287 334 289 345 289 356 C 289 408 244 444 192 444 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="p5Yz2Rtsp1HsyBiPhNAvyMY" data-page-width="19" data-page-height="19"><g data-tid="g5Yz2Rtsp1HsyBiPhNAvyMY" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pGf/CUvwoWBcSJJ2R6CqwbU"><g data-tid="gGf/CUvwoWBcSJJ2R6CqwbU" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pQ/WxxpZkmdMsw+qhXx4dGY"><g data-tid="gQ/WxxpZkmdMsw+qhXx4dGY" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pKma+w7lk4XU9hwDSRDBGpc"><g data-tid="gKma+w7lk4XU9hwDSRDBGpc" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1fEK"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="52.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐷</h5:div></foreignObject></g></g></g><g transform="translate(8.228,15.730)" data-tid="pKZFtiRPSdi4oigD3r0cYfs"><g data-tid="gKZFtiRPSdi4oigD3r0cYfs" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1dQT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="25.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑖</h5:div></foreignObject></g></g></g><g transform="translate(11.955,13.013)" data-tid="pXfn4dtNgrlI1JqgXkNEQt8"><g data-tid="gXfn4dtNgrlI1JqgXkNEQt8" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q0L"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="36.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑓</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>. For paired groups with scales <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 16.000 19.000" width="1.4545454545454546em" height="1.7272727272727273em" data-width="16.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1Q0" class="outline_glyph" d="M 139 106 C 107 106 86 82 86 50 C 86 20 109 -5 139 -5 C 153 -5 165 -1 174 8 L 175 0 C 175 -63 154 -117 112 -160 C 105 -168 101 -174 101 -178 C 101 -188 105 -193 114 -193 C 123 -193 135 -181 152 -158 C 186 -110 203 -57 203 0 C 203 53 185 106 139 106 Z "></path><path id="g6wLp1QgL" class="outline_glyph" d="M 498 144 C 498 153 493 158 482 158 C 474 158 468 151 465 137 C 445 58 421 18 394 18 C 377 18 368 32 368 60 C 368 73 372 97 381 132 L 438 357 C 443 376 445 387 445 392 C 445 412 434 422 412 422 C 391 422 377 410 370 387 C 349 424 319 442 281 442 C 216 442 159 409 109 343 C 63 281 40 217 40 150 C 40 63 91 -11 175 -11 C 218 -11 260 12 300 58 C 311 20 345 -11 392 -11 C 461 -11 482 70 498 144 Z M 341 374 C 350 353 355 339 355 330 C 355 326 354 321 353 314 L 304 122 C 301 111 294 99 285 87 C 248 41 212 18 177 18 C 138 18 118 48 118 107 C 118 131 124 167 136 215 C 157 300 187 357 224 388 C 244 405 263 413 282 413 C 309 413 329 400 341 374 Z "></path><path id="g6wLp1QkL" class="outline_glyph" d="M 281 445 C 245 445 209 428 174 394 L 243 679 C 241 688 238 694 226 694 C 193 694 120 685 107 684 C 92 682 84 675 84 660 C 84 650 93 645 112 645 C 131 645 157 646 157 632 C 157 628 152 608 143 571 L 63 249 C 52 207 47 173 47 148 C 47 62 93 -11 175 -11 C 240 -11 297 22 347 89 C 392 151 415 216 415 283 C 415 370 364 445 281 445 Z M 279 415 C 318 415 337 385 337 326 C 337 299 331 263 319 218 C 297 133 268 75 233 44 C 213 27 194 19 175 19 C 134 19 114 51 114 115 C 114 137 119 170 129 214 L 151 304 C 154 319 159 330 165 338 C 204 389 242 415 279 415 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="p6qZ1otAyKJU0daBe2e1nLM" data-page-width="16" data-page-height="19"><g data-tid="g6qZ1otAyKJU0daBe2e1nLM" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pRckhWi4b948OYWctdteKfA"><g data-tid="gRckhWi4b948OYWctdteKfA" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pire/Y02MyucilW58mVg6tQ"><g data-tid="gire/Y02MyucilW58mVg6tQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pYkEG86nfZ1cxwgYVrUiJfQ"><g data-tid="gYkEG86nfZ1cxwgYVrUiJfQ" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1QgL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="33.06" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑎</h5:div></foreignObject></g></g></g><g transform="translate(5.819,13.013)" data-tid="pTHisZG3cVrA3+PvHxzTjcw"><g data-tid="gTHisZG3cVrA3+PvHxzTjcw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q0"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="17.38" height="62.50"><h5:div class="tsel" style="font-size: 62px">,</h5:div></foreignObject></g></g></g><g transform="translate(10.710,13.013)" data-tid="pDgRjzaMGEy4dcAZHwFTwXk"><g data-tid="gDgRjzaMGEy4dcAZHwFTwXk" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1QkL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="27.69" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑏</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>
+and shared pair label <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 6.000 19.000" width="0.5454545454545454em" height="1.7272727272727273em" data-width="6.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1QoL" class="outline_glyph" d="M 328 325 C 328 300 341 287 368 287 C 404 287 427 318 427 354 C 427 410 368 442 308 442 C 239 442 176 412 122 353 C 68 294 41 229 41 159 C 41 61 106 -11 204 -11 C 257 -11 304 2 345 27 C 379 48 404 69 420 90 C 427 99 430 106 430 109 C 430 120 425 126 414 126 C 409 126 404 122 398 114 C 365 70 324 42 277 30 C 246 22 223 18 206 18 C 149 18 121 53 121 122 C 121 184 150 274 174 317 C 198 361 249 413 308 413 C 346 413 372 402 386 381 C 355 378 328 358 328 325 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pkqlikPnvXCgxf9nQg0lfQ0" data-page-width="6" data-page-height="19"><g data-tid="gkqlikPnvXCgxf9nQg0lfQ0" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pjtlrnsxH4b88miB7Pffn5E"><g data-tid="gjtlrnsxH4b88miB7Pffn5E" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pJOMG869N9TIXR+74m4qqZI"><g data-tid="gJOMG869N9TIXR+74m4qqZI" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pucBQ5ro3xkEC+UfUnm7Y70"><g data-tid="gucBQ5ro3xkEC+UfUnm7Y70" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1QoL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="28.62" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑐</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>, their values are <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 19.000 19.000" width="1.7272727272727273em" height="1.7272727272727273em" data-width="19.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1Q0" class="outline_glyph" d="M 139 106 C 107 106 86 82 86 50 C 86 20 109 -5 139 -5 C 153 -5 165 -1 174 8 L 175 0 C 175 -63 154 -117 112 -160 C 105 -168 101 -174 101 -178 C 101 -188 105 -193 114 -193 C 123 -193 135 -181 152 -158 C 186 -110 203 -57 203 0 C 203 53 185 106 139 106 Z "></path><path id="g6wLp1cwT" class="outline_glyph" d="M 214 -10 C 259 -10 305 12 352 56 C 368 15 404 -10 455 -10 C 488 -10 515 8 536 44 C 544 57 571 124 571 144 C 571 155 564 161 551 161 C 546 161 542 160 539 158 C 532 146 527 136 526 128 C 509 59 486 25 458 25 C 439 25 429 40 429 70 C 429 81 434 106 444 146 L 466 235 C 474 268 480 293 485 309 L 503 387 C 503 410 491 422 466 422 C 443 422 427 411 419 388 C 394 423 360 441 319 441 C 251 441 190 410 137 349 C 86 290 61 226 61 157 C 61 64 123 -10 214 -10 Z M 385 369 C 397 348 403 333 403 324 C 403 323 403 321 402 319 L 354 128 C 348 104 330 80 299 58 C 268 36 241 25 217 25 C 172 25 149 56 149 117 C 149 141 155 174 166 218 C 177 262 188 294 199 314 C 234 375 274 406 319 406 C 350 406 372 394 385 369 Z "></path><path id="g6wLp1c0T" class="outline_glyph" d="M 320 444 C 281 444 242 428 203 396 L 268 659 C 269 661 270 667 272 676 C 272 688 265 694 252 694 L 126 684 C 109 683 101 674 101 657 C 101 646 111 640 131 640 C 148 640 174 640 174 629 C 174 626 173 619 170 608 C 155 547 143 501 136 470 L 71 207 C 68 193 66 176 66 157 C 66 64 123 -10 214 -10 C 282 -10 342 21 395 82 C 446 141 471 206 471 275 C 471 370 412 444 320 444 Z M 143 122 C 143 149 155 209 180 303 C 183 316 190 329 203 344 C 240 387 278 408 317 408 C 362 408 385 377 385 316 C 385 258 354 160 334 120 C 314 78 269 26 215 26 C 167 26 143 70 143 122 Z "></path><path id="g6wLp1c4T" class="outline_glyph" d="M 474 126 C 468 126 462 122 456 114 C 405 55 336 25 250 25 C 184 25 151 60 151 131 C 151 199 184 291 215 331 C 253 381 298 406 350 406 C 385 406 410 398 427 382 C 396 375 381 356 381 325 C 381 298 395 285 423 285 C 460 285 483 315 483 352 C 483 415 419 441 350 441 C 277 441 210 414 151 358 C 92 302 62 238 62 165 C 62 60 143 -10 248 -10 C 310 -10 363 2 407 26 C 430 39 495 81 495 105 C 495 114 483 126 474 126 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="ppc9c+w+VUzg9j7VLkRNTiY" data-page-width="19" data-page-height="19"><g data-tid="gpc9c+w+VUzg9j7VLkRNTiY" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="p+pNTm02dV3AABmeTd5YGd4"><g data-tid="g+pNTm02dV3AABmeTd5YGd4" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pCJYvUSt172Y6qJRqnH3p0Y"><g data-tid="gCJYvUSt172Y6qJRqnH3p0Y" class="typst-group"><g transform="translate(1.473,8.679)" data-tid="pszsrikEst4UarRo3/blNM4"><g data-tid="gszsrikEst4UarRo3/blNM4" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1c4T"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="32.69" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑐</h5:div></foreignObject></g></g></g><g transform="translate(1.100,16.808)" data-tid="p3b/0lIls2joXqJuHHn++3Y"><g data-tid="g3b/0lIls2joXqJuHHn++3Y" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1cwT"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="38.75" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑎</h5:div></foreignObject></g></g></g><g transform="translate(1.100,10.263)" data-tid="pPbc6JFQY2moHhCcunFT90U"><g data-tid="gPbc6JFQY2moHhCcunFT90U"><path class="typst-shape" d="M 0 0 L 4.774 0 " stroke-width="0.528" stroke-miterlimit="4" fill-rule="nonzero" fill="none" stroke="#000"></path></g></g><g transform="translate(6.974,13.013)" data-tid="pTHisZG3cVrA3+PvHxzTjcw"><g data-tid="gTHisZG3cVrA3+PvHxzTjcw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1Q0"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="17.38" height="62.50"><h5:div class="tsel" style="font-size: 62px">,</h5:div></foreignObject></g></g></g><g transform="translate(12.965,8.679)" data-tid="pszsrikEst4UarRo3/blNM4"><g data-tid="gszsrikEst4UarRo3/blNM4" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1c4T"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="32.69" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑐</h5:div></foreignObject></g></g></g><g transform="translate(13.046,16.808)" data-tid="pvB7NuV7f2QshoD36aRrL1E"><g data-tid="gvB7NuV7f2QshoD36aRrL1E" class="typst-text" fill="#000" transform="scale(0.0077,-0.0077)"><use x="0" href="#g6wLp1c0T"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="31.38" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑏</h5:div></foreignObject></g></g></g><g transform="translate(12.965,10.263)" data-tid="pv4JoEalyue4zZsvmvfjjyg"><g data-tid="gv4JoEalyue4zZsvmvfjjyg"><path class="typst-shape" d="M 0 0 L 4.0271 0 " stroke-width="0.528" stroke-miterlimit="4" fill-rule="nonzero" fill="none" stroke="#000"></path></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg>. Divide <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 6.000 19.000" width="0.5454545454545454em" height="1.7272727272727273em" data-width="6.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1QgL" class="outline_glyph" d="M 498 144 C 498 153 493 158 482 158 C 474 158 468 151 465 137 C 445 58 421 18 394 18 C 377 18 368 32 368 60 C 368 73 372 97 381 132 L 438 357 C 443 376 445 387 445 392 C 445 412 434 422 412 422 C 391 422 377 410 370 387 C 349 424 319 442 281 442 C 216 442 159 409 109 343 C 63 281 40 217 40 150 C 40 63 91 -11 175 -11 C 218 -11 260 12 300 58 C 311 20 345 -11 392 -11 C 461 -11 482 70 498 144 Z M 341 374 C 350 353 355 339 355 330 C 355 326 354 321 353 314 L 304 122 C 301 111 294 99 285 87 C 248 41 212 18 177 18 C 138 18 118 48 118 107 C 118 131 124 167 136 215 C 157 300 187 357 224 388 C 244 405 263 413 282 413 C 309 413 329 400 341 374 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pcCX22mdOPyIIAB4S4JDeaE" data-page-width="6" data-page-height="19"><g data-tid="gcCX22mdOPyIIAB4S4JDeaE" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pXuSIc9YRGDobA4ZUd8CSfo"><g data-tid="gXuSIc9YRGDobA4ZUd8CSfo" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="p86KQUBUZkfYLsi9IREumHk"><g data-tid="g86KQUBUZkfYLsi9IREumHk" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pYkEG86nfZ1cxwgYVrUiJfQ"><g data-tid="gYkEG86nfZ1cxwgYVrUiJfQ" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1QgL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="33.06" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑎</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> by
+the second value for the parent scale. Subtract the stored child product
+from each recovered internal value to obtain its offset. The observed
+output supplies the root value.</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:right">Inputs</th>
+<th style="text-align:right">Equal functions</th>
+<th style="text-align:right">Same layout</th>
+<th style="text-align:right">Median calls</th>
+<th style="text-align:right">Max calls</th>
+<th style="text-align:right">Median µs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">100/100</td>
+<td style="text-align:right">100/100</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">14.0</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td style="text-align:right">100/100</td>
+<td style="text-align:right">98/100</td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">43.1</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td style="text-align:right">100/100</td>
+<td style="text-align:right">96/100</td>
+<td style="text-align:right">628</td>
+<td style="text-align:right">1585</td>
+<td style="text-align:right">158.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>All six layout differences disappear when zero-offset products are
+flattened. Matching the sampled layout does not establish uniqueness.
+For <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 7.000 19.000" width="0.6363636363636364em" height="1.7272727272727273em" data-width="7.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RQL" class="outline_glyph" d="M 537 137 C 514 58 481 18 440 18 C 427 18 420 28 420 47 C 420 61 426 84 438 115 C 478 224 498 296 498 333 C 498 403 451 442 381 442 C 322 442 271 416 230 363 C 222 407 187 442 136 442 C 80 442 58 390 44 345 C 34 313 29 294 29 287 C 29 278 34 273 45 273 C 50 273 53 274 56 276 C 61 285 64 292 65 299 C 83 375 106 413 133 413 C 151 413 160 399 160 371 C 160 358 155 331 144 290 L 87 63 C 84 50 78 24 78 19 C 78 -1 89 -11 111 -11 C 130 -11 144 -1 151 19 C 153 24 159 49 170 92 L 191 181 L 221 295 C 232 318 249 341 270 365 C 299 397 335 413 378 413 C 411 413 427 391 427 348 C 427 310 406 234 363 120 C 356 102 353 87 353 74 C 353 25 390 -11 438 -11 C 482 -11 517 14 542 64 C 561 104 571 131 571 144 C 571 153 566 158 555 158 C 552 158 537 149 537 137 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pl3+zH1HQXX4l8cDkuWij7Y" data-page-width="7" data-page-height="19"><g data-tid="gl3+zH1HQXX4l8cDkuWij7Y" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="ptcQ/VqNfQ7ojuSeC1Jts6k"><g data-tid="gtcQ/VqNfQ7ojuSeC1Jts6k" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="p5h9aI54ma3EOpC3qkcl4Kw"><g data-tid="g5h9aI54ma3EOpC3qkcl4Kw" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pClPKpzUVAcg+1XMvxst8cA"><g data-tid="gClPKpzUVAcg+1XMvxst8cA" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RQL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="37.50" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑛</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> inputs and <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 9.000 19.000" width="0.8181818181818182em" height="1.7272727272727273em" data-width="9.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1e4K" class="outline_glyph" d="M 137 3 C 155 3 217 0 236 0 C 251 0 258 8 258 23 C 258 32 252 38 239 39 C 210 40 196 50 196 69 C 196 78 205 98 224 128 C 251 173 270 206 283 228 L 526 228 C 526 221 527 207 530 185 C 537 112 541 72 541 67 C 541 48 519 39 474 39 C 455 39 446 31 446 15 C 446 5 452 0 464 0 C 488 0 564 3 588 3 C 608 3 679 0 699 0 C 714 0 721 8 721 24 C 721 34 712 39 694 39 C 666 39 649 41 644 44 C 639 47 635 56 634 71 L 574 689 C 571 708 572 716 551 716 C 539 716 529 710 522 697 L 178 120 C 148 70 108 43 59 39 C 43 38 35 30 35 15 C 35 5 41 0 52 0 C 68 0 121 3 137 3 Z M 492 577 L 522 267 L 307 267 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pST+tdeAQy6YHddaMtYKEuY" data-page-width="9" data-page-height="19"><g data-tid="gST+tdeAQy6YHddaMtYKEuY" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="ptixZ8tXgYNU1q3voqVAe0Q"><g data-tid="gtixZ8tXgYNU1q3voqVAe0Q" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pQE94KsYAIpIwMbzTojGsgo"><g data-tid="gQE94KsYAIpIwMbzTojGsgo" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pRuJ3JCciIqkMRDBi8hicls"><g data-tid="gRuJ3JCciIqkMRDBi8hicls" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1e4K"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="46.88" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝐴</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> attempts, calls total <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7454em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span> on success.
+At 32 inputs the median was four attempts. Finding a usable point may
+dominate at larger widths. The pair table takes quadratic space and the
+direct sibling comparisons take at most cubic time excluding oracle work.</p></article></main><div class="right sidebar"><div class="graph panel"><details><summary class="panel-title">Graph View</summary></details><script>
+    if (localStorage.graph) document.currentScript.previousElementSibling.open = true
+  </script><div class="graph-view"><button type="button" data-action="graph" aria-label="Graph of the whole site" title="Graph of the whole site"></button></div></div><nav class="backlinks panel" aria-labelledby="backlinks"><h2 class="panel-title" id="backlinks">Backlinks</h2><ul class="scroll-list"><li><a href="/FiniteFields/Project/Backlog/Backlog---Research">Backlog - Research</a></li><li><a href="/FiniteFields/Research/Certifying-read-once-product-trees">Certifying read-once product trees</a></li><li><a href="/FiniteFields/Research/Matching-product-tree-derivatives">Matching product tree derivatives</a></li><li><a href="/FiniteFields/Project/Status">Status</a></li><li><a href="/FiniteFields/Research/What-scales-in-finite-field-learning">What scales in finite-field learning</a></li></ul></nav></div><footer><p>Created with <a href="https://github.com/MathStruct/Icosahedrite">icosahedrite</a> © 2026</p><ul><li><a href="https://github.com/MathStruct/FiniteFields">Source on GitHub</a></li></ul></footer></div></body></html>

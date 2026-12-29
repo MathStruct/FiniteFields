@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Several second pivots for product trees</title><meta name="description" content="algorithm characteristic-2 R52 keeps the first leaf fixed and tries up to 16 partners in active order."><meta property="og:site_name" content="FiniteFields"><meta property="og:title" content="Several second pivots for product trees"><meta property="og:type" content="website"><meta property="og:description" content="algorithm characteristic-2 R52 keeps the first leaf fixed and tries up to 16 partners in active order."><meta property="og:url" content="https://mathstruct.org/FiniteFields/Research/Several-second-pivots-for-product-trees"><meta property="og:image" content="https://mathstruct.org/FiniteFields/static/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="generator" content="icosahedrite"><link rel="icon" href="/FiniteFields/static/icon.png"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/FiniteFields/index.xml"><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-latin-wght-normal.B-_oQOMI.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/FiniteFields/static/build/inter-tight-latin-wght-normal.DX-nOvPD.woff2" crossorigin><link rel="stylesheet" href="/FiniteFields/static/build/katex.min.Qe02pZFk.css"><link rel="stylesheet" href="/FiniteFields/static/build/math.DRj1TNi2.css"><script>
+      // as in src/client/choices.ts, before the first paint
+      document.documentElement.toggleAttribute("reader-mode", !!sessionStorage.reader)
+      if (localStorage.theme) document.documentElement.setAttribute("saved-theme", localStorage.theme)
+    </script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/FiniteFields/*"},{"not":{"selector_matches":"[href$='.pdf'], [href$='.zip'], [href$='.mp4']"}}]},"eagerness":"moderate"}]}</script><script type="module" src="/FiniteFields/static/build/Page.astro_astro_type_script_index_0_lang.CBKc_Z7L.js"></script><link rel="stylesheet" href="/FiniteFields/static/build/Page.Bkp0B0IG.css"></head><body data-slug="Research/Several-second-pivots-for-product-trees"><div class="page"><div class="left sidebar"><div class="page-title"><a class="wordmark integral" href="https://mathstruct.org/" aria-label="MathStruct"></a><a class="site-title" href="/FiniteFields/">FiniteFields</a></div><div class="controls"><button type="button" class="search-button" data-action="search" aria-keyshortcuts="Control+K"><i></i><span>Search</span></button><button type="button" class="theme" data-action="theme" aria-label="Light or dark" title="Light or dark"><i></i></button><button type="button" class="reader" data-action="reader" aria-label="Reader mode" title="Reader mode"><i></i></button></div><nav class="explorer" aria-label="Explorer" data-base="/FiniteFields/"><button type="button" class="menu" popovertarget="explorer" aria-label="Menu"></button><div id="explorer" class="panel" popover><button type="button" class="menu close" popovertarget="explorer" popovertargetaction="hide" aria-label="Close"></button><details open><summary class="panel-title">Explorer</summary></details><ul class="scroll-list"><li><details><summary><a href="/FiniteFields/julia/">julia</a></summary><ul></ul></details></li><li><details><summary><a href="/FiniteFields/Project/">Project</a></summary><ul></ul></details></li><li><details open><summary><a href="/FiniteFields/Research/">Research</a></summary><ul><li><a href="/FiniteFields/Research/Adaptive-sampling-for-product-trees">Adaptive sampling for product trees</a></li><li><a href="/FiniteFields/Research/Backprop-over-finite-fields">Backprop over finite fields</a></li><li><a href="/FiniteFields/Research/Benchmarking-exact-product-tree-recovery">Benchmarking exact product tree recovery</a></li><li><a href="/FiniteFields/Research/Benchmarking-linear-product-tree-certificates">Benchmarking linear product tree certificates</a></li><li><a href="/FiniteFields/Research/Bounded-lookahead-for-product-trees">Bounded lookahead for product trees</a></li><li><a href="/FiniteFields/Research/Branching-and-product-tree-recovery">Branching and product tree recovery</a></li><li><a href="/FiniteFields/Research/Canonical-extension-of-the-nimbers">Canonical extension of the nimbers</a></li><li><a href="/FiniteFields/Research/Capturing-the-mixed-derivative-by-value">Capturing the mixed derivative by value</a></li><li><a href="/FiniteFields/Research/Certifying-product-tree-proposals">Certifying product tree proposals</a></li><li><a href="/FiniteFields/Research/Certifying-read-once-product-trees">Certifying read-once product trees</a></li><li><a href="/FiniteFields/Research/Combining-targeted-discovery-and-exact-recovery">Combining targeted discovery and exact recovery</a></li><li><a href="/FiniteFields/Research/Counterbalancing-product-tree-evaluation-order">Counterbalancing product tree evaluation order</a></li><li><a href="/FiniteFields/Research/Counting-eight-input-product-trees">Counting eight-input product trees</a></li><li><a href="/FiniteFields/Research/Deferring-silent-leaf-pairs">Deferring silent leaf pairs</a></li><li><a href="/FiniteFields/Research/Derivative-sparsity-in-product-trees">Derivative sparsity in product trees</a></li><li><a href="/FiniteFields/Research/Discovery-along-a-product-tree-spine">Discovery along a product tree spine</a></li><li><a href="/FiniteFields/Research/Distinct-partner-labels-for-product-trees">Distinct partner labels for product trees</a></li><li><a href="/FiniteFields/Research/Evidence-at-failed-product-tree-merges">Evidence at failed product tree merges</a></li><li><a href="/FiniteFields/Research/Evidence-for-leaf-pairs-in-product-trees">Evidence for leaf pairs in product trees</a></li><li><a href="/FiniteFields/Research/Exact-pullback-of-change-costs">Exact pullback of change costs</a></li><li><a href="/FiniteFields/Research/Finding-product-tree-siblings-with-chosen-inputs">Finding product tree siblings with chosen inputs</a></li><li><a href="/FiniteFields/Research/First-merge-errors-in-product-trees">First merge errors in product trees</a></li><li><a href="/FiniteFields/Research/Functions-over-a-finite-field-form-a-Cartesian-difference-category">Functions over a finite field form a Cartesian difference category</a></li><li><a href="/FiniteFields/Research/Growing-the-sample-budget-for-product-trees">Growing the sample budget for product trees</a></li><li><a href="/FiniteFields/Research/How-to-recover-a-product-tree">How to recover a product tree</a></li><li><a href="/FiniteFields/Research/Learning-as-decoding">Learning as decoding</a></li><li><a href="/FiniteFields/Research/Learning-product-trees-with-nonzero-offsets">Learning product trees with nonzero offsets</a></li><li><a href="/FiniteFields/Research/Linear-certificates-for-product-trees">Linear certificates for product trees</a></li><li><a href="/FiniteFields/Research/Matching-product-tree-derivatives">Matching product tree derivatives</a></li><li><a href="/FiniteFields/Research/Mostly-nonzero-derivatives-in-product-trees">Mostly nonzero derivatives in product trees</a></li><li><a href="/FiniteFields/Research/One-row-retargeting-for-product-trees">One-row retargeting for product trees</a></li><li><a href="/FiniteFields/Research/Ordering-product-tree-gates-by-height">Ordering product tree gates by height</a></li><li><a href="/FiniteFields/Research/Paired-attachments-in-product-trees">Paired attachments in product trees</a></li><li><a href="/FiniteFields/Research/Partial-partner-rows-for-product-trees">Partial partner rows for product trees</a></li><li><a href="/FiniteFields/Research/Query-lower-bounds-for-product-trees">Query lower bounds for product trees</a></li><li><a href="/FiniteFields/Research/Random-inputs-in-nonzero-offset-trees">Random inputs in nonzero-offset trees</a></li><li><a href="/FiniteFields/Research/Rank-encoding-is-order-preserving">Rank encoding is order-preserving</a></li><li><a href="/FiniteFields/Research/Recovering-four-input-product-trees-by-rank">Recovering four-input product trees by rank</a></li><li><a href="/FiniteFields/Research/Recovering-hidden-product-tree-layouts">Recovering hidden product tree layouts</a></li><li><a href="/FiniteFields/Research/Recovering-unbalanced-product-trees">Recovering unbalanced product trees</a></li><li><a href="/FiniteFields/Research/Reusing-candidate-buffers-for-product-trees">Reusing candidate buffers for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-discovery-observations-for-product-trees">Reusing discovery observations for product trees</a></li><li><a href="/FiniteFields/Research/Reusing-product-tree-evaluation-storage">Reusing product tree evaluation storage</a></li><li><a href="/FiniteFields/Research/Selective-retries-for-product-trees">Selective retries for product trees</a></li><li><a href="/FiniteFields/Research/Several-second-pivots-for-product-trees" aria-current="page">Several second pivots for product trees</a></li><li><a href="/FiniteFields/Research/Short-circuiting-product-tree-comparisons">Short-circuiting product tree comparisons</a></li><li><a href="/FiniteFields/Research/Subfield-guided-learning">Subfield-guided learning</a></li><li><a href="/FiniteFields/Research/Targeted-sampling-for-product-trees">Targeted sampling for product trees</a></li><li><a href="/FiniteFields/Research/Timing-the-combined-product-tree-learner">Timing the combined product tree learner</a></li><li><a href="/FiniteFields/Research/Timing-wider-partner-searches-for-product-trees">Timing wider partner searches for product trees</a></li><li><a href="/FiniteFields/Research/Two-initial-samples-for-product-trees">Two initial samples for product trees</a></li><li><a href="/FiniteFields/Research/Two-leaf-retargeting-for-product-trees">Two-leaf retargeting for product trees</a></li><li><a href="/FiniteFields/Research/What-scales-in-finite-field-learning">What scales in finite-field learning</a></li><li><a href="/FiniteFields/Research/Wider-partner-search-for-product-trees">Wider partner search for product trees</a></li></ul></details></li><li><details><summary><a href="/FiniteFields/Specifications/">Specifications</a></summary><ul></ul></details></li><li><a href="/FiniteFields/Start-Here">Start Here</a></li></ul></div><script>
+    {
+      const list = document.currentScript.previousElementSibling.lastElementChild
+      const here = list.querySelector("[aria-current]")
+      if (here) {
+        const top = here.getBoundingClientRect().top - list.getBoundingClientRect().top
+        list.scrollTop = top - list.clientHeight / 3
+      }
+    }
+  </script></nav><script type="module" src="/FiniteFields/static/build/Explorer.astro_astro_type_script_index_0_lang.DWPQsU1c.js"></script></div><main class="center"><header class="popover-hint"><nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/FiniteFields/">Home</a><a href="/FiniteFields/Research/">Research</a><span aria-current="page">Several second pivots for product trees</span></nav><h1 class="article-title">Several second pivots for product trees</h1><p class="content-meta"><time datetime="2026-12-29">Dec 29, 2026</time>, 3 min read</p><ul class="tags"><li><a class="tag-link" href="/FiniteFields/tags/algorithm">algorithm</a></li><li><a class="tag-link" href="/FiniteFields/tags/characteristic-2">characteristic-2</a></li></ul></header><article class="popover-hint"><p><a href="/FiniteFields/tags/algorithm" class="tag-link internal alias" data-slug="tags/algorithm">algorithm</a> <a href="/FiniteFields/tags/characteristic-2" class="tag-link internal alias" data-slug="tags/characteristic-2">characteristic-2</a></p>
+<blockquote>
+<p>R52 keeps the first leaf fixed and tries up to 16 partners in active order.
+A failed trial leaves the point unchanged, so later trials can reuse its probes.</p>
+</blockquote>
+<blockquote>
+<p>Julia: <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r33_experiment.jl" class="external">shared search<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r52_experiment.jl" class="external">experiment<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/test_r52.jl" class="external">tests<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/r52_protocol.md" class="external">protocol<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/bench_r52.jl" class="external">benchmark<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/results/r52.csv" class="external">measurements<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://github.com/MathStruct/FiniteFields/blob/dev-danielb/research/finite_learning/results/r52_time.csv" class="external">timings<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+</blockquote>
+<h2 id="cost-of-a-trial">Cost of a trial<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#cost-of-a-trial" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>For the noiseless read-once trees of <a href="/FiniteFields/Research/Learning-product-trees-with-nonzero-offsets" class="internal alias" data-slug="Research/Learning-product-trees-with-nonzero-offsets">Learning product trees with nonzero offsets</a>,
+start with <a href="/FiniteFields/Research/One-row-retargeting-for-product-trees" class="internal alias" data-slug="Research/One-row-retargeting-for-product-trees">One-row retargeting for product trees</a>. If the first pivot
+is blocked, try active leaves outside the affected set <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 8.000 19.000" width="0.7272727272727273em" height="1.7272727272727273em" data-width="8.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1QAL" class="outline_glyph" d="M 133 157 C 133 181 136 201 141 217 C 141 227 136 232 125 232 C 120 232 116 230 114 228 C 109 223 52 8 52 -8 C 52 -17 57 -22 67 -22 C 72 -22 79 -17 88 -6 L 133 47 C 168 1 224 -22 300 -22 C 366 -22 424 5 476 58 C 528 111 554 170 554 236 C 554 283 538 323 505 355 C 490 368 470 379 445 388 C 422 393 400 399 378 405 L 312 423 C 279 432 254 469 254 509 C 254 552 271 589 306 621 C 341 653 380 669 423 669 C 515 669 561 619 561 520 C 561 502 557 482 557 465 L 557 462 C 560 455 565 451 573 451 C 582 451 588 459 592 474 L 645 691 C 645 700 640 705 630 705 C 625 705 618 700 609 689 L 566 637 C 538 682 491 705 424 705 C 361 705 304 681 254 634 C 202 586 176 531 176 468 C 176 396 223 339 282 323 L 387 296 C 441 281 475 262 475 195 C 475 149 457 108 422 72 C 387 36 347 17 302 17 C 204 17 133 60 133 157 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pBodgIiFs9Vg8Q79WM8C5ps" data-page-width="8" data-page-height="19"><g data-tid="gBodgIiFs9Vg8Q79WM8C5ps" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pxDB2QTSNnNspB7ucL615VQ"><g data-tid="gxDB2QTSNnNspB7ucL615VQ" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pDKXfjFMVQCw27QRlzvVUJw"><g data-tid="gDKXfjFMVQCw27QRlzvVUJw" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="p0vOzU04Q0xwi6jfcgOAllo"><g data-tid="g0vOzU04Q0xwi6jfcgOAllo" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1QAL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="42.06" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑆</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> in order.
+Each trial uses the same 225 candidate changes and liveness test as
+<a href="/FiniteFields/Research/Two-leaf-retargeting-for-product-trees" class="internal alias" data-slug="Research/Two-leaf-retargeting-for-product-trees">Two-leaf retargeting for product trees</a>. Stop at the first success.
+The cap counts partners tried, excluding the fixed first pivot.</p>
+<p>With <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 10.000 19.000" width="0.9090909090909091em" height="1.7272727272727273em" data-width="10.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RML" class="outline_glyph" d="M 657 442 C 596 442 543 412 498 353 C 489 412 451 442 383 442 C 324 442 273 416 231 363 C 223 407 188 442 137 442 C 96 442 66 409 45 344 C 34 312 29 293 29 287 C 29 278 34 273 45 273 C 50 273 53 274 56 276 C 61 285 64 292 66 299 C 84 375 107 413 134 413 C 152 413 161 399 161 371 C 161 358 156 331 145 290 L 88 63 C 84 51 79 25 79 19 C 79 -1 90 -11 111 -11 C 131 -11 145 -1 152 19 C 153 24 160 49 171 92 L 192 181 L 222 295 C 233 318 250 341 272 365 C 301 397 337 413 380 413 C 413 413 429 391 429 348 C 429 335 424 308 414 267 L 387 153 C 380 124 364 64 356 32 C 355 25 354 21 354 19 C 354 -1 365 -11 387 -11 C 398 -11 406 -8 413 -1 C 428 14 429 21 435 48 L 494 285 C 497 298 511 321 535 353 C 565 393 605 413 654 413 C 687 413 703 391 703 348 C 703 309 683 236 642 129 C 633 106 629 87 629 74 C 629 25 666 -11 714 -11 C 759 -11 793 14 818 64 C 838 104 848 131 848 144 C 848 153 843 158 832 158 C 825 157 818 148 813 137 C 791 58 759 18 716 18 C 703 18 696 28 696 47 C 696 62 702 84 714 115 C 755 222 775 295 775 333 C 775 404 728 442 657 442 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="pGJv9a95UfiI/iCsCDN/LVk" data-page-width="10" data-page-height="19"><g data-tid="gGJv9a95UfiI/iCsCDN/LVk" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pe2hKfHy/qxAvtT+cDJzU2A"><g data-tid="ge2hKfHy/qxAvtT+cDJzU2A" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pgnDJrgnIh38m8WZ9kT0e6Y"><g data-tid="ggnDJrgnIh38m8WZ9kT0e6Y" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pey6OJv3KbjMSXYACsR2BhM"><g data-tid="gey6OJv3KbjMSXYACsR2BhM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RML"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="54.88" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑚</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> active leaves and <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 6.000 19.000" width="0.5454545454545454em" height="1.7272727272727273em" data-width="6.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RcL" class="outline_glyph" d="M 372 377 C 352 420 321 442 280 442 C 215 442 158 409 109 342 C 63 280 40 216 40 149 C 40 62 90 -13 173 -13 C 209 -13 245 4 282 38 L 241 -126 C 238 -141 229 -150 215 -153 C 210 -154 197 -155 174 -155 C 168 -156 164 -156 162 -156 C 153 -157 148 -165 148 -179 L 148 -183 C 151 -190 157 -194 165 -194 C 184 -194 244 -191 263 -191 C 282 -191 345 -194 364 -194 C 378 -194 385 -186 385 -170 C 385 -160 375 -155 356 -155 C 338 -155 313 -156 313 -144 C 313 -140 314 -133 317 -123 L 452 427 C 452 436 447 441 438 441 C 420 441 382 391 372 377 Z M 340 373 C 349 352 354 338 354 329 C 354 328 353 322 351 313 L 327 216 C 308 144 299 107 298 105 C 279 70 224 16 176 16 C 137 16 117 46 117 105 C 117 151 148 263 162 300 C 181 347 225 412 280 412 C 307 412 327 399 340 373 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="potkBwJB+V9s9ixt3l6nTTc" data-page-width="6" data-page-height="19"><g data-tid="gotkBwJB+V9s9ixt3l6nTTc" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pLOSBSUCJEe0nI/ul/+66fA"><g data-tid="gLOSBSUCJEe0nI/ul/+66fA" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pPCWNtG9j88U+yLyG3hh/70"><g data-tid="gPCWNtG9j88U+yLyG3hh/70" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pOAPskSU8sdwjLXLN7drHZw"><g data-tid="gOAPskSU8sdwjLXLN7drHZw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RcL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="30.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑞</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> complete rows, every pair touching one
+of those rows has been queried exactly once. Mixed derivatives are
+symmetric. A new row therefore costs <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 48.000 19.000" width="4.363636363636363em" height="1.7272727272727273em" data-width="48.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RI" class="outline_glyph" d="M 269 666 C 228 624 168 603 89 603 L 89 564 C 141 564 184 572 217 588 L 217 82 C 217 64 213 52 204 47 C 195 42 170 39 130 39 L 95 39 L 95 0 C 120 2 174 3 257 3 C 340 3 394 2 419 0 L 419 39 L 384 39 C 343 39 318 42 310 47 C 302 52 297 64 297 82 L 297 636 C 297 660 295 666 269 666 Z "></path><path id="g6wLp1dUD" class="outline_glyph" d="M 698 270 L 80 270 C 64 270 56 263 56 250 C 56 237 64 230 80 230 L 698 230 C 714 230 722 237 722 250 C 722 262 710 270 698 270 Z "></path><path id="g6wLp1RML" class="outline_glyph" d="M 657 442 C 596 442 543 412 498 353 C 489 412 451 442 383 442 C 324 442 273 416 231 363 C 223 407 188 442 137 442 C 96 442 66 409 45 344 C 34 312 29 293 29 287 C 29 278 34 273 45 273 C 50 273 53 274 56 276 C 61 285 64 292 66 299 C 84 375 107 413 134 413 C 152 413 161 399 161 371 C 161 358 156 331 145 290 L 88 63 C 84 51 79 25 79 19 C 79 -1 90 -11 111 -11 C 131 -11 145 -1 152 19 C 153 24 160 49 171 92 L 192 181 L 222 295 C 233 318 250 341 272 365 C 301 397 337 413 380 413 C 413 413 429 391 429 348 C 429 335 424 308 414 267 L 387 153 C 380 124 364 64 356 32 C 355 25 354 21 354 19 C 354 -1 365 -11 387 -11 C 398 -11 406 -8 413 -1 C 428 14 429 21 435 48 L 494 285 C 497 298 511 321 535 353 C 565 393 605 413 654 413 C 687 413 703 391 703 348 C 703 309 683 236 642 129 C 633 106 629 87 629 74 C 629 25 666 -11 714 -11 C 759 -11 793 14 818 64 C 838 104 848 131 848 144 C 848 153 843 158 832 158 C 825 157 818 148 813 137 C 791 58 759 18 716 18 C 703 18 696 28 696 47 C 696 62 702 84 714 115 C 755 222 775 295 775 333 C 775 404 728 442 657 442 Z "></path><path id="g6wLp1RcL" class="outline_glyph" d="M 372 377 C 352 420 321 442 280 442 C 215 442 158 409 109 342 C 63 280 40 216 40 149 C 40 62 90 -13 173 -13 C 209 -13 245 4 282 38 L 241 -126 C 238 -141 229 -150 215 -153 C 210 -154 197 -155 174 -155 C 168 -156 164 -156 162 -156 C 153 -157 148 -165 148 -179 L 148 -183 C 151 -190 157 -194 165 -194 C 184 -194 244 -191 263 -191 C 282 -191 345 -194 364 -194 C 378 -194 385 -186 385 -170 C 385 -160 375 -155 356 -155 C 338 -155 313 -156 313 -144 C 313 -140 314 -133 317 -123 L 452 427 C 452 436 447 441 438 441 C 420 441 382 391 372 377 Z M 340 373 C 349 352 354 338 354 329 C 354 328 353 322 351 313 L 327 216 C 308 144 299 107 298 105 C 279 70 224 16 176 16 C 137 16 117 46 117 105 C 117 151 148 263 162 300 C 181 347 225 412 280 412 C 307 412 327 399 340 373 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="p0N8ZH1P9zy02xZNPyYW2hk" data-page-width="48" data-page-height="19"><g data-tid="g0N8ZH1P9zy02xZNPyYW2hk" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="peqEbxUSuNdQXfoH4aBzolM"><g data-tid="geqEbxUSuNdQXfoH4aBzolM" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pjfJ0v0TC5TYGYx/P1+yOSQ"><g data-tid="gjfJ0v0TC5TYGYx/P1+yOSQ" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pey6OJv3KbjMSXYACsR2BhM"><g data-tid="gey6OJv3KbjMSXYACsR2BhM" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RML"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="54.88" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑚</h5:div></foreignObject></g></g></g><g transform="translate(12.102,13.013)" data-tid="pko80X/W0oTIKkOjAhN+r9M"><g data-tid="gko80X/W0oTIKkOjAhN+r9M" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1dUD"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="48.62" height="62.50"><h5:div class="tsel" style="font-size: 62px">−</h5:div></foreignObject></g></g></g><g transform="translate(23.105,13.013)" data-tid="pOAPskSU8sdwjLXLN7drHZw"><g data-tid="gOAPskSU8sdwjLXLN7drHZw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RcL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="30.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑞</h5:div></foreignObject></g></g></g><g transform="translate(30.829,13.013)" data-tid="pko80X/W0oTIKkOjAhN+r9M"><g data-tid="gko80X/W0oTIKkOjAhN+r9M" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1dUD"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="48.62" height="62.50"><h5:div class="tsel" style="font-size: 62px">−</h5:div></foreignObject></g></g></g><g transform="translate(41.832,13.013)" data-tid="pirzxTVe90yAAAFahd5ZdNA"><g data-tid="girzxTVe90yAAAFahd5ZdNA" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RI"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="31.25" height="62.50"><h5:div class="tsel" style="font-size: 62px">1</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> probes, one for each other
+uncached leaf. The total after <svg style="vertical-align: -0.5445454545454546em;" class="typst-doc" viewBox="0 0 6.000 19.000" width="0.5454545454545454em" height="1.7272727272727273em" data-width="6.000" data-height="19.000" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><style type="text/css">.typst-text {
+  pointer-events: bounding-box;
+}
+
+.tsel span,
+.tsel {
+  left: 0;
+  position: fixed;
+  text-align: justify;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  text-align-last: justify;
+  color: transparent;
+  white-space: pre;
+}
+.tsel span::-moz-selection,
+.tsel::-moz-selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.tsel span::selection,
+.tsel::selection {
+  color: transparent;
+  background: #7db9dea0;
+}
+.pseudo-link {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+svg {
+  fill: none;
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  fill: var(--glyph_fill);
+  stroke: var(--glyph_stroke);
+}
+
+.outline_glyph path,
+path.outline_glyph {
+  transition: 0.2s fill stroke;
+}
+.hover .typst-text {
+  --glyph_fill: #66bab7;
+  --glyph_stroke: #66bab7;
+}
+
+.typst-jump-ripple,
+.typst-debug-react-ripple {
+  width: 0;
+  height: 0;
+  background-color: transparent;
+  position: absolute;
+  border-radius: 50%;
+}
+.typst-jump-ripple {
+  border: 1px solid #66bab7;
+}
+.typst-debug-react-ripple {
+  border: 1px solid #cb1b45;
+}
+@keyframes typst-jump-ripple-effect {
+  to {
+    width: 10vw;
+    height: 10vw;
+    opacity: 0.01;
+    margin: -5vw;
+  }
+}
+@keyframes typst-debug-react-ripple-effect {
+  to {
+    width: 3vw;
+    height: 3vw;
+    opacity: 0.01;
+    margin: -1.5vw;
+  }
+}
+</style><defs class="glyph"><path id="g6wLp1RcL" class="outline_glyph" d="M 372 377 C 352 420 321 442 280 442 C 215 442 158 409 109 342 C 63 280 40 216 40 149 C 40 62 90 -13 173 -13 C 209 -13 245 4 282 38 L 241 -126 C 238 -141 229 -150 215 -153 C 210 -154 197 -155 174 -155 C 168 -156 164 -156 162 -156 C 153 -157 148 -165 148 -179 L 148 -183 C 151 -190 157 -194 165 -194 C 184 -194 244 -191 263 -191 C 282 -191 345 -194 364 -194 C 378 -194 385 -186 385 -170 C 385 -160 375 -155 356 -155 C 338 -155 313 -156 313 -144 C 313 -140 314 -133 317 -123 L 452 427 C 452 436 447 441 438 441 C 420 441 382 391 372 377 Z M 340 373 C 349 352 354 338 354 329 C 354 328 353 322 351 313 L 327 216 C 308 144 299 107 298 105 C 279 70 224 16 176 16 C 137 16 117 46 117 105 C 117 151 148 263 162 300 C 181 347 225 412 280 412 C 307 412 327 399 340 373 Z "></path></defs><defs class="clip-path"></defs><style type="text/css"></style><g class="typst-page" transform="translate(0, 0)" data-tid="potkBwJB+V9s9ixt3l6nTTc" data-page-width="6" data-page-height="19"><g data-tid="gotkBwJB+V9s9ixt3l6nTTc" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pLOSBSUCJEe0nI/ul/+66fA"><g data-tid="gLOSBSUCJEe0nI/ul/+66fA" class="typst-group"><g transform="translate(0.000,0.000)" data-tid="pPCWNtG9j88U+yLyG3hh/70"><g data-tid="gPCWNtG9j88U+yLyG3hh/70" class="typst-group"><g transform="translate(0.000,13.013)" data-tid="pOAPskSU8sdwjLXLN7drHZw"><g data-tid="gOAPskSU8sdwjLXLN7drHZw" class="typst-text" fill="#000" transform="scale(0.011,-0.011)"><use x="0" href="#g6wLp1RcL"></use><g transform="scale(16,-16)"><foreignObject x="0" y="-50.38" width="30.00" height="62.50"><h5:div class="tsel" style="font-size: 62px">𝑞</h5:div></foreignObject></g></g></g></g></g><g transform="translate(0.000,0.000)" data-tid="pUam+So1nshkzkhqJoH79LI"><g data-tid="gUam+So1nshkzkhqJoH79LI" class="typst-content-hint" data-hint="a"></g></g></g></g></g></g></svg> rows is</p>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mord">.</span></span></span></span></span>
+<p>If the partners or the budget run out, the full rebuild fills in just
+the missing pairs. The cache expires at the end of the retarget.
+This bounds the probes for one retarget. A different successful move
+can change later searches, so whole runs can still cost more.</p>
+<h2 id="paired-replay">Paired replay<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#paired-replay" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>The archive contains 82 cases that reached fallback in
+<a href="/FiniteFields/Research/Growing-the-sample-budget-for-product-trees" class="internal alias" data-slug="Research/Growing-the-sample-budget-for-product-trees">Growing the sample budget for product trees</a>. Each cap starts from
+the same random state per teacher. Cap one reproduces R51’s calls,
+pair probes, retargets, second attempts, successes and full rebuilds.
+All 246 recoveries matched the canonical teacher and an external call
+counter. Wins, ties and losses compare whole runs with cap one.</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:right">Cap</th>
+<th style="text-align:right">Calls</th>
+<th style="text-align:right">Pair probes</th>
+<th style="text-align:right">Full rebuilds</th>
+<th style="text-align:right">Wins / ties / losses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">124,293,859</td>
+<td style="text-align:right">101,642,697</td>
+<td style="text-align:right">2,413</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">122,952,039</td>
+<td style="text-align:right">100,303,797</td>
+<td style="text-align:right">2,297</td>
+<td style="text-align:right">42 / 34 / 6</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td style="text-align:right">119,794,322</td>
+<td style="text-align:right">97,145,051</td>
+<td style="text-align:right">2,076</td>
+<td style="text-align:right">67 / 8 / 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cap 16 saved 4,499,537 calls (3.62%) over R51 and 3,157,717 over cap
+four. Holding discovery and the 218 other cases fixed projects
+122,250,902 calls across 300 cases. Relative to R51 the savings were
+5.46% at 128 leaves, 10.82% at 256 and 2.94% at 512.</p>
+<h2 id="where-the-successful-partners-appeared">Where the successful partners appeared<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-the-successful-partners-appeared" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Use only cap 16 for this breakdown because earlier successes change
+which points later need retargeting. The denominator counts partners
+actually tested, so later ranks see only cases the earlier ranks missed.</p>
+<div class="table-container"><table>
+<thead>
+<tr>
+<th style="text-align:right">Rank</th>
+<th style="text-align:right">Successes</th>
+<th style="text-align:right">Attempts</th>
+<th style="text-align:right">Success rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">121</td>
+<td style="text-align:right">2,581</td>
+<td style="text-align:right">4.69%</td>
+</tr>
+<tr>
+<td style="text-align:right">2–4</td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">7,272</td>
+<td style="text-align:right">1.60%</td>
+</tr>
+<tr>
+<td style="text-align:right">5–8</td>
+<td style="text-align:right">143</td>
+<td style="text-align:right">9,161</td>
+<td style="text-align:right">1.56%</td>
+</tr>
+<tr>
+<td style="text-align:right">9–16</td>
+<td style="text-align:right">126</td>
+<td style="text-align:right">17,142</td>
+<td style="text-align:right">0.74%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The decline is uneven. Rank seven alone succeeded 61 times, compared
+with 24 at rank five. The last eight ranks still accounted for 126
+of the 506 successful two-leaf moves.</p>
+<h2 id="timing">Timing<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#timing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Julia 1.13.1 timed the learner including oracle evaluation on the first
+three archived 512-leaf cases (two eighths, seeds 4601–4603). After
+one cap-16 warmup with 50 full rebuilds, the serial run rotated cap
+order across teachers. Summed times were 44.49 seconds at cap one,
+43.47 at four and 43.22 at sixteen. One observation per combination
+cannot establish a reliable speed advantage. Seed 4601 alone accounts
+for 1.16 seconds of the 1.27-second difference between one and sixteen.</p>
+<p>Cap 16 is the best of these budgets for aggregate calls. R37 remains
+the default. A follow-up could use the cached first row to choose
+partners with different normalized pair labels before repeating a
+label. Compare that ordering at cap four with both fixed-order budgets
+to test whether fewer trials can capture the savings.</p></article></main><div class="right sidebar"><div class="graph panel"><details><summary class="panel-title">Graph View</summary></details><script>
+    if (localStorage.graph) document.currentScript.previousElementSibling.open = true
+  </script><div class="graph-view"><button type="button" data-action="graph" aria-label="Graph of the whole site" title="Graph of the whole site"></button></div></div><nav class="toc panel" aria-label="Table of Contents"><details open><summary class="panel-title">Table of Contents</summary></details><ul class="scroll-list"><li><a href="#cost-of-a-trial">Cost of a trial</a></li><li><a href="#paired-replay">Paired replay</a></li><li><a href="#where-the-successful-partners-appeared">Where the successful partners appeared</a></li><li><a href="#timing">Timing</a></li></ul></nav><nav class="backlinks panel" aria-labelledby="backlinks"><h2 class="panel-title" id="backlinks">Backlinks</h2><ul class="scroll-list"><li><a href="/FiniteFields/Project/Backlog/Backlog---Research">Backlog - Research</a></li><li><a href="/FiniteFields/Research/Distinct-partner-labels-for-product-trees">Distinct partner labels for product trees</a></li><li><a href="/FiniteFields/Research/Partial-partner-rows-for-product-trees">Partial partner rows for product trees</a></li><li><a href="/FiniteFields/Project/Status">Status</a></li></ul></nav></div><footer><p>Created with <a href="https://github.com/MathStruct/Icosahedrite">icosahedrite</a> © 2026</p><ul><li><a href="https://github.com/MathStruct/FiniteFields">Source on GitHub</a></li></ul></footer></div></body></html>
