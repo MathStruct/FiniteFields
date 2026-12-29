@@ -285,3 +285,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R51 — Two-leaf retargeting. Approved and done 2026-12-29.**
   [[Two-leaf retargeting for product trees]] saved 2,504,835 calls over
   R50. The first eligible second pivot worked in 129 of 2,541 attempts.
+- **R52 — Several second pivots. Approved and done 2026-12-29.**
+  [[Several second pivots for product trees]] saved 4,499,537 calls over
+  R51 at cap 16, with 67 wins, eight ties and seven losses.

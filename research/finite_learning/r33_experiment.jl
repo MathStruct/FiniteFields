@@ -29,7 +29,7 @@ end
 
 # Reconstruct the normalized restriction in local leaf order. When S is
 # supplied, merge it first so a zero-offset refinement retains its boundary.
-function recover33(f,x,A,r,S; pivot=0,row=nothing,second=0,row2=nothing)
+function recover33(f,x,A,r,S; pivot=0,row=nothing,second=0,row2=nothing,cache=nothing)
     n = length(A)
     labels = zeros(GF16,n,n)
     for i in 1:n, j in i+1:n
@@ -41,6 +41,10 @@ function recover33(f,x,A,r,S; pivot=0,row=nothing,second=0,row2=nothing)
             row2[j]
         elseif j==second
             row2[i]
+        elseif cache!==nothing && haskey(cache,i)
+            cache[i][j]
+        elseif cache!==nothing && haskey(cache,j)
+            cache[j][i]
         else
             mixed33(f,x,A,r,i,j)
         end
