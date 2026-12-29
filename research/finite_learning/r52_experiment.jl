@@ -1,12 +1,13 @@
 include("r51_experiment.jl")
 
-function retarget52(f,x,A,r,S,tries,hits)
+function retarget52(f,x,A,r,S,tries,hits,order=nothing)
     row = tryrow50(f,x,A,r,S)
     isnothing(row) && return false
     i = first(S)
     cache = Dict(i=>row)
     rank = 0
-    for j in eachindex(A)
+    partners = isnothing(order) ? eachindex(A) : order(A,r,S,row)
+    for j in partners
         j in S && continue
         rank += 1
         tries[rank] += 1
@@ -26,13 +27,13 @@ function retarget52(f,x,A,r,S,tries,hits)
     true
 end
 
-function learn52(oracle,n,rng,cap)
+function learn52(oracle,n,rng,cap;order=nothing)
     cap>=1 || throw(ArgumentError("expected a positive pivot budget"))
     tries = zeros(Int,cap)
     hits = zeros(Int,cap)
     full = Ref(0)
     function retarget(f,x,A,r,S)
-        full[] += retarget52(f,x,A,r,S,tries,hits)
+        full[] += retarget52(f,x,A,r,S,tries,hits,order)
     end
     result = search33(oracle,n,rng,compare49,retarget)
     (;result...,tries,hits,full=full[])

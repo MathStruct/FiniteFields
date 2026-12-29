@@ -288,3 +288,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R52 — Several second pivots. Approved and done 2026-12-29.**
   [[Several second pivots for product trees]] saved 4,499,537 calls over
   R51 at cap 16, with 67 wins, eight ties and seven losses.
+- **R53 — Distinct partner labels. Approved and done 2026-12-29.**
+  [[Distinct partner labels for product trees]] saved 215,704 calls
+  over the first four partners and recovered all 82 teachers exactly.
