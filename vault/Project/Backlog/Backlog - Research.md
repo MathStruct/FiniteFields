@@ -294,3 +294,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R54 — Partial partner rows. Approved and done 2026-12-29.**
   [[Partial partner rows for product trees]] stopped early on 35,393
   of 36,156 attempts. Calls fell 0.14% with 74 wins and eight ties.
+- **R55 — Wider partner search. Approved and done 2026-12-29.**
+  [[Wider partner search for product trees]] reduced full rebuilds from
+  2,076 to 17. Both wider policies recovered all 82 teachers exactly.

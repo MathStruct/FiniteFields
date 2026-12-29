@@ -63,7 +63,4 @@ rebuilds still paid for every pair. At width 512 alone there were
 1,707 rebuilds and the reduction was under 0.1%. These are query counts.
 The cost of repeatedly filtering the grid was not timed.
 
-A next experiment could test whether partial rows allow more than
-sixteen partners to be tried cheaply enough to avoid more rebuilds.
-Changing the budget can change later points, so the per-teacher
-guarantee above would no longer apply against cap sixteen.
+[[Wider partner search for product trees]] tests larger budgets.
