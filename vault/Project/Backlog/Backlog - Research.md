@@ -282,3 +282,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R50 — One-row retargeting. Approved and done 2026-12-29.**
   [[One-row retargeting for product trees]] saved 6.2% of R49 fallback
   calls and recovered all 82 teachers. One row sufficed 941 times in 3,500.
+- **R51 — Two-leaf retargeting. Approved and done 2026-12-29.**
+  [[Two-leaf retargeting for product trees]] saved 2,504,835 calls over
+  R50. The first eligible second pivot worked in 129 of 2,541 attempts.

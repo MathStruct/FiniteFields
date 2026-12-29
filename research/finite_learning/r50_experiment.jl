@@ -2,7 +2,7 @@ include("r49_experiment.jl")
 
 # A nonzero change at any leaf in S revives the incoming derivative.
 # Each other active derivative excludes at most one increment.
-function retarget50(f,x,A,r,S)
+function tryrow50(f,x,A,r,S)
     i = first(S)
     n = length(A)
     row = zeros(GF16,n)
@@ -15,9 +15,17 @@ function retarget50(f,x,A,r,S)
     for delta in E24
         if !iszero(delta) && !(delta in forbidden)
             x[A[i]] += delta
-            return n-1,false
+            return nothing
         end
     end
+    row
+end
+
+function retarget50(f,x,A,r,S)
+    n = length(A)
+    i = first(S)
+    row = tryrow50(f,x,A,r,S)
+    isnothing(row) && return n-1,false
     # The point is unchanged, so reuse all n-1 probes.
     recover33(f,x,A,r,S;pivot=i,row)
     binomial(n,2),true
