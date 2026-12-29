@@ -77,6 +77,10 @@ R63 only invokes R58 if discovery or verification fails.
   found a median paired time reduction of 48.55% on those 33 cases.
   The other 21 showed little median change.
   R37 retains its original R33 fallback for comparison.
+- **Look at how the blocks connect.** In [[Branching and product tree recovery]],
+  the same four-leaf blocks formed either a long spine or a balanced tree.
+  At 512 and 768 leaves, every spine needed fallback and R63 ran faster
+  on all twelve. Every balanced tree passed certification directly.
 - **On easy trees discovery can suffice.** All 100 random and comb trials in [[Targeted sampling for product trees]]
   passed verification without fallback. At 512 leaves median totals were
   6,230 calls on random trees and 4,611 on combs.

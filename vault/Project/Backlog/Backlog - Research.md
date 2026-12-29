@@ -331,3 +331,6 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R64 — End-to-end timing. Approved and done 2026-12-29.**
   [[Timing the combined product tree learner]] repeated the R63 grid four
   times. R63 ran faster and allocated fewer bytes on all 33 fallback teachers.
+- **R65 — Larger trees and branching. Approved and done 2026-12-29.**
+  [[Branching and product tree recovery]] compared 36 trees at 512 and 768
+  leaves. R63 saved 73.76% of pooled calls. Balanced trees tied on calls.
