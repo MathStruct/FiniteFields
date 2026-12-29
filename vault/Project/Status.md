@@ -633,6 +633,8 @@ for timings, memory and limitations. **R19** is complete in [[Exact pullback of 
 Lean proves trace representation iff the change map is additive, with no new sorry.
 R15–R66 are complete. No candidate qualified for cellular automaton transfer.
 
+**Proposed only.** [[Backlog - Research]] R67 supplies exhaustive GF(16) fixtures for Lenticulum F61. R68 tests local rule learning for F63. The equilibrium experiment in Lenticulum F62 is separate from the earlier transfer test.
+
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 
 Still awaiting approval are **J9b** (smallest field for Conway fields; now possible,

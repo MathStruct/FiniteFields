@@ -10,7 +10,7 @@ comes first in every section.
 - [[Backlog - Vault content|V — Vault content]]
 - [[Backlog - Tooling and site|T — Tooling and site]]
 - [[Backlog - Lean|L — Lean]]
-- [[Backlog - Research|R — Research]]
+- [[Backlog - Research|R — Research]] · R67–R68 proposed for Lenticulum finite-field factors
 - [[Backlog - Julia|J — Julia (FiniteFieldArithmetic.jl)]]
 - [[Backlog - Sorry ledger|Sorry ledger]]
 - [[Backlog - Done|Done]]
