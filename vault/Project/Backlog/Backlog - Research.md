@@ -309,3 +309,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
   [[Capturing the mixed derivative by value]] reduced median paired
   allocated bytes by 60.93% at 256 leaves and 50.07% at 512.
   All 24 teachers ran faster with identical search counts.
+- **R59 — Teacher workspace. Approved and done 2026-12-29.**
+  [[Reusing product tree evaluation storage]] eliminated measured batch
+  allocations. Recovery was faster on 12 fully paired teachers and
+  slower on 12 half-paired teachers. All 144 runs were exact.
