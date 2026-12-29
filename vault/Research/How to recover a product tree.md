@@ -81,6 +81,9 @@ R63 only invokes R58 if discovery or verification fails.
   the same four-leaf blocks formed either a long spine or a balanced tree.
   At 512 and 768 leaves, every spine needed fallback and R63 ran faster
   on all twelve. Every balanced tree passed certification directly.
+  [[Discovery along a product tree spine]] found that every fresh tree
+  with at most 12 blocks passed in the tested grid. At 24 blocks only
+  5 of 12 passed. Keep exact recovery available.
 - **On easy trees discovery can suffice.** All 100 random and comb trials in [[Targeted sampling for product trees]]
   passed verification without fallback. At 512 leaves median totals were
   6,230 calls on random trees and 4,611 on combs.

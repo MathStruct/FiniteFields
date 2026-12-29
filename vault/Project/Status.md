@@ -7,7 +7,7 @@
 **Last updated:** 2026-12-29, on **`dev-danielb`**. J10 is complete, including bulk
 operations for rank-encoded fields. J1a option (c) remains approved at low priority.
 The maintainer approved all current items in [[Backlog - Research]] on 2026-12-26,
-including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48–R65 were approved on 2026-12-29.
+including the R1 tower proofs, R5b, R6b and R13–R22. R23–R34 were approved on 2026-12-27. R35–R47 were approved on 2026-12-28. R48–R66 were approved on 2026-12-29.
 
 ## Stage
 
@@ -43,6 +43,7 @@ starting a backlog section the maintainer has not approved.
 - **R57 — Reusing candidate buffers** (2026-12-29). [[Reusing candidate buffers for product trees]] preserved all counts in 144 recoveries. Allocation savings were below 0.02%. The filter predicate led the allocation sample.
 - **R58 — Filter capture** (2026-12-29). [[Capturing the mixed derivative by value]] cut median paired fallback time by 59.17% at 256 leaves and 48.20% at 512. All 144 recoveries were exact.
 - **R59 — Teacher workspace** (2026-12-29). [[Reusing product tree evaluation storage]] cut allocated bytes by over 90% in median paired recovery at both widths. Only fully paired teachers ran faster.
+- **R66 — Discovery across tree shapes** (2026-12-29). [[Discovery along a product tree spine]] found 133 certified trees and 119 missing proposals across 252 trials. Every fresh seed kept passing as the spine shortened after its first success.
 - **R65 — Larger trees and branching** (2026-12-29). [[Branching and product tree recovery]] found R63 faster on all 24 fallback trees at 512 and 768 leaves. All 12 balanced trees skipped fallback. All 144 runs were exact.
 - **R64 — End-to-end timing** (2026-12-29). [[Timing the combined product tree learner]] found R63 faster on all 33 fallback teachers. Median paired time fell 48.55% and allocated bytes fell 68.52%. All 432 recoveries were exact.
 - **R63 — Combined learner** (2026-12-29). [[Combining targeted discovery and exact recovery]] recovered 54 fresh trees exactly and saved 62.85% of pooled calls against R37. Prefer R63 for costly queries on these shapes.
@@ -630,7 +631,7 @@ Cached coordinate search was fastest on the R16 pilot. Independent tables increa
 loss on 22 of 215 coupled sweeps. See `research/finite_learning/r18_protocol.md`
 for timings, memory and limitations. **R19** is complete in [[Exact pullback of change costs]].
 Lean proves trace representation iff the change map is additive, with no new sorry.
-R15–R65 are complete. No candidate qualified for cellular automaton transfer.
+R15–R66 are complete. No candidate qualified for cellular automaton transfer.
 
 Also approved on 2026-12-27 are **J13b** (fast `DynNim` Frobenius powers) and **J12b** (nimber norms by the tower recursion).
 

@@ -334,3 +334,7 @@ after R15. R13 and R14 address different questions and are not prerequisites.
 - **R65 — Larger trees and branching. Approved and done 2026-12-29.**
   [[Branching and product tree recovery]] compared 36 trees at 512 and 768
   leaves. R63 saved 73.76% of pooled calls. Balanced trees tied on calls.
+- **R66 — Discovery across tree shapes. Approved and done 2026-12-29.**
+  [[Discovery along a product tree spine]] tested seven shapes at two widths.
+  All 24 R65 endpoints reproduced. Fresh trees at 768 leaves passed in
+  5 of 12 cases at 24 blocks and 12 of 12 at 12 blocks.
